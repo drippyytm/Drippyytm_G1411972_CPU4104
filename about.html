@@ -1,552 +1,1062 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="stylesheet" href="css/style.css">
-    <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-    <meta name="description"
-          content="Learn about GLOBALSTEPPER, a unisex streetwear brand built around ambition, confidence and progression.">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-    <title>About | GLOBALSTEPPER</title>
+  <meta name="theme-color" content="#111111">
 
-    <link rel="stylesheet" href="css/style.css">
+  <meta name="description"
+        content="Discover the GLOBALSTEPPER journey. Premium unisex streetwear built around ambition, confidence and progression. Established in 2022.">
 
-    <link rel="icon"
-          type="image/png"
-          href="media/images/logo.png">
+  <title>About | GLOBALSTEPPER</title>
 
-    <style>
-        /* ABOUT PAGE GRAFFITI LOGO */
+  <link rel="icon"
+        href="media/images/logo.png"
+        type="image/png">
 
-        .about-graffiti-heading {
-            display: block;
-            width: 100%;
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 0;
-            line-height: 1;
-            text-align: center;
-        }
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
 
-        .about-graffiti-logo {
-            display: block;
-            width: 100%;
-            max-width: 1000px;
-            max-height: 260px;
-            height: auto;
-            margin: 0 auto;
-            object-fit: contain;
-            filter: none !important;
-        }
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
-        /* ABOUT HERO */
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-        .about-hero {
-            min-height: 400px;
-            height: auto;
-            padding: 65px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
+  <link rel="stylesheet"
+        href="css/style.css?v=unified1">
 
-        .about-hero > p:last-child {
-            margin-top: 15px;
-        }
+  <link rel="stylesheet"
+        href="css/globalstepper-footer.css">
 
-        /* HEADER LOGO */
+  <style>
 
-        .site-header .logo img {
-            display: block;
-            width: 100%;
-            height: 54px;
-            object-fit: contain;
-        }
+    /* GLOBALSTEPPER ABOUT PAGE */
 
-        /* STORY LOGO */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-        .about-logo-card img {
-            display: block;
-            width: 100%;
-            max-width: 290px;
-            height: auto;
-            margin: 0 auto 20px;
-            object-fit: contain;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-       
-/* GLOBALSTEPPER FOOTER LOGO */
+    body {
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
 
-.site-footer .footer-brand img {
-    display: block;
-    width: 110px;
-    height: auto;
-    object-fit: contain;
-    margin-bottom: 20px;
-    padding: 0;
-    background: transparent !important;
-    border: none;
-    border-radius: 0;
-    filter: none !important;
-}
+    .about-page {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* TABLET */
+    .about-page h1,
+    .about-page h2,
+    .about-page h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
 
-        @media (max-width: 900px) {
-            .about-graffiti-logo {
-                max-width: 90%;
-                max-height: 220px;
-            }
-        }
+    .about-page .section-label {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
 
-        /* MOBILE */
+    /* ABOUT HERO */
 
-        @media (max-width: 768px) {
-            .about-hero {
-                min-height: 280px;
-                padding: 45px 15px;
-            }
+    .about-page .about-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 540px;
+      padding: 90px 24px;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
 
-            .about-graffiti-heading {
-                margin: 15px auto;
-            }
+    .about-hero::before {
+      content: "GS";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(250px, 43vw, 680px);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
 
-            .about-graffiti-logo {
-                width: 100%;
-                max-width: 100%;
-                max-height: 150px;
-            }
+    .about-page .about-hero .section-label {
+      color: #ccc;
+      margin-bottom: 40px;
+    }
 
-            .about-hero > p:last-child {
-                font-size: 0.95rem;
-                margin-top: 12px;
-            }
-        }
-    </style>
+    .about-graffiti-heading {
+      display: block;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 35px;
+      padding: 0;
+      line-height: 1;
+      text-align: center;
+    }
 
+    .about-graffiti-logo {
+      display: block;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 300px;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: none !important;
+      background: transparent !important;
+    }
 
-<link rel="stylesheet" href="css/globalstepper-footer.css">
-    
+    .about-logo-fallback {
+      display: none;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(48px, 11vw, 145px);
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .about-page .about-hero > p:last-child {
+      max-width: 700px;
+      margin: 15px auto 0;
+      color: #bbb;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    /* GLOBALSTEPPER BRAND STORY */
+
+    .about-page .about-story-section {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 80px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 110px 5%;
+      background: #fff;
+    }
+
+    .about-story-text {
+      min-width: 0;
+    }
+
+    .about-story-text .section-label {
+      color: #777;
+    }
+
+    .about-story-text h2 {
+      color: #111;
+      font-size: clamp(45px, 6vw, 85px);
+      font-weight: 900;
+      line-height: .95;
+      margin: 0 0 30px;
+    }
+
+    .about-story-text p:not(.section-label) {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+
+    /* STORY LOGO CARD */
+
+    .about-page .about-logo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+      padding: 45px 25px;
+      background: #f4f4f4;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+      text-align: center;
+    }
+
+    .about-logo-card img {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      margin: 0 auto 25px;
+      object-fit: contain;
+      transition: transform .4s ease;
+    }
+
+    .about-logo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-logo-card h2 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1;
+      font-weight: 900;
+      margin: 10px 0;
+    }
+
+    .about-logo-card p {
+      color: #777;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* MISSION AND VISION */
+
+    .about-page .mission-vision-section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: none;
+      padding: 85px 5%;
+      background: #f4f4f4;
+    }
+
+    .about-page .mission-card {
+      padding: 60px 45px;
+      background: #fff;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+      transition: border-color .3s ease;
+    }
+
+    .about-page .mission-card:hover {
+      border-color: #111;
+    }
+
+    .mission-card .section-label {
+      color: #777;
+    }
+
+    .mission-card h2 {
+      font-size: clamp(38px, 5vw, 65px);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 25px;
+    }
+
+    .mission-card p:not(.section-label) {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* GLOBALSTEPPER BRAND VALUES */
+
+    .about-page .brand-values-section {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 110px 5%;
+      background: #fff;
+    }
+
+    .brand-values-section .section-heading {
+      text-align: center;
+      margin: 0 auto 60px;
+    }
+
+    .brand-values-section .section-label {
+      color: #777;
+    }
+
+    .brand-values-section .section-heading h2 {
+      color: #111;
+      font-size: clamp(45px, 7vw, 85px);
+      line-height: .95;
+      font-weight: 900;
+      margin: 15px 0;
+    }
+
+    .about-page .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .about-page .value-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 260px;
+      padding: 30px 24px;
+      background: #f4f4f4;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+      text-align: left;
+      transition: transform .3s ease,
+                  background .3s ease;
+    }
+
+    .value-card > span {
+      display: block;
+      color: #aaa;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    .value-card h3 {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 15px;
+    }
+
+    .value-card p {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (hover: hover) {
+
+      .about-page .value-card:hover {
+        background: #111;
+        color: #fff;
+        transform: translateY(-5px);
+      }
+
+      .value-card:hover h3 {
+        color: #fff;
+      }
+
+      .value-card:hover p {
+        color: #bbb;
+      }
+
+    }
+
+    /* GLOBALSTEPPER CALL TO ACTION */
+
+    .about-page .about-cta {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: none;
+      min-height: 420px;
+      padding: 95px 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .about-cta .section-label {
+      color: #aaa;
+    }
+
+    .about-cta h2 {
+      max-width: 1000px;
+      color: #fff;
+      font-size: clamp(45px, 8vw, 100px);
+      font-weight: 900;
+      line-height: .95;
+      margin: 10px auto 25px;
+    }
+
+    .about-cta p:not(.section-label) {
+      max-width: 600px;
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 auto 35px;
+    }
+
+    .about-page .about-cta .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 16px 32px;
+      background: #fff;
+      color: #111;
+      border: 1px solid #fff;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .25s ease,
+                  color .25s ease;
+    }
+
+    .about-page .about-cta .btn:hover {
+      background: transparent;
+      color: #fff;
+    }
+
+    /* TABLET RESPONSIVENESS */
+
+    @media (max-width: 1050px) {
+
+      .about-page .about-story-section {
+        gap: 40px;
+        padding: 80px 5%;
+      }
+
+      .about-page .about-logo-card {
+        min-height: 380px;
+      }
+
+      .about-page .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-page .mission-card {
+        padding: 40px 30px;
+      }
+
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 768px) {
+
+      .about-page .about-hero {
+        min-height: 420px;
+        padding: 70px 18px;
+      }
+
+      .about-page .about-hero .section-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+      }
+
+      .about-graffiti-heading {
+        margin-bottom: 25px;
+      }
+
+      .about-graffiti-logo {
+        max-width: 100%;
+        max-height: 200px;
+      }
+
+      .about-page .about-hero > p:last-child {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .about-page .about-story-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 65px 5%;
+      }
+
+      .about-story-text h2 {
+        font-size: 48px;
+        margin-bottom: 25px;
+      }
+
+      .about-story-text p:not(.section-label) {
+        font-size: 14px;
+      }
+
+      .about-page .about-logo-card {
+        min-height: 320px;
+        padding: 35px 20px;
+      }
+
+      .about-logo-card img {
+        max-width: 190px;
+      }
+
+      .about-page .mission-vision-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 50px 5%;
+      }
+
+      .about-page .mission-card {
+        padding: 35px 25px;
+      }
+
+      .mission-card h2 {
+        font-size: 42px;
+      }
+
+      .mission-card p:not(.section-label) {
+        font-size: 14px;
+      }
+
+      .about-page .brand-values-section {
+        padding: 65px 5%;
+      }
+
+      .brand-values-section .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .brand-values-section .section-heading h2 {
+        font-size: 48px;
+      }
+
+      .about-page .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .about-page .value-card {
+        min-height: 230px;
+        padding: 22px 15px;
+      }
+
+      .value-card > span {
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      .value-card h3 {
+        font-size: 27px;
+      }
+
+      .value-card p {
+        font-size: 12px;
+      }
+
+      .about-page .about-cta {
+        min-height: 360px;
+        padding: 65px 18px;
+      }
+
+      .about-cta h2 {
+        font-size: 52px;
+      }
+
+      .about-cta p:not(.section-label) {
+        font-size: 13px;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .about-page .values-grid {
+        gap: 10px;
+      }
+
+      .about-page .value-card {
+        padding: 18px 12px;
+      }
+
+      .value-card h3 {
+        font-size: 24px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .about-page *,
+      .about-page *::before,
+      .about-page *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+  <link rel="stylesheet"
+        href="css/unified.css?v=1">
+
 </head>
 
-<body>
+<body class="gs-unified gs-page-about">
 
-    <!-- HEADER -->
+  <!-- UNIFIED GLOBALSTEPPER HEADER -->
 
-    <header class="site-header">
+  <header class="unified-header">
 
-        <nav class="navbar"
-             aria-label="Main navigation">
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
 
-            <a href="index.html"
-               class="logo"
-               aria-label="GLOBALSTEPPER home page">
+    <div class="unified-nav-inner">
 
-                <img
-                    src="media/images/logo.png"
-                    alt="GLOBALSTEPPER logo">
+      <a href="index.html"
+         class="unified-brand">
 
-            </a>
+        <img src="media/images/logo.png"
+             alt="">
 
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="nav-links">
-                ☰
-            </button>
+        <span>GLOBALSTEPPER</span>
 
-            <ul class="nav-links" id="nav-links">
+      </a>
 
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
+      <button
+        class="unified-menu"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
 
-                <li>
-                    <a href="products.html">Shop</a>
-                </li>
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
 
-                <li>
-                    <a href="about.html"
-                       aria-current="page">
-                        About
-                    </a>
-                </li>
+        <a href="index.html">HOME</a>
 
-                <li>
-                    <a href="contact.html">Contact</a>
-                </li>
+        <a href="products.html">SHOP</a>
 
-                <li>
-                    <a href="wishlist.html"
-                       class="wishlist-link">
+        <a href="about.html"
+           aria-current="page">
+          ABOUT
+        </a>
 
-                        Wishlist
+        <a href="contact.html">CONTACT</a>
 
-                        <span id="wishlist-count">0</span>
+        <a href="wishlist.html">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
 
-                    </a>
-                </li>
+        <a href="cart.html">
+          CART
+          <span id="cart-count">0</span>
+        </a>
 
-                <li>
-                    <button
-                        class="theme-toggle"
-                        id="theme-toggle"
-                        type="button"
-                        aria-label="Switch to dark mode"
-                        aria-pressed="false">
+      </nav>
 
-                        <span aria-hidden="true">☾</span>
+    </div>
 
-                        <span class="theme-toggle-text">
-                            Dark
-                        </span>
+  </header>
 
-                    </button>
-                </li>
+  <!-- MAIN ABOUT PAGE -->
 
-                <li>
-                    <a href="cart.html"
-                       class="cart-link">
+  <main class="about-page">
 
-                        Cart
+    <!-- GLOBALSTEPPER ABOUT HERO -->
 
-                        <span
-                            id="cart-count"
-                            aria-label="items in cart">
-                            0
-                        </span>
+    <section class="about-hero">
 
-                    </a>
-                </li>
+      <p class="section-label">
+        ESTABLISHED 2022
+      </p>
 
-            </ul>
+      <h1 class="about-graffiti-heading">
 
-        </nav>
-
-    </header>
-
-
-    <!-- MAIN CONTENT -->
-
-    <main class="about-page">
-
-
-        <!-- ABOUT HERO -->
-
-        <section class="about-hero">
-
-            <p class="section-label">
-                ESTABLISHED 2022
-            </p>
-
-            <h1 class="about-graffiti-heading">
-
-                
-<img
-    src="media/images/globalstepper-loader.png"
-    alt="GLOBALSTEPPER Graffiti Logo"
-    class="about-graffiti-logo"
->
-
-            </h1>
-
-            <p>
-                Every journey begins with one step.
-            </p>
-
-        </section>
-
-
-        <!-- OUR STORY -->
-
-        <section class="about-story-section">
-
-            <div class="about-story-text">
-
-                <p class="section-label">
-                    OUR STORY
-                </p>
-
-                <h2>
-                    The GLOBALSTEPPER Journey
-                </h2>
-
-                <p>
-                    GLOBALSTEPPER was created with a vision
-                    to produce streetwear that represents
-                    ambition, resilience and self-belief.
-                </p>
-
-                <p>
-                    The brand is based on the idea that every
-                    achievement begins with taking a first
-                    step. Each collection is designed to
-                    encourage confidence and progression.
-                </p>
-
-                <p>
-                    GLOBALSTEPPER combines bold designs,
-                    comfortable fits and meaningful
-                    storytelling to create clothing that
-                    represents more than fashion.
-                </p>
-
-            </div>
-
-
-            <!-- STORY LOGO CARD -->
-
-            <div class="about-logo-card">
-
-                <img
-                    src="media/images/logo.png"
-                    alt="GLOBALSTEPPER black and white globe logo">
-
-                <h2>
-                    GLOBALSTEPPER
-                </h2>
-
-                <p>
-                    Keep moving forward.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- MISSION AND VISION -->
-
-        <section class="mission-vision-section">
-
-            <article class="mission-card">
-
-                <p class="section-label">
-                    OUR MISSION
-                </p>
-
-                <h2>
-                    Inspiring Progress
-                </h2>
-
-                <p>
-                    To create premium streetwear that inspires
-                    people to move forward with confidence,
-                    determination and individuality.
-                </p>
-
-            </article>
-
-
-            <article class="mission-card">
-
-                <p class="section-label">
-                    OUR VISION
-                </p>
-
-                <h2>
-                    Building a Global Movement
-                </h2>
-
-                <p>
-                    To develop GLOBALSTEPPER into a recognised
-                    streetwear brand that represents ambition
-                    and personal growth.
-                </p>
-
-            </article>
-
-        </section>
-
-
-        <!-- BRAND VALUES -->
-
-        <section class="brand-values-section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    OUR VALUES
-                </p>
-
-                <h2>
-                    What GLOBALSTEPPER Represents
-                </h2>
-
-            </div>
-
-
-            <div class="values-grid">
-
-                <article class="value-card">
-
-                    <span aria-hidden="true">01</span>
-
-                    <h3>Ambition</h3>
-
-                    <p>
-                        Believing in a bigger vision and taking
-                        action to achieve it.
-                    </p>
-
-                </article>
-
-
-                <article class="value-card">
-
-                    <span aria-hidden="true">02</span>
-
-                    <h3>Confidence</h3>
-
-                    <p>
-                        Encouraging individuality and self-belief
-                        through meaningful streetwear.
-                    </p>
-
-                </article>
-
-
-                <article class="value-card">
-
-                    <span aria-hidden="true">03</span>
-
-                    <h3>Progression</h3>
-
-                    <p>
-                        Understanding that success is built
-                        one step at a time.
-                    </p>
-
-                </article>
-
-
-                <article class="value-card">
-
-                    <span aria-hidden="true">04</span>
-
-                    <h3>Quality</h3>
-
-                    <p>
-                        Creating comfortable products with
-                        bold and memorable designs.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- CALL TO ACTION -->
-
-        <section class="about-cta">
-
-            <p class="section-label">
-                TAKE THE NEXT STEP
-            </p>
-
-            <h2>
-                Explore the GLOBALSTEPPER Collection
-            </h2>
-
-            <p>
-                Discover streetwear designed for people
-                who choose their own path.
-            </p>
-
-            <a href="products.html" class="btn">
-                Shop the Collection
-            </a>
-
-        </section>
-
-    </main>
-
-
-
-<!-- GLOBALSTEPPER PREMIUM FOOTER -->
-
-<footer class="gs-premium-footer">
-
-  <div class="gs-footer-container">
-
-    <!-- GLOBALSTEPPER BRAND -->
-    <div class="gs-footer-brand">
-
-      <a href="index.html" class="gs-footer-logo-link">
         <img
           src="media/images/globalstepper-loader.png"
           alt="GLOBALSTEPPER"
-          class="gs-footer-loader-logo"
+          class="about-graffiti-logo"
+          onerror="this.style.display='none';document.getElementById('about-logo-fallback').style.display='block';"
         >
-      </a>
 
-      <p class="gs-footer-description">
-        Premium streetwear representing ambition,
-        confidence and progression.
+        <span
+          id="about-logo-fallback"
+          class="about-logo-fallback"
+        >
+          GLOBALSTEPPER
+        </span>
+
+      </h1>
+
+      <p>
+        EVERY JOURNEY BEGINS WITH ONE STEP.
       </p>
 
-    </div>
+    </section>
 
-    <!-- QUICK LINKS -->
-    <div class="gs-footer-column">
+    <!-- GLOBALSTEPPER BRAND STORY -->
 
-      <h2 class="gs-footer-heading">QUICK LINKS</h2>
+    <section class="about-story-section">
 
-      <a href="index.html">HOME</a>
-      <a href="products.html">SHOP</a>
-      <a href="about.html">ABOUT</a>
-      <a href="contact.html">CONTACT</a>
+      <div class="about-story-text">
 
-    </div>
+        <p class="section-label">
+          OUR STORY
+        </p>
 
-    <!-- CUSTOMER SUPPORT -->
-    <div class="gs-footer-column">
+        <h2>
+          The GLOBALSTEPPER Journey
+        </h2>
 
-      <h2 class="gs-footer-heading">
-        CUSTOMER SUPPORT
+        <p>
+          GLOBALSTEPPER was created with a vision
+          to produce streetwear that represents
+          ambition, resilience and self-belief.
+        </p>
+
+        <p>
+          The brand is based on the idea that every
+          achievement begins with taking a first
+          step. Each collection is designed to
+          encourage confidence and progression.
+        </p>
+
+        <p>
+          GLOBALSTEPPER combines bold designs,
+          comfortable fits and meaningful
+          storytelling to create clothing that
+          represents more than fashion.
+        </p>
+
+      </div>
+
+      <!-- GLOBALSTEPPER LOGO CARD -->
+
+      <div class="about-logo-card">
+
+        <img
+          src="media/images/logo.png"
+          alt="GLOBALSTEPPER black and white globe logo"
+          loading="lazy"
+        >
+
+        <h2>
+          GLOBALSTEPPER
+        </h2>
+
+        <p>
+          Keep moving forward.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="mission-vision-section">
+
+      <article class="mission-card">
+
+        <p class="section-label">
+          OUR MISSION
+        </p>
+
+        <h2>
+          Inspiring Progress
+        </h2>
+
+        <p>
+          To create premium streetwear that inspires
+          people to move forward with confidence,
+          determination and individuality.
+        </p>
+
+      </article>
+
+      <article class="mission-card">
+
+        <p class="section-label">
+          OUR VISION
+        </p>
+
+        <h2>
+          Building a Global Movement
+        </h2>
+
+        <p>
+          To develop GLOBALSTEPPER into a recognised
+          streetwear brand that represents ambition
+          and personal growth.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- GLOBALSTEPPER BRAND VALUES -->
+
+    <section class="brand-values-section">
+
+      <div class="section-heading">
+
+        <p class="section-label">
+          OUR VALUES
+        </p>
+
+        <h2>
+          What GLOBALSTEPPER Represents
+        </h2>
+
+      </div>
+
+      <div class="values-grid">
+
+        <!-- VALUE 001 -->
+
+        <article class="value-card">
+
+          <span aria-hidden="true">
+            01
+          </span>
+
+          <h3>
+            Ambition
+          </h3>
+
+          <p>
+            Believing in a bigger vision and taking
+            action to achieve it.
+          </p>
+
+        </article>
+
+        <!-- VALUE 002 -->
+
+        <article class="value-card">
+
+          <span aria-hidden="true">
+            02
+          </span>
+
+          <h3>
+            Confidence
+          </h3>
+
+          <p>
+            Encouraging individuality and self-belief
+            through meaningful streetwear.
+          </p>
+
+        </article>
+
+        <!-- VALUE 003 -->
+
+        <article class="value-card">
+
+          <span aria-hidden="true">
+            03
+          </span>
+
+          <h3>
+            Progression
+          </h3>
+
+          <p>
+            Understanding that success is built
+            one step at a time.
+          </p>
+
+        </article>
+
+        <!-- VALUE 004 -->
+
+        <article class="value-card">
+
+          <span aria-hidden="true">
+            04
+          </span>
+
+          <h3>
+            Quality
+          </h3>
+
+          <p>
+            Creating comfortable products with
+            bold and memorable designs.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- GLOBALSTEPPER CALL TO ACTION -->
+
+    <section class="about-cta">
+
+      <p class="section-label">
+        TAKE THE NEXT STEP
+      </p>
+
+      <h2>
+        Explore the GLOBALSTEPPER Collection
       </h2>
 
-      <a href="contact.html">CONTACT US</a>
-      <a href="wishlist.html">WISHLIST</a>
-      <a href="cart.html">SHOPPING CART</a>
+      <p>
+        Discover streetwear designed for people
+        who choose their own path.
+      </p>
+
+      <a href="products.html"
+         class="btn">
+
+        EXPLORE THE ARCHIVE
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
+
+  <footer class="gs-premium-footer">
+
+    <div class="gs-footer-container">
+
+      <div class="gs-footer-brand">
+
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
+        >
+
+          <img
+            src="media/images/globalstepper-loader.png"
+            alt="GLOBALSTEPPER"
+            class="gs-footer-loader-logo"
+          >
+
+        </a>
+
+        <p class="gs-footer-description">
+          Premium streetwear representing ambition,
+          confidence and progression.
+        </p>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          QUICK LINKS
+        </h2>
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          CUSTOMER SUPPORT
+        </h2>
+
+        <a href="contact.html">
+          CONTACT US
+        </a>
+
+        <a href="wishlist.html">
+          WISHLIST
+        </a>
+
+        <a href="cart.html">
+          SHOPPING CART
+        </a>
+
+      </div>
 
     </div>
 
-  </div>
+    <div class="gs-footer-bottom">
 
-  <!-- COPYRIGHT AND SLOGAN -->
-  <div class="gs-footer-bottom">
+      <div class="gs-footer-copyright">
 
-    <div class="gs-footer-copyright">
-      © <span id="current-year">2026</span>
-      GLOBALSTEPPER. ALL RIGHTS RESERVED.
+        © <span id="current-year">2026</span>
+        GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
+      </div>
+
+      <div class="gs-footer-signature">
+        BUILT FOR THOSE WHO KEEP STEPPING.
+      </div>
+
     </div>
 
-    <div class="gs-footer-signature">
-      BUILT FOR THOSE WHO KEEP STEPPING.
-    </div>
+  </footer>
 
-  </div>
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
 
-</footer>
+  <script src="js/script.js?v=unified1"></script>
 
+  <script>
 
-    <!-- EXISTING WEBSITE JAVASCRIPT -->
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
 
-    <script src="js/script.js"></script>
+        const year = document.getElementById(
+          "current-year"
+        );
+
+        if (year) {
+
+          year.textContent =
+            new Date().getFullYear();
+
+        }
+
+      }
+    );
+
+  </script>
 
 </body>
-
 </html>
