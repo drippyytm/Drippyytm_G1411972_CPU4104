@@ -1,53 +1,27 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Your saved GLOBALSTEPPER streetwear collections.">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <title>Wishlist | GLOBALSTEPPER</title>
 
-  <meta
-    name="description"
-    content="Your GLOBALSTEPPER wishlist. Save your favourite streetwear pieces and explore THE ARCHIVE."
-  >
-
-  <meta name="theme-color" content="#ffffff">
-
-  <title>MY WISHLIST | GLOBALSTEPPER</title>
-
-  <link
-    rel="icon"
-    type="image/png"
-    href="media/images/globalstepper-loader.png"
-  >
-
+  <link rel="icon" href="media/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=unified1">
+  <link rel="stylesheet" href="css/globalstepper-footer.css">
 
   <style>
-    /* ======================================
-       GLOBALSTEPPER WISHLIST
-    ====================================== */
 
-    *,
-    *::before,
-    *::after {
+    /* GLOBALSTEPPER WISHLIST */
+
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -59,834 +33,1489 @@
       margin: 0;
       background: #fff;
       color: #111;
-      font-family: "Barlow Condensed", Arial, sans-serif;
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
     }
 
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
+    .wishlist-page {
+      width: 100%;
       max-width: 100%;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    /* HEADER */
-
-    .gs-header {
-      position: relative;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      min-height: 84px;
-      padding: 15px 5%;
-      background: #fff;
-      border-bottom: 1px solid #e8e8e8;
-    }
-
-    .gs-logo img {
-      width: 175px;
-      max-height: 58px;
-      object-fit: contain;
-    }
-
-    .gs-nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .gs-nav a {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: opacity .2s;
-    }
-
-    .gs-nav a:hover {
-      opacity: .55;
-    }
-
-    .gs-nav a.active {
-      text-decoration: underline;
-      text-underline-offset: 6px;
-    }
-
-    .gs-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .gs-header-actions a {
-      font-size: 17px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .gs-menu-toggle {
-      display: none;
       padding: 0;
-      background: none;
-      border: 0;
-      color: #111;
-      font-size: 28px;
+      margin: 0;
     }
 
-    /* HERO */
+    .wishlist-page h1,
+    .wishlist-page h2,
+    .wishlist-page h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
 
-    .wishlist-hero {
-      padding: 95px 5% 85px;
+    /* WISHLIST HERO */
+
+    .wishlist-page .wishlist-hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 440px;
+      padding: 85px 20px;
       background: #111;
       color: #fff;
       text-align: center;
+      overflow: hidden;
     }
 
-    .wishlist-eyebrow {
-      margin: 0 0 15px;
-      font-size: 15px;
+    .wishlist-hero::before {
+      content: "GS";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(250px, 43vw, 680px);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .wishlist-hero .section-label {
+      color: #bbb;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 0 0 25px;
     }
 
-    .wishlist-hero h1 {
-      margin: 0;
-      font-size: clamp(65px, 11vw, 145px);
+    .wishlist-page .wishlist-hero h1 {
+      color: #fff;
+      font-size: clamp(75px, 13vw, 170px);
       font-weight: 900;
       line-height: .9;
-      letter-spacing: -2px;
+      margin: 0 0 25px;
     }
 
-    .wishlist-hero-description {
-      max-width: 600px;
-      margin: 28px auto 0;
-      color: #ccc;
-      font-size: 19px;
-      line-height: 1.5;
+    .wishlist-hero p:last-child {
+      color: #bbb;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.8;
+      letter-spacing: 3px;
+      margin: 0;
     }
 
-    /* MAIN CONTAINER */
+    /* WISHLIST CONTENT */
 
-    .wishlist-container {
-      max-width: 1500px;
-      min-height: 55vh;
-      margin: auto;
-      padding: 65px 5% 110px;
+    .wishlist-page .wishlist-section {
+      width: min(1400px, 92%);
+      min-height: 450px;
+      margin: 0 auto;
+      padding: 65px 0 100px;
+      background: #fff;
     }
 
-    .wishlist-heading {
+    .wishlist-toolbar {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 20px;
-      padding: 25px 0;
-      margin-bottom: 40px;
-      border-top: 2px solid #111;
-      border-bottom: 1px solid #ddd;
+      padding: 22px 0;
+      margin-bottom: 35px;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
     }
 
-    .wishlist-heading-label {
-      display: block;
-      margin-bottom: 8px;
+    .wishlist-toolbar h2 {
+      color: #111;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 10px;
+    }
+
+    .wishlist-total {
       color: #777;
-      font-size: 14px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
     }
 
-    .wishlist-heading h2 {
-      margin: 0;
-      font-size: clamp(35px, 5vw, 65px);
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .wishlist-heading a {
-      padding-bottom: 4px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
-
-    /* PRODUCT GRID */
-
-    #wishlist-products {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 25px;
-      align-items: start;
-    }
-
-    .shop-product-card {
-      position: relative;
-      min-width: 0;
-      background: #fff;
-    }
-
-    .shop-product-image {
-      position: relative;
-      display: flex;
+    .wishlist-clear-button {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      padding: 12px;
-      overflow: hidden;
-      background: #f5f5f5;
-    }
-
-    .shop-product-image > a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .shop-product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      transition: transform .35s ease;
-    }
-
-    .shop-product-card:hover
-    .shop-product-image img {
-      transform: scale(1.035);
-    }
-
-    /* SOLD OUT BADGE */
-
-    .archive-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 5;
-      padding: 8px 13px;
-      background: #111;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-    }
-
-    /* REMOVE BUTTON */
-
-    .wishlist-remove-button {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
+      min-height: 42px;
+      padding: 12px 20px;
       background: #fff;
       color: #111;
       border: 1px solid #ddd;
-      border-radius: 50%;
-      font-size: 30px;
-      line-height: 1;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
       cursor: pointer;
-      transition: background .2s, color .2s;
+      transition: .25s ease;
     }
 
-    .wishlist-remove-button:hover {
+    .wishlist-clear-button:hover {
       background: #111;
       color: #fff;
+      border-color: #111;
+    }
+
+    .wishlist-clear-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    /* MATCHING PRODUCT GRID */
+
+    .wishlist-page #gs-saved-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 22px;
+      width: 100%;
+      margin: 0;
+    }
+
+    .wishlist-page .gs-shared-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .wishlist-page .gs-shared-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #f0f0f0;
+      overflow: hidden;
+    }
+
+    .wishlist-page .gs-shared-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;
+      object-position: center;
+      transform: none !important;
+    }
+
+    .wishlist-page .sold-badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      z-index: 3;
+      background: #111;
+      color: #fff;
+      padding: 10px 13px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      pointer-events: none;
+    }
+
+    /* REMOVE WISHLIST HEART */
+
+    .wishlist-page .gs-remove-heart {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      border: 0;
+      border-radius: 50%;
+      font-size: 23px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gs-remove-heart:hover {
+      background: #444;
+    }
+
+    /* QUICK VIEW BUTTON */
+
+    .wishlist-page .gs-wishlist-view {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 4;
+      display: block;
+      width: 100%;
+      padding: 17px 10px;
+      background: #111;
+      color: #fff;
+      border: 0;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    .gs-wishlist-view:hover {
+      background: #333;
     }
 
     /* PRODUCT INFORMATION */
 
-    .shop-product-info {
-      padding: 18px 2px 10px;
+    .wishlist-page .product-info {
+      padding: 18px 2px 0;
+      background: transparent;
+      text-align: left;
     }
 
-    .product-category {
-      margin: 0 0 8px;
-      color: #777;
-      font-size: 13px;
+    .wishlist-page .product-category {
+      color: #888;
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: 2px;
-      text-transform: uppercase;
+      margin: 0 0 10px;
     }
 
-    .shop-product-info h2 {
-      min-height: 48px;
-      margin: 0 0 12px;
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-
-    .product-price {
-      margin: 0 0 18px;
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .product-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .product-button,
-    .add-to-cart-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px;
-      border: 1px solid #111;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .product-button {
-      background: #fff;
+    .wishlist-page .product-name {
       color: #111;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0;
     }
 
-    .product-button:hover {
-      background: #111;
-      color: #fff;
+    .wishlist-page .product-price {
+      color: #111;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 11px 0;
     }
 
-    .add-to-cart-btn:disabled {
-      background: #e8e8e8;
-      border-color: #e8e8e8;
+    .wishlist-page .product-status {
       color: #777;
-      cursor: not-allowed;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin: 10px 0;
+    }
+
+    .remove-item-button {
+      display: inline-block;
+      padding: 0 0 3px;
+      margin-top: 12px;
+      background: transparent;
+      color: #777;
+      border: 0;
+      border-bottom: 1px solid #aaa;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .remove-item-button:hover {
+      color: #111;
+      border-color: #111;
     }
 
     /* EMPTY WISHLIST */
 
-    #empty-wishlist {
-      max-width: 650px;
-      margin: 35px auto;
-      padding: 70px 25px;
+    .wishlist-page .gs-wishlist-empty {
+      padding: 75px 20px;
+      background: #f4f4f4;
+      border: 1px solid #e5e5e5;
       text-align: center;
     }
 
-    .empty-heart {
-      margin-bottom: 20px;
-      font-size: 85px;
-      line-height: 1;
+    .gs-wishlist-empty[hidden],
+    #gs-saved-grid[hidden] {
+      display: none !important;
     }
 
-    #empty-wishlist h2 {
-      margin: 0 0 15px;
-      font-size: clamp(35px, 6vw, 55px);
-      font-weight: 900;
+    .wishlist-empty-icon {
+      display: block;
+      color: #111;
+      font-family: Arial, sans-serif;
+      font-size: 75px;
       line-height: 1;
+      margin: 0 auto 25px;
     }
 
-    #empty-wishlist p {
-      margin-bottom: 30px;
+    .gs-wishlist-empty h2 {
+      color: #111;
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1;
+      margin: 0 0 20px;
+    }
+
+    .gs-wishlist-empty p {
+      max-width: 480px;
       color: #777;
-      font-size: 19px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 0 auto 30px;
     }
 
-    .explore-button {
+    .wishlist-shop-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 52px;
-      padding: 15px 35px;
+      min-height: 50px;
+      padding: 16px 30px;
       background: #111;
       color: #fff;
-      font-size: 17px;
-      font-weight: 900;
+      border: 1px solid #111;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 2px;
-      transition: background .2s;
+      text-decoration: none;
+      transition: .25s ease;
     }
 
-    .explore-button:hover {
-      background: #444;
+    .wishlist-shop-button:hover {
+      background: #fff;
+      color: #111;
     }
 
-    /* NOTIFICATION */
+    .wishlist-notice {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 30px 0 0;
+      text-align: center;
+    }
 
-    .cart-notification {
-      position: fixed;
-      right: 20px;
-      bottom: 25px;
-      z-index: 9999;
-      max-width: 340px;
-      padding: 16px 22px;
+    /* GLOBALSTEPPER BRAND SECTION */
+
+    .wishlist-brand-section {
+      width: 100%;
+      padding: 90px 20px;
       background: #111;
       color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .3s, transform .3s;
+      text-align: center;
     }
 
-    .cart-notification.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* FOOTER */
-
-    .gs-footer {
-      padding: 65px 5% 25px;
-      background: #111;
+    .wishlist-brand-section h2 {
       color: #fff;
-    }
-
-    .gs-footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 50px;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    .gs-footer-logo {
-      width: 180px;
-      max-height: 85px;
-      object-fit: contain;
-      margin-bottom: 15px;
-    }
-
-    .gs-footer h3 {
-      font-size: 20px;
+      font-size: clamp(55px, 9vw, 115px);
       font-weight: 900;
-      letter-spacing: 1px;
+      line-height: 1;
+      margin: 0 0 20px;
     }
 
-    .gs-footer p,
-    .gs-footer a {
-      color: #ccc;
-      font-size: 17px;
-      line-height: 1.7;
+    .wishlist-brand-section p {
+      color: #bbb;
+      font-size: 11px;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin: 0;
     }
 
-    .gs-footer-links {
+    /* QUICK VIEW MODAL */
+
+    #gsWishlistModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,.82);
+    }
+
+    #gsWishlistModal.open {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
 
-    .gs-footer-bottom {
-      max-width: 1400px;
-      margin: 45px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid #444;
-      color: #aaa;
-      font-size: 14px;
-      letter-spacing: 1px;
+    .gs-wishlist-modal-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(850px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      color: #111;
     }
 
-    /* TABLET */
-
-    @media (max-width: 1100px) {
-      #wishlist-products {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-      }
+    #gsWishlistModalImage {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      object-fit: contain;
+      background: #f0f0f0;
     }
 
-    /* MOBILE NAVIGATION */
-
-    @media (max-width: 800px) {
-      .gs-header {
-        flex-wrap: wrap;
-        min-height: 70px;
-      }
-
-      .gs-logo img {
-        width: 135px;
-      }
-
-      .gs-menu-toggle {
-        display: block;
-      }
-
-      .gs-nav {
-        display: none;
-        order: 4;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        width: 100%;
-        padding: 12px 0;
-      }
-
-      .gs-nav.show {
-        display: flex;
-      }
-
-      .gs-nav a {
-        padding: 13px 0;
-        border-bottom: 1px solid #eee;
-      }
-
-      .gs-header-actions {
-        margin-left: auto;
-        gap: 12px;
-      }
-
-      .wishlist-hero {
-        padding: 80px 5%;
-      }
-
-      .gs-footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .gs-footer-brand {
-        grid-column: 1 / -1;
-      }
+    .gs-wishlist-modal-details {
+      padding: 65px 35px 35px;
     }
 
-    /* SMALL MOBILE */
+    .gs-wishlist-modal-details h2 {
+      color: #111;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 20px 0;
+    }
 
-    @media (max-width: 600px) {
-      .wishlist-container {
-        padding: 40px 4% 70px;
+    .gs-wishlist-modal-label {
+      color: #777;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    #gsWishlistModalPrice {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .gs-wishlist-modal-description {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.9;
+      margin-top: 20px;
+    }
+
+    .gs-wishlist-modal-soldout {
+      display: block;
+      width: 100%;
+      margin-top: 30px;
+      padding: 18px;
+      background: #111;
+      color: #fff;
+      border: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: not-allowed;
+    }
+
+    #gsWishlistModalClose {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      color: #111;
+      border: 0;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* TABLET RESPONSIVE */
+
+    @media (max-width: 1050px) {
+
+      .wishlist-page #gs-saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
 
-      .wishlist-hero h1 {
-        font-size: clamp(54px, 13vw, 85px);
-        letter-spacing: -1px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 768px) {
+
+      .wishlist-page .wishlist-hero {
+        min-height: 350px;
+        padding: 65px 15px;
       }
 
-      .wishlist-hero-description {
-        font-size: 16px;
+      .wishlist-page .wishlist-hero h1 {
+        font-size: clamp(65px, 15vw, 110px);
       }
 
-      .wishlist-heading {
-        align-items: center;
+      .wishlist-hero p:last-child {
+        font-size: 10px;
+        letter-spacing: 2px;
       }
 
-      .wishlist-heading h2 {
-        font-size: 35px;
+      .wishlist-page .wishlist-section {
+        padding: 40px 0 65px;
       }
 
-      .wishlist-heading a {
-        font-size: 13px;
+      .wishlist-toolbar {
+        margin-bottom: 25px;
       }
 
-      #wishlist-products {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-        gap: 12px;
+      .wishlist-toolbar h2 {
+        font-size: 26px;
       }
 
-      .shop-product-image {
-        aspect-ratio: 3 / 4;
-        padding: 6px;
+      .wishlist-clear-button {
+        padding: 12px;
+        font-size: 9px;
       }
 
-      .shop-product-info h2 {
-        min-height: 56px;
-        font-size: 17px;
+      .wishlist-page #gs-saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
 
-      .product-price {
+      .wishlist-page .product-name {
+        font-size: 21px;
+      }
+
+      .wishlist-page .sold-badge {
+        top: 9px;
+        left: 9px;
+        padding: 8px;
+        font-size: 8px;
+      }
+
+      .wishlist-page .gs-remove-heart {
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+      }
+
+      .wishlist-page .gs-wishlist-view {
+        padding: 13px 6px;
+        font-size: 9px;
+      }
+
+      .wishlist-page .product-status {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .wishlist-page .gs-wishlist-empty {
+        padding: 55px 20px;
+      }
+
+      .wishlist-brand-section {
+        padding: 65px 15px;
+      }
+
+      .gs-wishlist-modal-content {
+        grid-template-columns: 1fr;
+      }
+
+      #gsWishlistModalImage {
+        height: 300px;
+        min-height: 0;
+      }
+
+      .gs-wishlist-modal-details {
+        padding: 30px 25px;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .wishlist-page #gs-saved-grid {
+        gap: 10px;
+      }
+
+      .wishlist-page .product-name {
         font-size: 18px;
       }
 
-      .archive-badge {
-        top: 8px;
-        left: 7px;
-        padding: 6px;
-        font-size: 10px;
-      }
-
-      .wishlist-remove-button {
-        top: 8px;
-        right: 7px;
-        width: 37px;
-        height: 37px;
-        font-size: 25px;
-      }
-
-      .product-button,
-      .add-to-cart-btn {
-        min-height: 40px;
-        font-size: 12px;
-      }
-
-      #empty-wishlist {
-        padding: 45px 15px;
-      }
-
-      .gs-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .gs-footer-brand {
-        grid-column: auto;
-      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
   </style>
+
+  <link rel="stylesheet" href="css/unified.css?v=1">
+
 </head>
 
-<body class="wishlist-page">
+<body class="gs-unified gs-page-wishlist">
 
-  <!-- =====================================
-       HEADER
-  ===================================== -->
+  <!-- UNIFIED GLOBALSTEPPER HEADER -->
 
-  <header class="gs-header">
+  <header class="unified-header">
 
-    <a
-      class="gs-logo"
-      href="index.html"
-      aria-label="GLOBALSTEPPER home"
-    >
-      <img
-        src="media/images/globalstepper-loader.png"
-        alt="GLOBALSTEPPER"
-      >
-    </a>
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
 
-    <nav
-      class="gs-nav"
-      id="nav-links"
-      aria-label="Main navigation"
-    >
-      <a href="index.html">HOME</a>
-      <a href="products.html">SHOP</a>
-      <a href="about.html">ABOUT</a>
-      <a href="contact.html">CONTACT</a>
-    </nav>
+    <div class="unified-nav-inner">
 
-    <div class="gs-header-actions">
+      <a href="index.html" class="unified-brand">
 
-      <a
-        href="wishlist.html"
-        aria-label="View wishlist"
-      >
-        ♡ <span id="wishlist-count">0</span>
-      </a>
+        <img src="media/images/logo.png" alt="">
 
-      <a
-        href="cart.html"
-        aria-label="View shopping cart"
-      >
-        BAG (<span id="cart-count">0</span>)
+        <span>GLOBALSTEPPER</span>
+
       </a>
 
       <button
-        class="gs-menu-toggle"
+        class="unified-menu"
         id="menu-toggle"
         type="button"
         aria-label="Open navigation menu"
         aria-expanded="false"
+        aria-controls="nav-links"
       >
         ☰
       </button>
+
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="wishlist.html" aria-current="page">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
+
+        <a href="cart.html">
+          CART
+          <span id="cart-count">0</span>
+        </a>
+
+      </nav>
 
     </div>
 
   </header>
 
-  <!-- =====================================
-       WISHLIST HERO
-  ===================================== -->
+  <!-- GLOBALSTEPPER WISHLIST -->
 
-  <main>
+  <main class="wishlist-page">
+
+    <!-- WISHLIST HERO -->
 
     <section class="wishlist-hero">
 
-      <p class="wishlist-eyebrow">
-        GLOBALSTEPPER — ESTABLISHED 2022
+      <p class="section-label">
+        GLOBALSTEPPER / YOUR COLLECTION
       </p>
 
-      <h1>MY WISHLIST</h1>
+      <h1>YOUR WISHLIST</h1>
 
-      <p class="wishlist-hero-description">
-        Your favourite pieces, all in one place.
-        Save the designs that represent your style
-        and revisit them whenever you want.
+      <p>
+        SAVE YOUR FAVOURITES. KEEP STEPPING.
       </p>
 
     </section>
 
-    <!-- =====================================
-         WISHLIST PRODUCTS
-    ===================================== -->
+    <!-- WISHLIST COLLECTION -->
 
-    <div class="wishlist-container">
+    <section class="wishlist-section">
 
-      <div class="wishlist-heading">
+      <div class="wishlist-toolbar">
 
         <div>
 
-          <span class="wishlist-heading-label">
-            YOUR SAVED PIECES
-          </span>
+          <h2>SAVED ITEMS</h2>
 
-          <h2>THE COLLECTION</h2>
+          <p
+            class="wishlist-total"
+            id="gs-saved-total"
+            aria-live="polite"
+          >
+            0 SAVED ITEMS
+          </p>
 
         </div>
 
-        <a href="products.html">
-          EXPLORE THE ARCHIVE
-        </a>
+        <button
+          class="wishlist-clear-button"
+          id="gs-clear-saved"
+          type="button"
+          disabled
+        >
+          CLEAR WISHLIST
+        </button>
 
       </div>
 
-      <!--
-        JavaScript automatically adds saved
-        products into this container.
-      -->
+      <!-- SAVED PRODUCTS -->
 
-      <section
-        id="wishlist-products"
-        aria-label="Saved wishlist products"
-        aria-live="polite"
-      ></section>
-
-      <!-- =====================================
-           EMPTY WISHLIST MESSAGE
-      ===================================== -->
-
-      <section
-        id="empty-wishlist"
+      <div
+        class="gs-shared-grid"
+        id="gs-saved-grid"
         hidden
+      ></div>
+
+      <!-- EMPTY WISHLIST -->
+
+      <div
+        class="gs-wishlist-empty"
+        id="gs-saved-empty"
       >
 
-        <div
-          class="empty-heart"
+        <span
+          class="wishlist-empty-icon"
           aria-hidden="true"
         >
           ♡
-        </div>
+        </span>
 
-        <h2>YOUR WISHLIST IS EMPTY</h2>
+        <h2>
+          YOUR WISHLIST IS EMPTY
+        </h2>
 
         <p>
-          You haven't saved any pieces yet.
-          Explore THE ARCHIVE and tap the heart
-          on any product to add it to your wishlist.
+          Explore the GLOBALSTEPPER archive and tap
+          the heart on your favourite pieces to
+          save them here.
         </p>
 
         <a
           href="products.html"
-          class="explore-button"
+          class="wishlist-shop-button"
         >
           EXPLORE THE ARCHIVE
         </a>
 
-      </section>
+      </div>
 
-    </div>
+      <p class="wishlist-notice">
+        Archived products are sold out and are
+        no longer available for purchase.
+        Your wishlist is saved on this browser.
+      </p>
+
+      <p
+        class="wishlist-notice"
+        id="gs-wishlist-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
+
+    <!-- GLOBALSTEPPER BRAND MESSAGE -->
+
+    <section class="wishlist-brand-section">
+
+      <h2>GLOBAL NOT LOCAL.</h2>
+
+      <p>
+        THE WORLD IS YOURS. STEP INTO IT.
+      </p>
+
+    </section>
 
   </main>
 
-  <!-- =====================================
-       PREMIUM FOOTER
-  ===================================== -->
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
 
-  <footer class="gs-footer">
+  <footer class="gs-premium-footer">
 
-    <div class="gs-footer-grid">
+    <div class="gs-footer-container">
 
       <div class="gs-footer-brand">
 
-        <img
-          class="gs-footer-logo"
-          src="media/images/globalstepper-loader.png"
-          alt="GLOBALSTEPPER"
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
         >
 
-        <p>
+          <img
+            src="media/images/globalstepper-loader.png"
+            alt="GLOBALSTEPPER"
+            class="gs-footer-loader-logo"
+          >
+
+        </a>
+
+        <p class="gs-footer-description">
           Premium streetwear representing ambition,
           confidence and progression.
         </p>
 
-        <p>
-          THE WORLD IS YOURS. STEP INTO IT.
-        </p>
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          QUICK LINKS
+        </h2>
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
 
       </div>
 
-      <div>
+      <div class="gs-footer-column">
 
-        <h3>QUICK LINKS</h3>
+        <h2 class="gs-footer-heading">
+          CUSTOMER SUPPORT
+        </h2>
 
-        <div class="gs-footer-links">
+        <a href="contact.html">CONTACT US</a>
 
-          <a href="index.html">HOME</a>
-          <a href="products.html">SHOP</a>
-          <a href="about.html">ABOUT</a>
-          <a href="contact.html">CONTACT</a>
+        <a href="wishlist.html">WISHLIST</a>
 
-        </div>
-
-      </div>
-
-      <div>
-
-        <h3>CUSTOMER SUPPORT</h3>
-
-        <div class="gs-footer-links">
-
-          <a href="contact.html">CONTACT US</a>
-          <a href="wishlist.html">MY WISHLIST</a>
-          <a href="cart.html">SHOPPING BAG</a>
-
-        </div>
+        <a href="cart.html">SHOPPING CART</a>
 
       </div>
 
     </div>
 
     <div class="gs-footer-bottom">
-      © <span id="current-year">2026</span>
-      GLOBALSTEPPER. ALL RIGHTS RESERVED.
-      ESTABLISHED IN 2022.
+
+      <div class="gs-footer-copyright">
+
+        © <span id="current-year">2026</span>
+        GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
+      </div>
+
+      <div class="gs-footer-signature">
+        BUILT FOR THOSE WHO KEEP STEPPING.
+      </div>
+
     </div>
 
   </footer>
 
-  <!-- =====================================
-       GLOBALSTEPPER JAVASCRIPT
-  ===================================== -->
+  <!-- WISHLIST QUICK VIEW MODAL -->
 
-  <script src="js/script.js?v=20261119-final"></script>
+  <div
+    id="gsWishlistModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gsWishlistModalName"
+    aria-hidden="true"
+  >
+
+    <div class="gs-wishlist-modal-content">
+
+      <button
+        id="gsWishlistModalClose"
+        type="button"
+        aria-label="Close quick view"
+      >
+        ×
+      </button>
+
+      <img
+        id="gsWishlistModalImage"
+        alt=""
+      >
+
+      <div class="gs-wishlist-modal-details">
+
+        <p class="gs-wishlist-modal-label">
+          GLOBALSTEPPER / THE ARCHIVE
+        </p>
+
+        <h2 id="gsWishlistModalName"></h2>
+
+        <div id="gsWishlistModalPrice"></div>
+
+        <p class="gs-wishlist-modal-description">
+          A previous GLOBALSTEPPER release.
+          This piece is part of our archive and
+          is no longer available for purchase.
+        </p>
+
+        <button
+          class="gs-wishlist-modal-soldout"
+          type="button"
+          disabled
+        >
+          SOLD OUT
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
+
+  <script src="js/script.js?v=unified1"></script>
+
+  <!-- WISHLIST PAGE FUNCTIONALITY -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        /* WISHLIST STORAGE */
+
+        const storageKey = "globalstepperWishlist";
+
+        /* GLOBALSTEPPER ARCHIVE PRODUCTS */
+
+        const archiveProducts = [
+
+          {
+            id: "1",
+            name: "Grey No Love Lost Tracksuit",
+            category: "TRACKSUITS / 001",
+            price: 195,
+            image: "images/global tracksuit 1.jpeg"
+          },
+
+          {
+            id: "2",
+            name: "Black Been Da Goat Tracksuit",
+            category: "TRACKSUITS / 002",
+            price: 195,
+            image: "images/global tracksuit 2.jpeg"
+          },
+
+          {
+            id: "3",
+            name: "Signature Tracksuit",
+            category: "TRACKSUITS / 003",
+            price: 195,
+            image: "images/global tracksuit 3.jpeg"
+          },
+
+          {
+            id: "4",
+            name: "Grey Logo Short Set",
+            category: "SHORT SETS / 004",
+            price: 130,
+            image: "images/shortset.jpeg"
+          }
+
+        ];
+
+        const grid = document.getElementById(
+          "gs-saved-grid"
+        );
+
+        const emptyState = document.getElementById(
+          "gs-saved-empty"
+        );
+
+        const total = document.getElementById(
+          "gs-saved-total"
+        );
+
+        const clearButton = document.getElementById(
+          "gs-clear-saved"
+        );
+
+        const statusMessage = document.getElementById(
+          "gs-wishlist-message"
+        );
+
+        /* AUTOMATIC COPYRIGHT YEAR */
+
+        const year = document.getElementById(
+          "current-year"
+        );
+
+        if (year) {
+          year.textContent = new Date().getFullYear();
+        }
+
+        /* READ WISHLIST */
+
+        function readSavedItems() {
+
+          try {
+
+            const stored = JSON.parse(
+              localStorage.getItem(storageKey) || "[]"
+            );
+
+            if (!Array.isArray(stored)) {
+              return [];
+            }
+
+            return [...new Set(
+              stored.map(function (item) {
+
+                if (item && typeof item === "object") {
+                  return String(item.id);
+                }
+
+                return String(item);
+
+              })
+            )].filter(function (id) {
+
+              return archiveProducts.some(
+                function (product) {
+                  return product.id === id;
+                }
+              );
+
+            });
+
+          } catch (error) {
+
+            statusMessage.textContent =
+              "Your saved items could not be loaded.";
+
+            return [];
+
+          }
+
+        }
+
+        /* SAVE WISHLIST */
+
+        function writeSavedItems(items) {
+
+          try {
+
+            localStorage.setItem(
+              storageKey,
+              JSON.stringify(items.map(Number))
+            );
+
+            window.dispatchEvent(
+              new Event("globalstepper:wishlist-changed")
+            );
+
+            return true;
+
+          } catch (error) {
+
+            statusMessage.textContent =
+              "Your browser could not save these changes.";
+
+            return false;
+
+          }
+
+        }
+
+        /* UPDATE HEADER COUNTER */
+
+        function updateHeaderCount(count) {
+
+          document.querySelectorAll(
+            "#wishlist-count, .wishlist-count"
+          ).forEach(function (element) {
+
+            element.textContent = count;
+
+            element.setAttribute(
+              "aria-label",
+              count + " items in wishlist"
+            );
+
+          });
+
+        }
+
+        /* RENDER WISHLIST */
+
+        function renderSavedItems() {
+
+          const savedIds = readSavedItems();
+
+          const savedProducts = savedIds
+            .map(function (id) {
+
+              return archiveProducts.find(
+                function (product) {
+                  return product.id === id;
+                }
+              );
+
+            })
+            .filter(Boolean);
+
+          const count = savedProducts.length;
+
+          grid.innerHTML = "";
+
+          total.textContent =
+            count + (
+              count === 1
+                ? " SAVED ITEM"
+                : " SAVED ITEMS"
+            );
+
+          updateHeaderCount(count);
+
+          clearButton.disabled = count === 0;
+
+          emptyState.hidden = count !== 0;
+
+          grid.hidden = count === 0;
+
+          savedProducts.forEach(function (product) {
+
+            const card = document.createElement(
+              "article"
+            );
+
+            card.className = "gs-shared-card";
+
+            card.dataset.productId = product.id;
+
+            card.innerHTML = `
+
+              <div class="gs-shared-image">
+
+                <span class="sold-badge">
+                  SOLD OUT
+                </span>
+
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                >
+
+                <button
+                  class="gs-remove-heart"
+                  type="button"
+                  data-remove-id="${product.id}"
+                  aria-label="Remove ${product.name} from wishlist"
+                >
+                  ♥
+                </button>
+
+                <button
+                  class="gs-wishlist-view"
+                  type="button"
+                  data-view-id="${product.id}"
+                >
+                  QUICK VIEW
+                </button>
+
+              </div>
+
+              <div class="product-info">
+
+                <p class="product-category">
+                  ${product.category}
+                </p>
+
+                <h3 class="product-name">
+                  ${product.name.toUpperCase()}
+                </h3>
+
+                <p class="product-price">
+                  £${product.price.toFixed(2)}
+                </p>
+
+                <p class="product-status">
+                  SOLD OUT — ARCHIVED
+                </p>
+
+                <button
+                  class="remove-item-button"
+                  type="button"
+                  data-remove-id="${product.id}"
+                >
+                  REMOVE FROM WISHLIST
+                </button>
+
+              </div>
+
+            `;
+
+            grid.appendChild(card);
+
+          });
+
+        }
+
+        /* REMOVE SAVED PRODUCT */
+
+        function removeSavedItem(id) {
+
+          const product = archiveProducts.find(
+            function (item) {
+              return item.id === String(id);
+            }
+          );
+
+          const updated = readSavedItems().filter(
+            function (savedId) {
+              return savedId !== String(id);
+            }
+          );
+
+          if (writeSavedItems(updated)) {
+
+            renderSavedItems();
+
+            statusMessage.textContent =
+              product
+                ? product.name + " removed from wishlist."
+                : "Item removed from wishlist.";
+
+          }
+
+        }
+
+        /* CLEAR WISHLIST */
+
+        clearButton.addEventListener(
+          "click",
+          function () {
+
+            if (!readSavedItems().length) {
+              return;
+            }
+
+            const confirmed = window.confirm(
+              "Remove all saved items from your wishlist?"
+            );
+
+            if (!confirmed) {
+              return;
+            }
+
+            if (writeSavedItems([])) {
+
+              renderSavedItems();
+
+              statusMessage.textContent =
+                "Your wishlist has been cleared.";
+
+            }
+
+          }
+        );
+
+        /* QUICK VIEW MODAL */
+
+        const modal = document.getElementById(
+          "gsWishlistModal"
+        );
+
+        const modalImage = document.getElementById(
+          "gsWishlistModalImage"
+        );
+
+        const modalName = document.getElementById(
+          "gsWishlistModalName"
+        );
+
+        const modalPrice = document.getElementById(
+          "gsWishlistModalPrice"
+        );
+
+        const modalClose = document.getElementById(
+          "gsWishlistModalClose"
+        );
+
+        let previousFocus = null;
+
+        let previousOverflow = "";
+
+        function openQuickView(id) {
+
+          const product = archiveProducts.find(
+            function (item) {
+              return item.id === String(id);
+            }
+          );
+
+          if (!product) {
+            return;
+          }
+
+          previousFocus = document.activeElement;
+
+          previousOverflow =
+            document.body.style.overflow;
+
+          modalImage.src = product.image;
+
+          modalImage.alt = product.name;
+
+          modalName.textContent =
+            product.name.toUpperCase();
+
+          modalPrice.textContent =
+            "£" + product.price.toFixed(2);
+
+          modal.classList.add("open");
+
+          modal.setAttribute(
+            "aria-hidden",
+            "false"
+          );
+
+          document.body.style.overflow = "hidden";
+
+          modalClose.focus();
+
+        }
+
+        function closeQuickView() {
+
+          modal.classList.remove("open");
+
+          modal.setAttribute(
+            "aria-hidden",
+            "true"
+          );
+
+          document.body.style.overflow =
+            previousOverflow;
+
+          if (
+            previousFocus &&
+            previousFocus.isConnected
+          ) {
+            previousFocus.focus();
+          }
+
+        }
+
+        /* PRODUCT BUTTON EVENTS */
+
+        grid.addEventListener(
+          "click",
+          function (event) {
+
+            const removeButton = event.target.closest(
+              "[data-remove-id]"
+            );
+
+            if (removeButton) {
+
+              removeSavedItem(
+                removeButton.dataset.removeId
+              );
+
+              return;
+
+            }
+
+            const viewButton = event.target.closest(
+              "[data-view-id]"
+            );
+
+            if (viewButton) {
+
+              openQuickView(
+                viewButton.dataset.viewId
+              );
+
+            }
+
+          }
+        );
+
+        modalClose.addEventListener(
+          "click",
+          closeQuickView
+        );
+
+        modal.addEventListener(
+          "click",
+          function (event) {
+
+            if (event.target === modal) {
+              closeQuickView();
+            }
+
+          }
+        );
+
+        document.addEventListener(
+          "keydown",
+          function (event) {
+
+            if (!modal.classList.contains("open")) {
+              return;
+            }
+
+            if (event.key === "Escape") {
+
+              closeQuickView();
+
+            } else if (event.key === "Tab") {
+
+              event.preventDefault();
+
+              modalClose.focus();
+
+            }
+
+          }
+        );
+
+        /* SYNCHRONISE WISHLIST BETWEEN PAGES */
+
+        window.addEventListener(
+          "storage",
+          function (event) {
+
+            if (
+              event.key === storageKey ||
+              event.key === null
+            ) {
+
+              renderSavedItems();
+
+            }
+
+          }
+        );
+
+        window.addEventListener(
+          "globalstepper:wishlist-changed",
+          renderSavedItems
+        );
+
+        window.addEventListener(
+          "pageshow",
+          renderSavedItems
+        );
+
+        /* INITIALISE WISHLIST */
+
+        renderSavedItems();
+
+      }
+    );
+
+  </script>
 
 </body>
 </html>
