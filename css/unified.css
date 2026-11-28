@@ -990,3 +990,309 @@ body.gs-unified .gs-shared-card:hover img {
     }
 
 }
+/* =========================================
+   GLOBALSTEPPER — UNIFIED QUICK VIEW
+========================================= */
+
+/* MATCH QUICK VIEW BUTTONS */
+
+.gs-shared-image .gs-quick-view,
+.gs-shared-image .quick-view-btn,
+.gs-shared-image .quick-view-button,
+.gs-shared-image .gs-wishlist-view {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 15px 10px;
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+/* BUTTON HOVER */
+
+.gs-quick-view:hover,
+.quick-view-btn:hover,
+.quick-view-button:hover,
+.gs-wishlist-view:hover {
+    background: #333333 !important;
+}
+
+/* MATCH POPUP IMAGES */
+
+.gs-modal-image,
+.modal-image,
+#gsWishlistModalImage {
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #f0f0f0 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+}
+
+/* MATCH POPUP HEADINGS */
+
+.gs-quick-view-content h2,
+.gs-wishlist-modal-details h2,
+.modal-content h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* MATCH POPUP CORNERS */
+
+.gs-quick-view-content,
+.gs-wishlist-modal-content,
+.modal-content {
+    border-radius: 0 !important;
+}
+
+/* MOBILE QUICK VIEW */
+
+@media (max-width: 768px) {
+
+    .gs-shared-image .gs-quick-view,
+    .gs-shared-image .quick-view-btn,
+    .gs-shared-image .quick-view-button,
+    .gs-shared-image .gs-wishlist-view {
+        min-height: 40px;
+        padding: 12px 5px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #gsWishlistModalImage {
+        height: 300px;
+        min-height: 0;
+    }
+
+}
+
+/* =========================================
+   GLOBALSTEPPER — UNIFIED WISHLIST HEARTS
+========================================= */
+
+.gs-shared-image .wishlist-button,
+.gs-shared-image .wishlist-btn,
+.gs-shared-image .gs-remove-heart {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 10;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 50% !important;
+    font-family: Arial, sans-serif;
+    font-size: 23px !important;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+/* SAVED PRODUCT */
+
+.gs-shared-image .wishlist-button.active,
+.gs-shared-image .wishlist-button.is-active,
+.gs-shared-image .wishlist-btn.active,
+.gs-shared-image [aria-pressed="true"],
+.gs-shared-image .gs-remove-heart {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border-color: #111111 !important;
+}
+
+/* HEART HOVER */
+
+.gs-shared-image .wishlist-button:hover,
+.gs-shared-image .wishlist-btn:hover,
+.gs-shared-image .gs-remove-heart:hover {
+    background: #111111 !important;
+    color: #ffffff !important;
+}
+
+/* MOBILE WISHLIST HEARTS */
+
+@media (max-width: 768px) {
+
+    .gs-shared-image .wishlist-button,
+    .gs-shared-image .wishlist-btn,
+    .gs-shared-image .gs-remove-heart {
+        top: 8px !important;
+        right: 8px !important;
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 20px !important;
+    }
+
+}
+
+/* =========================================
+   GLOBALSTEPPER — MOBILE RESPONSIVENESS
+========================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+}
+
+body.gs-unified {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body.gs-unified img,
+body.gs-unified video {
+    max-width: 100%;
+}
+
+/* TABLETS AND MOBILE */
+
+@media (max-width: 900px) {
+
+    .unified-nav-inner {
+        width: 100%;
+        padding: 15px 5%;
+        gap: 15px;
+    }
+
+    .unified-brand {
+        min-width: 0;
+    }
+
+    .unified-brand span {
+        font-size: clamp(20px, 5vw, 28px);
+    }
+
+    .unified-menu {
+        flex-shrink: 0;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .unified-links a {
+        padding: 15px 0;
+    }
+
+}
+
+/* IPHONE AND SMALLER SCREENS */
+
+@media (max-width: 768px) {
+
+    .unified-announcement {
+        padding: 12px 10px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-align: center;
+    }
+
+    .gs-shared-grid,
+    #productGrid,
+    #gs-saved-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 25px 12px !important;
+    }
+
+    .gs-shared-card {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .gs-shared-image {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+    }
+
+    .gs-shared-image img {
+        object-fit: contain !important;
+    }
+
+    .gs-shared-card h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .gs-universal-statement {
+        padding: 65px 15px;
+    }
+
+    .gs-universal-statement h2 {
+        font-size: clamp(34px, 9vw, 65px);
+        white-space: normal;
+    }
+
+    .gs-footer-container {
+        gap: 30px 15px !important;
+    }
+
+    .cart-layout,
+    .product-detail-container {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+}
+
+/* SMALL IPHONES */
+
+@media (max-width: 380px) {
+
+    .unified-brand span {
+        font-size: 19px;
+    }
+
+    .gs-shared-grid,
+    #productGrid,
+    #gs-saved-grid {
+        gap: 20px 8px !important;
+    }
+
+    .gs-universal-statement h2 {
+        font-size: 34px;
+    }
+
+    .gs-statement-button {
+        padding: 15px 20px;
+    }
+
+}
