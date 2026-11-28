@@ -647,3 +647,145 @@ body.gs-unified {
 
    END OF UNIFIED STYLESHEET
 ========================================== */
+/* =========================================
+   GLOBALSTEPPER — FINAL FOOTER FIX
+========================================= */
+
+footer.gs-premium-footer {
+    background: #111111 !important;
+    color: #ffffff !important;
+    padding: 65px 4% 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gs-premium-footer .gs-footer-container {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr 1fr !important;
+    align-items: start !important;
+    gap: 60px !important;
+    max-width: 1440px;
+    margin: 0 auto !important;
+    padding: 0 0 50px !important;
+}
+
+.gs-premium-footer .gs-footer-brand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-width: 0;
+}
+
+.gs-premium-footer .gs-footer-logo-link {
+    display: block !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    margin: 0 0 20px !important;
+}
+
+.gs-premium-footer .gs-footer-loader-logo,
+.gs-premium-footer .gs-footer-brand img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    height: auto !important;
+    max-height: 150px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
+.gs-premium-footer .gs-footer-description {
+    color: #aaaaaa !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    max-width: 340px;
+    margin: 0 !important;
+}
+
+.gs-premium-footer .gs-footer-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+}
+
+.gs-premium-footer .gs-footer-heading {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin: 0 0 12px !important;
+}
+
+.gs-premium-footer .gs-footer-column a {
+    display: block !important;
+    color: #aaaaaa !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.gs-premium-footer .gs-footer-column a:hover {
+    color: #ffffff !important;
+}
+
+.gs-premium-footer .gs-footer-bottom {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 1440px;
+    margin: 0 auto !important;
+    padding: 25px 0 !important;
+    border-top: 1px solid #333333 !important;
+}
+
+.gs-premium-footer .gs-footer-copyright,
+.gs-premium-footer .gs-footer-signature {
+    color: #888888 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+/* MOBILE FOOTER */
+
+@media (max-width: 768px) {
+
+    footer.gs-premium-footer {
+        padding: 40px 6% 0 !important;
+    }
+
+    .gs-premium-footer .gs-footer-container {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 35px 20px !important;
+        padding-bottom: 35px !important;
+    }
+
+    .gs-premium-footer .gs-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .gs-premium-footer .gs-footer-logo-link,
+    .gs-premium-footer .gs-footer-loader-logo,
+    .gs-premium-footer .gs-footer-brand img {
+        max-width: 250px !important;
+    }
+
+    .gs-premium-footer .gs-footer-heading {
+        font-size: 21px !important;
+    }
+
+    .gs-premium-footer .gs-footer-bottom {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+}
