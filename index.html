@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="description" content="GLOBALSTEPPER premium unisex streetwear. Global Not Local. Established in 2022.">
+
   <title>GLOBALSTEPPER | Premium Streetwear</title>
 
   <link rel="icon" href="media/images/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/archive.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=unified1">
   <link rel="stylesheet" href="css/globalstepper-footer.css">
 
   <style>
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -38,7 +39,7 @@
       max-width: 100%;
     }
 
-    /* LOADING SCREEN */
+    /* GLOBALSTEPPER LOADING SCREEN */
 
     #gs-intro {
       position: fixed !important;
@@ -146,6 +147,7 @@
           calc(100dvh + 160px),
           0
         ) rotate(var(--spin));
+
         opacity: 0;
       }
     }
@@ -156,6 +158,7 @@
         transform: scale(.75);
         filter: blur(6px);
       }
+
       to {
         opacity: 1;
         transform: scale(1);
@@ -168,7 +171,7 @@
       to { transform: scaleX(1); }
     }
 
-    /* VIDEO HERO */
+    /* GLOBALSTEPPER VIDEO HERO */
 
     .hero {
       position: relative !important;
@@ -262,8 +265,7 @@
       text-align: center;
     }
 
-    /* HOMEPAGE PRODUCT SECTION
-       MATCHING THE SHOP ARCHIVE */
+    /* HOMEPAGE INVENTORY */
 
     .featured-products {
       display: block !important;
@@ -423,7 +425,7 @@
       margin: auto;
     }
 
-    /* BRAND STORY */
+    /* GLOBALSTEPPER BRAND STORY */
 
     .brand-story {
       display: flex !important;
@@ -482,7 +484,7 @@
       opacity: .6;
     }
 
-    /* ENSURE SECTIONS REMAIN VISIBLE */
+    /* SECTION VISIBILITY */
 
     .featured-products,
     .brand-benefits,
@@ -585,9 +587,10 @@
       cursor: pointer;
     }
 
-    /* TABLET */
+    /* TABLET RESPONSIVE */
 
     @media (max-width: 1050px) {
+
       .featured-products .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 18px !important;
@@ -599,9 +602,10 @@
       }
     }
 
-    /* MOBILE */
+    /* MOBILE RESPONSIVE */
 
     @media (max-width: 768px) {
+
       .hero {
         min-height: 78svh;
       }
@@ -682,6 +686,7 @@
     }
 
     @media (max-width: 380px) {
+
       .featured-products .product-info h3 {
         font-size: 18px !important;
       }
@@ -692,6 +697,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .falling-globe {
         display: none;
       }
@@ -705,17 +711,23 @@
         transform: scaleX(1);
       }
     }
+
   </style>
+
+  <link rel="stylesheet" href="css/unified.css?v=1">
+
 </head>
 
-<body>
+<body class="gs-unified gs-page-index">
 
-  <!-- ANIMATED INTRO -->
+  <!-- GLOBALSTEPPER ANIMATED INTRO -->
 
   <div id="gs-intro" aria-label="GLOBALSTEPPER loading">
+
     <div id="falling-globes" aria-hidden="true"></div>
 
     <div class="gs-intro-content">
+
       <img
         src="media/images/globalstepper-loader.png"
         alt="GLOBALSTEPPER graffiti logo"
@@ -727,63 +739,83 @@
         GLOBALSTEPPER
       </div>
 
-      <p class="gs-intro-tagline">GLOBAL NOT LOCAL.</p>
+      <p class="gs-intro-tagline">
+        GLOBAL NOT LOCAL.
+      </p>
 
       <div class="gs-intro-progress">
         <span></span>
       </div>
+
     </div>
+
   </div>
 
-  <!-- NAVIGATION -->
+  <!-- UNIFIED GLOBALSTEPPER NAVIGATION -->
 
-  <header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
+  <header class="unified-header">
 
-      <a href="index.html" class="logo" aria-label="GLOBALSTEPPER homepage">
-        <img src="media/images/logo.png" alt="GLOBALSTEPPER globe logo">
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
+
+    <div class="unified-nav-inner">
+
+      <a
+        href="index.html"
+        class="unified-brand"
+        aria-current="page"
+      >
+
+        <img src="media/images/logo.png" alt="">
+
+        <span>GLOBALSTEPPER</span>
+
       </a>
 
       <button
-        class="menu-toggle"
+        class="unified-menu"
         id="menu-toggle"
-        type="button"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="nav-links"
-      >☰</button>
+      >
+        ☰
+      </button>
 
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="products.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
 
-        <li>
-          <button
-            class="theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Switch to dark mode"
-            aria-pressed="false"
-          >
-            <span aria-hidden="true">☾</span>
-            <span class="theme-toggle-text">Dark</span>
-          </button>
-        </li>
+        <a href="index.html">HOME</a>
 
-        <li>
-          <a href="cart.html" class="cart-link">
-            Cart <span id="cart-count">0</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="wishlist.html">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
+
+        <a href="cart.html">
+          CART
+          <span id="cart-count">0</span>
+        </a>
+
+      </nav>
+
+    </div>
+
   </header>
 
   <main>
 
-    <!-- HERO VIDEO -->
+    <!-- GLOBALSTEPPER VIDEO HERO -->
 
     <section class="hero" aria-labelledby="hero-heading">
 
@@ -796,7 +828,12 @@
         playsinline
         preload="metadata"
       >
-        <source src="media/videos/Hero-small.mp4" type="video/mp4">
+
+        <source
+          src="media/videos/Hero-small.mp4"
+          type="video/mp4"
+        >
+
       </video>
 
       <div class="hero-overlay"></div>
@@ -808,6 +845,7 @@
         </p>
 
         <h1 id="hero-heading" class="hero-logo-heading">
+
           <img
             src="media/images/globalstepper-loader.png"
             alt="GLOBALSTEPPER"
@@ -815,9 +853,13 @@
             onerror="this.style.display='none';document.getElementById('hero-fallback').style.display='block';"
           >
 
-          <span id="hero-fallback" class="hero-logo-fallback">
+          <span
+            id="hero-fallback"
+            class="hero-logo-fallback"
+          >
             GLOBALSTEPPER
           </span>
+
         </h1>
 
         <p class="hero-text">
@@ -825,6 +867,7 @@
         </p>
 
         <div class="hero-actions">
+
           <a href="products.html" class="btn">
             Shop Collection
           </a>
@@ -832,12 +875,14 @@
           <a href="about.html" class="btn btn-outline">
             Our Story
           </a>
+
         </div>
 
       </div>
+
     </section>
 
-    <!-- INVENTORY / ARCHIVE PRODUCTS -->
+    <!-- GLOBALSTEPPER INVENTORY -->
 
     <section
       class="featured-products reveal"
@@ -851,6 +896,7 @@
         </p>
 
         <h2 id="featured-heading" class="inventory-heading">
+
           <img
             src="media/images/inventory.png?v=3"
             alt="INVENTORY"
@@ -858,9 +904,13 @@
             onerror="this.style.display='none';document.getElementById('inventory-fallback').style.display='block';"
           >
 
-          <span id="inventory-fallback" class="inventory-fallback">
+          <span
+            id="inventory-fallback"
+            class="inventory-fallback"
+          >
             INVENTORY
           </span>
+
         </h2>
 
         <p class="section-description">
@@ -870,170 +920,282 @@
 
       </div>
 
-      <div class="product-grid">
+      <!-- SHARED PRODUCT GRID -->
 
-        <!-- PRODUCT 1 -->
+      <div class="gs-shared-grid">
 
-        <article class="product-card">
+        <!-- PRODUCT 001 -->
 
-          <div class="product-image-link">
-            <span class="gs-sold-out-badge">SOLD OUT</span>
+        <article
+          class="gs-shared-card"
+          data-category="tracksuit"
+          data-name="Grey No Love Lost Tracksuit"
+          data-order="1"
+          data-price="195"
+        >
+
+          <div class="gs-shared-image">
+
+            <span class="sold-badge">
+              SOLD OUT
+            </span>
 
             <img
               src="images/global tracksuit 1.jpeg"
               alt="Grey No Love Lost Tracksuit"
               loading="lazy"
             >
+
+            <button
+              class="gs-quick-view"
+              data-image="images/global tracksuit 1.jpeg"
+              data-name="Grey No Love Lost Tracksuit"
+              data-price="195"
+              type="button"
+            >
+              QUICK VIEW
+            </button>
+
+            <button
+              class="wishlist-button"
+              data-product-id="1"
+              aria-label="Save Grey No Love Lost Tracksuit to wishlist"
+              aria-pressed="false"
+              type="button"
+            >
+              ♡
+            </button>
+
           </div>
 
-          <button
-            class="gs-quick-view"
-            type="button"
-            data-name="Grey No Love Lost Tracksuit"
-            data-price="195"
-            data-image="images/global tracksuit 1.jpeg"
-          >
-            QUICK VIEW
-          </button>
-
           <div class="product-info">
+
             <p class="product-category">
               TRACKSUITS / 001
             </p>
 
-            <h3>GREY NO LOVE LOST TRACKSUIT</h3>
+            <h3 class="product-name">
+              GREY NO LOVE LOST TRACKSUIT
+            </h3>
 
-            <p class="product-price">£195.00</p>
+            <p class="product-price">
+              £195.00
+            </p>
 
-            <p class="gs-product-status">
+            <p class="product-status">
               SOLD OUT — ARCHIVED
             </p>
+
           </div>
+
         </article>
 
-        <!-- PRODUCT 2 -->
+        <!-- PRODUCT 002 -->
 
-        <article class="product-card">
+        <article
+          class="gs-shared-card"
+          data-category="tracksuit"
+          data-name="Black Been Da Goat Tracksuit"
+          data-order="2"
+          data-price="195"
+        >
 
-          <div class="product-image-link">
-            <span class="gs-sold-out-badge">SOLD OUT</span>
+          <div class="gs-shared-image">
+
+            <span class="sold-badge">
+              SOLD OUT
+            </span>
 
             <img
               src="images/global tracksuit 2.jpeg"
               alt="Black Been Da Goat Tracksuit"
               loading="lazy"
             >
+
+            <button
+              class="gs-quick-view"
+              data-image="images/global tracksuit 2.jpeg"
+              data-name="Black Been Da Goat Tracksuit"
+              data-price="195"
+              type="button"
+            >
+              QUICK VIEW
+            </button>
+
+            <button
+              class="wishlist-button"
+              data-product-id="2"
+              aria-label="Save Black Been Da Goat Tracksuit to wishlist"
+              aria-pressed="false"
+              type="button"
+            >
+              ♡
+            </button>
+
           </div>
 
-          <button
-            class="gs-quick-view"
-            type="button"
-            data-name="Black Been Da Goat Tracksuit"
-            data-price="195"
-            data-image="images/global tracksuit 2.jpeg"
-          >
-            QUICK VIEW
-          </button>
-
           <div class="product-info">
+
             <p class="product-category">
               TRACKSUITS / 002
             </p>
 
-            <h3>BLACK BEEN DA GOAT TRACKSUIT</h3>
+            <h3 class="product-name">
+              BLACK BEEN DA GOAT TRACKSUIT
+            </h3>
 
-            <p class="product-price">£195.00</p>
+            <p class="product-price">
+              £195.00
+            </p>
 
-            <p class="gs-product-status">
+            <p class="product-status">
               SOLD OUT — ARCHIVED
             </p>
+
           </div>
+
         </article>
 
-        <!-- PRODUCT 3 -->
+        <!-- PRODUCT 003 -->
 
-        <article class="product-card">
+        <article
+          class="gs-shared-card"
+          data-category="tracksuit"
+          data-name="Signature Tracksuit"
+          data-order="3"
+          data-price="195"
+        >
 
-          <div class="product-image-link">
-            <span class="gs-sold-out-badge">SOLD OUT</span>
+          <div class="gs-shared-image">
+
+            <span class="sold-badge">
+              SOLD OUT
+            </span>
 
             <img
               src="images/global tracksuit 3.jpeg"
               alt="Signature Tracksuit"
               loading="lazy"
             >
+
+            <button
+              class="gs-quick-view"
+              data-image="images/global tracksuit 3.jpeg"
+              data-name="Signature Tracksuit"
+              data-price="195"
+              type="button"
+            >
+              QUICK VIEW
+            </button>
+
+            <button
+              class="wishlist-button"
+              data-product-id="3"
+              aria-label="Save Signature Tracksuit to wishlist"
+              aria-pressed="false"
+              type="button"
+            >
+              ♡
+            </button>
+
           </div>
 
-          <button
-            class="gs-quick-view"
-            type="button"
-            data-name="Signature Tracksuit"
-            data-price="195"
-            data-image="images/global tracksuit 3.jpeg"
-          >
-            QUICK VIEW
-          </button>
-
           <div class="product-info">
+
             <p class="product-category">
               TRACKSUITS / 003
             </p>
 
-            <h3>SIGNATURE TRACKSUIT</h3>
+            <h3 class="product-name">
+              SIGNATURE TRACKSUIT
+            </h3>
 
-            <p class="product-price">£195.00</p>
+            <p class="product-price">
+              £195.00
+            </p>
 
-            <p class="gs-product-status">
+            <p class="product-status">
               SOLD OUT — ARCHIVED
             </p>
+
           </div>
+
         </article>
 
-        <!-- PRODUCT 4 -->
+        <!-- PRODUCT 004 -->
 
-        <article class="product-card">
+        <article
+          class="gs-shared-card"
+          data-category="shortset"
+          data-name="Grey Logo Short Set"
+          data-order="4"
+          data-price="130"
+        >
 
-          <div class="product-image-link">
-            <span class="gs-sold-out-badge">SOLD OUT</span>
+          <div class="gs-shared-image">
+
+            <span class="sold-badge">
+              SOLD OUT
+            </span>
 
             <img
               src="images/shortset.jpeg"
               alt="Grey Logo Short Set"
               loading="lazy"
             >
+
+            <button
+              class="gs-quick-view"
+              data-image="images/shortset.jpeg"
+              data-name="Grey Logo Short Set"
+              data-price="130"
+              type="button"
+            >
+              QUICK VIEW
+            </button>
+
+            <button
+              class="wishlist-button"
+              data-product-id="4"
+              aria-label="Save Grey Logo Short Set to wishlist"
+              aria-pressed="false"
+              type="button"
+            >
+              ♡
+            </button>
+
           </div>
 
-          <button
-            class="gs-quick-view"
-            type="button"
-            data-name="Grey Logo Short Set"
-            data-price="130"
-            data-image="images/shortset.jpeg"
-          >
-            QUICK VIEW
-          </button>
-
           <div class="product-info">
+
             <p class="product-category">
               SHORT SETS / 004
             </p>
 
-            <h3>GREY LOGO SHORT SET</h3>
+            <h3 class="product-name">
+              GREY LOGO SHORT SET
+            </h3>
 
-            <p class="product-price">£130.00</p>
+            <p class="product-price">
+              £130.00
+            </p>
 
-            <p class="gs-product-status">
+            <p class="product-status">
               SOLD OUT — ARCHIVED
             </p>
+
           </div>
+
         </article>
 
       </div>
 
       <div class="section-action">
+
         <a href="products.html" class="btn">
           VIEW THE ARCHIVE
         </a>
+
       </div>
 
     </section>
@@ -1043,61 +1205,90 @@
     <section class="brand-benefits reveal">
 
       <div class="section-heading">
+
         <p class="section-label">
           THE GLOBALSTEPPER STANDARD
         </p>
 
         <h2 class="why-shop-heading">
+
           <img
             src="media/images/why-shop.png"
             alt="Why Shop With Us?"
             class="why-shop-logo"
           >
+
         </h2>
+
       </div>
 
       <div class="benefits-grid">
 
         <article class="benefit-card">
-          <span class="benefit-icon" aria-hidden="true">✦</span>
+
+          <span class="benefit-icon" aria-hidden="true">
+            ✦
+          </span>
+
           <h3>Premium Quality</h3>
+
           <p>
             Carefully designed streetwear made for comfort,
             confidence and everyday wear.
           </p>
+
         </article>
 
         <article class="benefit-card">
-          <span class="benefit-icon" aria-hidden="true">🚚</span>
+
+          <span class="benefit-icon" aria-hidden="true">
+            🚚
+          </span>
+
           <h3>UK Delivery</h3>
+
           <p>
             Reliable delivery across the United Kingdom
             on every GLOBALSTEPPER order.
           </p>
+
         </article>
 
         <article class="benefit-card">
-          <span class="benefit-icon" aria-hidden="true">↻</span>
+
+          <span class="benefit-icon" aria-hidden="true">
+            ↻
+          </span>
+
           <h3>Simple Returns</h3>
+
           <p>
             Shop confidently with a straightforward
             returns process.
           </p>
+
         </article>
 
         <article class="benefit-card">
-          <span class="benefit-icon" aria-hidden="true">🔒</span>
+
+          <span class="benefit-icon" aria-hidden="true">
+            🔒
+          </span>
+
           <h3>Secure Experience</h3>
+
           <p>
             The website is designed to provide a safe
             and user-friendly shopping experience.
           </p>
+
         </article>
 
       </div>
+
     </section>
 
-    <!-- BRAND STORY -->
+    <!-- GLOBALSTEPPER BRAND STORY -->
 
     <section class="brand-story reveal-left">
 
@@ -1108,6 +1299,7 @@
         </p>
 
         <div class="gs-chrome-art">
+
           <img
             src="media/images/the-world-is-yours.png"
             alt="The World Is Yours. Step Into It."
@@ -1120,6 +1312,7 @@
           <span class="gs-star star-4"></span>
           <span class="gs-star star-5"></span>
           <span class="gs-star star-6"></span>
+
         </div>
 
         <a href="about.html" class="text-link">
@@ -1127,9 +1320,10 @@
         </a>
 
       </div>
+
     </section>
 
-    <!-- NEWSLETTER -->
+    <!-- GLOBALSTEPPER NEWSLETTER -->
 
     <section
       class="newsletter-section reveal-right"
@@ -1151,12 +1345,15 @@
         </p>
 
         <form
-          id="newsletter-form"
           class="newsletter-form"
+          id="newsletter-form"
           novalidate
         >
 
-          <label for="newsletter-email" class="sr-only">
+          <label
+            class="sr-only"
+            for="newsletter-email"
+          >
             Email address
           </label>
 
@@ -1182,11 +1379,12 @@
         </form>
 
       </div>
+
     </section>
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
 
   <footer class="gs-premium-footer">
 
@@ -1194,39 +1392,60 @@
 
       <div class="gs-footer-brand">
 
-        <a href="index.html" class="gs-footer-logo-link">
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
+        >
+
           <img
             src="media/images/globalstepper-loader.png"
             alt="GLOBALSTEPPER"
             class="gs-footer-loader-logo"
           >
+
         </a>
 
         <p class="gs-footer-description">
           Premium streetwear representing ambition,
           confidence and progression.
         </p>
+
       </div>
 
       <div class="gs-footer-column">
+
         <h2 class="gs-footer-heading">
           QUICK LINKS
         </h2>
 
         <a href="index.html">HOME</a>
+
         <a href="products.html">SHOP</a>
+
         <a href="about.html">ABOUT</a>
+
         <a href="contact.html">CONTACT</a>
+
       </div>
 
       <div class="gs-footer-column">
+
         <h2 class="gs-footer-heading">
           CUSTOMER SUPPORT
         </h2>
 
-        <a href="contact.html">CONTACT US</a>
-        <a href="wishlist.html">WISHLIST</a>
-        <a href="cart.html">SHOPPING CART</a>
+        <a href="contact.html">
+          CONTACT US
+        </a>
+
+        <a href="wishlist.html">
+          WISHLIST
+        </a>
+
+        <a href="cart.html">
+          SHOPPING CART
+        </a>
+
       </div>
 
     </div>
@@ -1234,8 +1453,10 @@
     <div class="gs-footer-bottom">
 
       <div class="gs-footer-copyright">
+
         © <span id="current-year">2026</span>
         GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
       </div>
 
       <div class="gs-footer-signature">
@@ -1246,7 +1467,7 @@
 
   </footer>
 
-  <!-- HOMEPAGE QUICK VIEW MODAL -->
+  <!-- GLOBALSTEPPER QUICK VIEW MODAL -->
 
   <div
     class="gs-modal"
@@ -1256,6 +1477,7 @@
     aria-labelledby="gsModalName"
     aria-hidden="true"
   >
+
     <div class="gs-modal-content">
 
       <button
@@ -1263,7 +1485,9 @@
         id="gsModalClose"
         type="button"
         aria-label="Close quick view"
-      >×</button>
+      >
+        ×
+      </button>
 
       <img
         class="gs-modal-image"
@@ -1273,11 +1497,17 @@
       >
 
       <div class="gs-modal-details">
-        <span>GLOBALSTEPPER / THE ARCHIVE</span>
+
+        <span>
+          GLOBALSTEPPER / THE ARCHIVE
+        </span>
 
         <h2 id="gsModalName"></h2>
 
-        <div class="gs-modal-price" id="gsModalPrice"></div>
+        <div
+          class="gs-modal-price"
+          id="gsModalPrice"
+        ></div>
 
         <p>
           A previous GLOBALSTEPPER release.
@@ -1285,81 +1515,117 @@
           is no longer available for purchase.
         </p>
 
-        <button class="gs-modal-unavailable" disabled>
+        <button
+          class="gs-modal-unavailable"
+          disabled
+        >
           SOLD OUT
         </button>
+
       </div>
 
     </div>
+
   </div>
 
-  <!-- EXISTING WEBSITE JAVASCRIPT -->
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=unified1"></script>
 
   <!-- HOMEPAGE FUNCTIONALITY -->
 
   <script>
+
     (function () {
 
-      /* HERO VIDEO */
+      /* HERO VIDEO PLAYBACK */
 
       const video = document.getElementById(
         "globalstepper-hero-video"
       );
 
       if (video) {
+
         video.muted = true;
         video.defaultMuted = true;
         video.playsInline = true;
 
         function playVideo() {
+
           const attempt = video.play();
 
-          if (attempt && typeof attempt.catch === "function") {
+          if (
+            attempt &&
+            typeof attempt.catch === "function"
+          ) {
+
             attempt.catch(function (error) {
+
               console.warn(
                 "GLOBALSTEPPER video could not autoplay:",
                 error
               );
+
             });
+
           }
+
         }
 
-        video.addEventListener("canplay", playVideo, {
-          once: true
-        });
+        video.addEventListener(
+          "canplay",
+          playVideo,
+          { once: true }
+        );
 
-        video.addEventListener("error", function () {
-          console.error(
-            "Check media/videos/Hero-small.mp4"
-          );
-        });
+        video.addEventListener(
+          "error",
+          function () {
+
+            console.error(
+              "Check media/videos/Hero-small.mp4"
+            );
+
+          }
+        );
 
         if (video.readyState >= 2) {
           playVideo();
         }
+
       }
 
-      /* ANIMATED INTRO */
+      /* GLOBALSTEPPER ANIMATED INTRO */
 
-      const intro = document.getElementById("gs-intro");
-      const layer = document.getElementById("falling-globes");
+      const intro = document.getElementById(
+        "gs-intro"
+      );
+
+      const layer = document.getElementById(
+        "falling-globes"
+      );
 
       if (intro && layer) {
+
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)"
         ).matches;
 
         if (!reducedMotion) {
+
           const globePath = "media/images/logo.png";
+
           const testImage = new Image();
 
           testImage.onload = function () {
+
             if (!intro.isConnected) return;
 
             for (let i = 0; i < 24; i++) {
-              const globe = document.createElement("img");
+
+              const globe = document.createElement(
+                "img"
+              );
 
               globe.src = globePath;
               globe.alt = "";
@@ -1397,31 +1663,43 @@
               );
 
               layer.appendChild(globe);
+
             }
+
           };
 
           testImage.src = globePath;
+
         }
 
         setTimeout(function () {
+
           intro.classList.add("gs-finished");
 
           setTimeout(function () {
+
             intro.remove();
+
           }, 750);
 
         }, 3000);
+
       }
 
-      /* COPYRIGHT */
+      /* AUTOMATIC COPYRIGHT YEAR */
 
-      const year = document.getElementById("current-year");
+      const year = document.getElementById(
+        "current-year"
+      );
 
       if (year) {
-        year.textContent = new Date().getFullYear();
+
+        year.textContent =
+          new Date().getFullYear();
+
       }
 
-      /* QUICK VIEW */
+      /* GLOBALSTEPPER QUICK VIEW */
 
       const modal = document.getElementById(
         "gsQuickViewModal"
@@ -1446,6 +1724,7 @@
       let previousFocus = null;
 
       function openModal(button) {
+
         previousFocus = document.activeElement;
 
         modalName.textContent =
@@ -1455,78 +1734,127 @@
           "£" + Number(button.dataset.price).toFixed(2);
 
         modalImage.src = button.dataset.image;
+
         modalImage.alt = button.dataset.name;
 
         modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
+
+        modal.setAttribute(
+          "aria-hidden",
+          "false"
+        );
 
         document.body.style.overflow = "hidden";
+
         closeButton.focus();
+
       }
 
       function closeModal() {
+
         modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
+
+        modal.setAttribute(
+          "aria-hidden",
+          "true"
+        );
 
         document.body.style.overflow = "";
 
         if (previousFocus) {
           previousFocus.focus();
         }
+
       }
 
       document.querySelectorAll(".gs-quick-view")
         .forEach(function (button) {
-          button.addEventListener("click", function () {
-            openModal(button);
-          });
-        });
 
-      closeButton.addEventListener("click", closeModal);
+          button.addEventListener(
+            "click",
+            function () {
 
-      modal.addEventListener("click", function (event) {
-        if (event.target === modal) {
-          closeModal();
-        }
-      });
+              openModal(button);
 
-      document.addEventListener("keydown", function (event) {
-        if (!modal.classList.contains("open")) return;
-
-        if (event.key === "Escape") {
-          closeModal();
-          return;
-        }
-
-        if (event.key === "Tab") {
-          const focusable = Array.from(
-            modal.querySelectorAll(
-              'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])'
-            )
+            }
           );
 
-          if (!focusable.length) return;
+        });
 
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
+      closeButton.addEventListener(
+        "click",
+        closeModal
+      );
 
-          if (
-            event.shiftKey &&
-            document.activeElement === first
-          ) {
-            event.preventDefault();
-            last.focus();
-          } else if (
-            !event.shiftKey &&
-            document.activeElement === last
-          ) {
-            event.preventDefault();
-            first.focus();
+      modal.addEventListener(
+        "click",
+        function (event) {
+
+          if (event.target === modal) {
+            closeModal();
           }
+
         }
-      });
+      );
+
+      document.addEventListener(
+        "keydown",
+        function (event) {
+
+          if (!modal.classList.contains("open")) {
+            return;
+          }
+
+          if (event.key === "Escape") {
+
+            closeModal();
+
+            return;
+
+          }
+
+          if (event.key === "Tab") {
+
+            const focusable = Array.from(
+              modal.querySelectorAll(
+                'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])'
+              )
+            );
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+
+            const last =
+              focusable[focusable.length - 1];
+
+            if (
+              event.shiftKey &&
+              document.activeElement === first
+            ) {
+
+              event.preventDefault();
+
+              last.focus();
+
+            } else if (
+              !event.shiftKey &&
+              document.activeElement === last
+            ) {
+
+              event.preventDefault();
+
+              first.focus();
+
+            }
+
+          }
+
+        }
+      );
 
     })();
+
   </script>
 
 </body>
