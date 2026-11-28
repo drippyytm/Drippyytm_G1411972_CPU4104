@@ -1,0 +1,649 @@
+
+/* ==========================================
+   GLOBALSTEPPER UNIFIED DESIGN SYSTEM
+   SHARED ACROSS ALL WEBSITE PAGES
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+/* GLOBAL DESIGN */
+
+body.gs-unified {
+    font-family: Inter, Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    --border-radius: 0;
+    --font-main: Inter, Arial, sans-serif;
+}
+
+.gs-unified h1,
+.gs-unified h2,
+.gs-unified h3 {
+    font-family: "Barlow Condensed", Impact, sans-serif;
+    font-weight: 800;
+}
+
+.gs-unified [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   SHARED HEADER
+========================================== */
+
+.gs-unified .unified-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.gs-unified .unified-announcement {
+    background: #111111;
+    color: #ffffff;
+    text-align: center;
+    padding: 11px 12px;
+    font: 700 10px Inter, sans-serif;
+    letter-spacing: 2px;
+}
+
+.gs-unified .unified-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 92%;
+    max-width: 1400px;
+    min-height: 83px;
+    margin: auto;
+}
+
+.gs-unified .unified-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    color: #111111;
+    text-decoration: none;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.gs-unified .unified-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.gs-unified .unified-header .unified-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.gs-unified .unified-links a {
+    color: #111111;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.gs-unified .unified-links a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+.gs-unified .unified-menu {
+    display: none;
+    background: none;
+    border: 0;
+    color: #111111;
+    font-size: 26px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   SHARED FOOTER
+========================================== */
+
+.gs-unified .gs-premium-footer {
+    background: #101010;
+    color: #ffffff;
+}
+
+.gs-unified .gs-footer-loader-logo {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.gs-unified .gs-footer-column a {
+    text-decoration: none;
+}
+
+/* ==========================================
+   SHARED BUTTONS
+========================================== */
+
+.gs-unified .btn,
+.gs-unified .product-button,
+.gs-unified .explore-button,
+.gs-unified .checkout-button,
+.gs-unified .detail-add-to-cart-btn,
+.gs-unified .add-to-cart-btn {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    min-height: 46px;
+}
+
+.gs-unified button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* ==========================================
+   MATCHING PAGE HERO SECTIONS
+========================================== */
+
+.gs-unified .about-hero,
+.gs-unified .contact-hero,
+.gs-unified .wishlist-hero,
+.gs-unified .cart-header,
+.gs-unified .cart-hero,
+.gs-unified .archive-hero,
+.gs-unified .gs-page-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 75px 5%;
+    background: #111111;
+    color: #ffffff;
+    text-align: center;
+}
+
+.gs-unified .about-hero p,
+.gs-unified .contact-hero p,
+.gs-unified .cart-header p,
+.gs-unified .cart-hero p,
+.gs-unified .wishlist-hero p,
+.gs-unified .archive-hero p {
+    color: #dddddd;
+}
+
+.gs-unified .about-graffiti-logo,
+.gs-unified .contact-graffiti-logo {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+.gs-unified .cart-header h1,
+.gs-unified .cart-hero h1,
+.gs-unified .wishlist-hero h1,
+.gs-unified .archive-hero h1 {
+    color: #ffffff;
+    font-size: clamp(50px, 10vw, 110px);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   SHARED SECTION LABELS
+========================================== */
+
+.gs-unified .section-label {
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   SHARED CARDS & FORM FIELDS
+========================================== */
+
+.gs-unified .benefit-card,
+.gs-unified .value-card,
+.gs-unified .mission-card,
+.gs-unified .contact-detail-card,
+.gs-unified .contact-form,
+.gs-unified .cart-summary,
+.gs-unified .product-detail-content {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.gs-unified input,
+.gs-unified select,
+.gs-unified textarea {
+    border-radius: 0 !important;
+}
+
+.gs-unified :focus-visible {
+    outline: 2px solid #777777;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   IDENTICAL PRODUCT GRIDS
+   HOME / SHOP / WISHLIST
+========================================== */
+
+.gs-shared-grid,
+.gs-page-products #productGrid,
+.gs-unified #wishlist-products,
+.gs-unified #gs-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* PRODUCT CARDS */
+
+.gs-shared-card,
+.gs-page-products #productGrid .product,
+.gs-unified #wishlist-products .shop-product-card {
+    position: relative;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* ==========================================
+   PRODUCT IMAGE PROTECTION
+========================================== */
+
+.gs-shared-image,
+.gs-page-products #productGrid .product-image,
+.gs-unified #wishlist-products .shop-product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+.gs-shared-image img,
+.gs-page-products #productGrid .product-image img,
+.gs-unified #wishlist-products .shop-product-image img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+.gs-unified #wishlist-products .shop-product-image a {
+    display: block;
+    height: 100%;
+}
+
+.gs-shared-card:hover img,
+.gs-page-products #productGrid .product:hover img {
+    transform: none !important;
+}
+
+/* ==========================================
+   SOLD OUT BADGES
+========================================== */
+
+.gs-shared-image .sold-badge,
+.gs-page-products #productGrid .sold-badge,
+.gs-unified #wishlist-products .archive-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 3;
+    padding: 10px 13px;
+    background: #111111;
+    color: #ffffff;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   QUICK VIEW BUTTONS
+========================================== */
+
+.gs-shared-image .gs-quick-view,
+.gs-page-products #productGrid .quick-view {
+    position: absolute !important;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transform: none !important;
+    padding: 15px 10px;
+    background: #111111;
+    color: #ffffff;
+    border: 0;
+    border-radius: 0;
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* ==========================================
+   PRODUCT INFORMATION
+========================================== */
+
+.gs-shared-card .product-info,
+.gs-page-products #productGrid .product-info,
+.gs-unified #wishlist-products .shop-product-info {
+    padding: 18px 2px 0;
+    text-align: left;
+    background: transparent;
+}
+
+/* PRODUCT NAMES */
+
+.gs-shared-card .product-name,
+.gs-page-products #productGrid .product-name,
+.gs-unified #wishlist-products h2 {
+    margin: 0;
+    color: #111111;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+/* PRODUCT CATEGORY */
+
+.gs-shared-card .product-category,
+.gs-page-products #productGrid .product-category,
+.gs-unified #wishlist-products .product-category {
+    margin: 0 0 10px;
+    color: #666666;
+    font-family: Inter, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* PRODUCT PRICES */
+
+.gs-shared-card .product-price,
+.gs-page-products #productGrid .product-price,
+.gs-unified #wishlist-products .product-price {
+    margin: 11px 0;
+    color: #111111;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* PRODUCT STATUS */
+
+.gs-shared-card .product-status,
+.gs-page-products #productGrid .product-status {
+    margin-top: 11px;
+    color: #666666;
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   MATCHING WISHLIST HEARTS
+========================================== */
+
+.gs-unified .wishlist-button {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 5 !important;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #dddddd;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.gs-unified .wishlist-button.active,
+.gs-unified .wishlist-button.is-active,
+.gs-unified .wishlist-button[aria-pressed="true"] {
+    background: #111111;
+    color: #ffffff;
+}
+
+/* ==========================================
+   QUICK VIEW IMAGE PROTECTION
+========================================== */
+
+.gs-unified .gs-modal-image,
+.gs-page-products .modal-image {
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .gs-shared-grid,
+    .gs-page-products #productGrid,
+    .gs-unified #wishlist-products,
+    .gs-unified #gs-saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-unified .unified-header .unified-links {
+        gap: 12px;
+    }
+
+    .gs-unified .unified-links a {
+        font-size: 16px;
+    }
+
+    .gs-unified .unified-brand span {
+        font-size: 24px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+@media (max-width: 900px) {
+
+    .gs-unified .unified-nav-inner {
+        min-height: 72px;
+    }
+
+    .gs-unified .unified-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gs-unified .unified-header .unified-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        width: 100%;
+        max-height: 75vh;
+        overflow-y: auto;
+        padding: 24px 5%;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .gs-unified .unified-header .unified-links.show,
+    .gs-unified .unified-header .unified-links.active,
+    .gs-unified .unified-header .unified-links.open {
+        display: flex;
+    }
+
+    .gs-unified .unified-links a {
+        width: 100%;
+        padding: 15px 0;
+        font-size: 20px;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .gs-unified .unified-brand img {
+        width: 39px;
+        height: 39px;
+    }
+
+}
+
+/* ==========================================
+   IPHONE & MOBILE PRODUCT GRID
+========================================== */
+
+@media (max-width: 768px) {
+
+    .gs-shared-grid,
+    .gs-page-products #productGrid,
+    .gs-unified #wishlist-products,
+    .gs-unified #gs-saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .gs-shared-card .product-name,
+    .gs-page-products #productGrid .product-name,
+    .gs-unified #wishlist-products h2 {
+        font-size: 21px;
+    }
+
+    .gs-unified .about-hero,
+    .gs-unified .contact-hero,
+    .gs-unified .wishlist-hero,
+    .gs-unified .cart-header,
+    .gs-unified .cart-hero,
+    .gs-unified .archive-hero,
+    .gs-unified .gs-page-hero {
+        min-height: 300px;
+        padding: 55px 5%;
+    }
+
+    .gs-shared-image .sold-badge,
+    .gs-page-products #productGrid .sold-badge {
+        top: 8px;
+        left: 8px;
+        padding: 8px;
+        font-size: 8px;
+    }
+
+    .gs-unified .wishlist-button {
+        top: 8px !important;
+        right: 8px !important;
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+}
+
+/* ==========================================
+   SMALL IPHONE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .gs-unified .unified-brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .gs-unified .unified-brand span {
+        font-size: 22px;
+    }
+
+    .gs-unified .unified-announcement {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .gs-shared-grid,
+    .gs-page-products #productGrid,
+    .gs-unified #gs-saved-grid {
+        gap: 8px;
+    }
+
+    .gs-shared-card .product-name {
+        font-size: 18px;
+    }
+
+}
+
+/* ==========================================
+   FINAL ACCESSIBILITY RULES
+========================================== */
+
+.gs-unified [hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-unified *,
+    .gs-unified *::before,
+    .gs-unified *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* ==========================================
+   GLOBALSTEPPER
+   GLOBAL NOT LOCAL
+   ESTABLISHED IN 2022
+
+   END OF UNIFIED STYLESHEET
+========================================== */
