@@ -1,329 +1,1202 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="stylesheet" href="css/style.css">   
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+  <meta charset="UTF-8">
 
-    <meta
-        name="description"
-        content="View product details for GLOBALSTEPPER streetwear."
-    >
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-    <title>Product Details | GLOBALSTEPPER</title>
+  <meta name="theme-color" content="#111111">
 
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
+  <meta name="description"
+        content="Discover previous GLOBALSTEPPER premium streetwear releases.">
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="images/logo.png"
-    >
+  <title>Product Details | GLOBALSTEPPER</title>
 
+  <link rel="icon"
+        href="media/images/logo.png"
+        type="image/png">
 
-<link rel="stylesheet" href="css/globalstepper-footer.css">
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
 
-    
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="css/style.css?v=unified1">
+
+  <link rel="stylesheet"
+        href="css/globalstepper-footer.css">
+
+  <style>
+
+    /* GLOBALSTEPPER PRODUCT DETAILS */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .product-detail-page {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ARCHIVE HERO */
+
+    .detail-hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      padding: 65px 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .detail-hero::before {
+      content: "GS";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(250px, 43vw, 680px);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .detail-hero .section-label {
+      color: #bbb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin: 0 0 20px;
+    }
+
+    .detail-hero h2 {
+      color: #fff;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(65px, 11vw, 140px);
+      font-weight: 900;
+      line-height: .9;
+      margin: 0 0 25px;
+    }
+
+    .detail-hero p:last-child {
+      color: #bbb;
+      font-size: 11px;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* BREADCRUMB NAVIGATION */
+
+    .product-detail-page .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      padding: 30px 0;
+      color: #777;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .breadcrumb a {
+      color: #111;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* PRODUCT DETAIL LAYOUT */
+
+    .product-detail-page .product-detail-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr)
+                             minmax(0, 1fr);
+      align-items: start;
+      gap: 65px;
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      padding: 0 0 100px;
+    }
+
+    /* PRODUCT IMAGE */
+
+    .product-detail-page .product-detail-image {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 3 / 4;
+      background: #f0f0f0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .product-detail-page .product-detail-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;
+      object-position: center;
+      border-radius: 0;
+      transform: none !important;
+    }
+
+    .detail-sold-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 3;
+      padding: 12px 17px;
+      background: #111;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+
+    /* PRODUCT INFORMATION */
+
+    .product-detail-page .product-detail-content {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 25px 0;
+      background: #fff;
+      color: #111;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .product-detail-content .product-category {
+      color: #777;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+    }
+
+    .product-detail-content h1 {
+      color: #111;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(42px, 5vw, 76px);
+      font-weight: 900;
+      line-height: .95;
+      text-transform: uppercase;
+      margin: 0 0 25px;
+    }
+
+    .product-detail-page .product-detail-price {
+      color: #111;
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 25px;
+    }
+
+    .detail-archive-status {
+      display: inline-block;
+      padding: 10px 14px;
+      margin: 0 0 25px;
+      background: #f4f4f4;
+      color: #666;
+      border: 1px solid #e5e5e5;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .product-detail-page .product-detail-description {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 0 0 25px;
+    }
+
+    /* PRODUCT FEATURES */
+
+    .product-detail-page .product-feature-list {
+      padding: 25px 0 25px 20px;
+      margin: 0 0 25px;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      list-style: square;
+    }
+
+    .product-feature-list li {
+      color: #555;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 8px 0;
+    }
+
+    /* PRODUCT OPTIONS */
+
+    .product-detail-page .product-option {
+      width: 100%;
+      margin: 0 0 22px;
+    }
+
+    .product-option label {
+      display: block;
+      color: #111;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .product-option select,
+    .product-option input {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px;
+      background: #f4f4f4;
+      color: #777;
+      border: 1px solid #ddd;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 16px;
+      box-shadow: none;
+    }
+
+    .product-option select:disabled,
+    .product-option input:disabled {
+      cursor: not-allowed;
+      opacity: .65;
+    }
+
+    /* SOLD OUT BUTTON */
+
+    .product-detail-page .detail-add-to-cart-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 55px;
+      padding: 18px 25px;
+      margin: 10px 0 15px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #111;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .detail-add-to-cart-btn:disabled {
+      opacity: .75;
+    }
+
+    /* ARCHIVE INFORMATION */
+
+    .detail-archive-notice {
+      padding: 20px;
+      margin: 25px 0;
+      background: #f4f4f4;
+      border: 1px solid #e5e5e5;
+    }
+
+    .detail-archive-notice h3 {
+      color: #111;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .detail-archive-notice p {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .detail-form-message {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .detail-form-message:empty {
+      display: none;
+    }
+
+    /* RETURN TO ARCHIVE */
+
+    .product-detail-page .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 15px 20px;
+      margin: 10px 0 0;
+      background: #fff;
+      color: #111;
+      border: 1px solid #111;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: .25s ease;
+    }
+
+    .product-detail-page .text-link:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    /* GLOBALSTEPPER BRAND MESSAGE */
+
+    .detail-brand-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 330px;
+      padding: 90px 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .detail-brand-section h2 {
+      color: #fff;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(55px, 9vw, 115px);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 20px;
+    }
+
+    .detail-brand-section p {
+      color: #bbb;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* TABLET RESPONSIVENESS */
+
+    @media (max-width: 1050px) {
+
+      .product-detail-page .product-detail-container {
+        gap: 35px;
+      }
+
+      .product-detail-content h1 {
+        font-size: 50px;
+      }
+
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 768px) {
+
+      .detail-hero {
+        min-height: 270px;
+        padding: 55px 15px;
+      }
+
+      .detail-hero h2 {
+        font-size: clamp(60px, 14vw, 110px);
+      }
+
+      .detail-hero p:last-child {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .product-detail-page .breadcrumb {
+        gap: 8px;
+        padding: 22px 0;
+        font-size: 9px;
+      }
+
+      .product-detail-page .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 0 65px;
+      }
+
+      .product-detail-page .product-detail-image {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+      }
+
+      .detail-sold-badge {
+        top: 12px;
+        left: 12px;
+        padding: 10px 12px;
+        font-size: 9px;
+      }
+
+      .product-detail-page .product-detail-content {
+        padding: 15px 0;
+      }
+
+      .product-detail-content h1 {
+        font-size: clamp(42px, 10vw, 65px);
+      }
+
+      .product-detail-page .product-detail-price {
+        font-size: 22px;
+      }
+
+      .product-detail-page .product-detail-description {
+        font-size: 13px;
+      }
+
+      .detail-brand-section {
+        min-height: 280px;
+        padding: 65px 15px;
+      }
+
+      .detail-brand-section p {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .product-detail-page *,
+      .product-detail-page *::before,
+      .product-detail-page *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+  <link rel="stylesheet"
+        href="css/unified.css?v=1">
+
 </head>
 
-<body>
+<body class="gs-unified gs-page-product-details">
 
-  <header class="site-header">
+  <!-- UNIFIED GLOBALSTEPPER HEADER -->
 
-    <nav class="navbar" aria-label="Main navigation">
+  <header class="unified-header">
 
-        <a
-            href="index.html"
-            class="logo"
-            aria-label="GLOBALSTEPPER home page"
-        >
-            <img
-                src="images/logo.png"
-                alt="GLOBALSTEPPER logo"
-            >
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
+
+    <div class="unified-nav-inner">
+
+      <a href="index.html"
+         class="unified-brand">
+
+        <img src="media/images/logo.png"
+             alt="">
+
+        <span>GLOBALSTEPPER</span>
+
+      </a>
+
+      <button
+        class="unified-menu"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html"
+           aria-current="page">
+          SHOP
         </a>
 
-        <button
-            class="menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="nav-links"
-        >
-            ☰
-        </button>
+        <a href="about.html">ABOUT</a>
 
-        <ul class="nav-links" id="nav-links">
+        <a href="contact.html">CONTACT</a>
 
-            <li>
-                <a href="index.html">
-                    Home
-                </a>
-            </li>
+        <a href="wishlist.html">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
 
-            <li>
-                <a href="products.html" aria-current="page">
-                    Shop
-                </a>
-            </li>
+        <a href="cart.html">
+          CART
+          <span id="cart-count">0</span>
+        </a>
 
-            <li>
-                <a href="about.html">
-                    About
-                </a>
-            </li>
+      </nav>
 
-            <li>
-                <a href="contact.html">
-                    Contact
-                </a>
-            </li>
+    </div>
 
-            <li>
-                <a href="wishlist.html" class="wishlist-link">
-                    Wishlist
-                    <span id="wishlist-count">0</span>
-                </a>
-            </li>
+  </header>
 
-            <li>
-                <button
-                    class="theme-toggle"
-                    id="theme-toggle"
-                    type="button"
-                    aria-label="Switch to dark mode"
-                    aria-pressed="false"
-                >
-                    <span aria-hidden="true">☾</span>
-                    <span class="theme-toggle-text">Dark</span>
-                </button>
-            </li>
+  <!-- GLOBALSTEPPER PRODUCT DETAILS -->
 
-            <li>
-                <a href="cart.html" class="cart-link">
-                    Cart
-                    <span
-                        id="cart-count"
-                        aria-label="items in cart"
-                    >
-                        0
-                    </span>
-                </a>
-            </li>
+  <main class="product-detail-page">
 
-        </ul>
+    <!-- ARCHIVE HERO -->
+
+    <section class="detail-hero">
+
+      <p class="section-label">
+        GLOBALSTEPPER / PREVIOUS RELEASES
+      </p>
+
+      <h2>
+        THE ARCHIVE
+      </h2>
+
+      <p>
+        PREVIOUS COLLECTIONS. PERMANENT LEGACY.
+      </p>
+
+    </section>
+
+    <!-- BREADCRUMB NAVIGATION -->
+
+    <nav
+      class="breadcrumb"
+      aria-label="Breadcrumb"
+    >
+
+      <a href="index.html">
+        HOME
+      </a>
+
+      <span aria-hidden="true">
+        /
+      </span>
+
+      <a href="products.html">
+        SHOP
+      </a>
+
+      <span aria-hidden="true">
+        /
+      </span>
+
+      <span id="breadcrumb-product">
+        PRODUCT
+      </span>
 
     </nav>
 
-</header>
+    <!-- PRODUCT DETAILS -->
 
-    <main class="product-detail-page">
+    <section
+      class="product-detail-container"
+      aria-labelledby="detail-product-name"
+    >
 
-        <nav
-            class="breadcrumb"
-            aria-label="Breadcrumb"
-        >
-            <a href="index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="products.html">Shop</a>
-            <span aria-hidden="true">/</span>
-            <span id="breadcrumb-product">Product</span>
-        </nav>
+      <!-- PRODUCT IMAGE -->
 
-        <section
-            class="product-detail-container"
-            aria-labelledby="detail-product-name"
-        >
+      <div class="product-detail-image">
 
-            <div class="product-detail-image">
+        <span class="detail-sold-badge">
+          SOLD OUT
+        </span>
 
-                <img
-                    id="detail-product-image"
-                    src="images/global tracksuit 1.jpeg"
-                    alt="GLOBALSTEPPER product"
-                >
-
-            </div>
-
-            <div class="product-detail-content">
-
-                <p
-                    class="product-category"
-                    id="detail-product-category"
-                >
-                    Tracksuits
-                </p>
-
-                <h1 id="detail-product-name">
-                    Grey No Love Lost Tracksuit
-                </h1>
-
-                <p
-                    class="product-detail-price"
-                    id="detail-product-price"
-                >
-                    £185.99
-                </p>
-
-                <p
-                    class="product-detail-description"
-                    id="detail-product-description"
-                >
-                    Premium unisex streetwear designed for comfort,
-                    confidence and everyday wear.
-                </p>
-
-                <ul class="product-feature-list">
-                    <li>Premium unisex fit</li>
-                    <li>Comfortable everyday fabric</li>
-                    <li>Exclusive GLOBALSTEPPER design</li>
-                    <li>UK delivery available</li>
-                </ul>
-
-                <div class="product-option">
-
-                    <label for="product-size">
-                        Select size
-                    </label>
-
-                    <select id="product-size">
-
-                        <option value="">
-                            Choose a size
-                        </option>
-
-                        <option value="XS">XS</option>
-                        <option value="S">S</option>
-                        <option value="M">M</option>
-                        <option value="L">L</option>
-                        <option value="XL">XL</option>
-
-                    </select>
-
-                </div>
-
-                <div class="product-option">
-
-                    <label for="product-quantity">
-                        Quantity
-                    </label>
-
-                    <input
-                        type="number"
-                        id="product-quantity"
-                        min="1"
-                        max="10"
-                        value="1"
-                    >
-
-                </div>
-
-                <button
-                    class="detail-add-to-cart-btn"
-                    id="detail-add-to-cart"
-                    type="button"
-                >
-                    Add to Cart
-                </button>
-
-                <p
-                    class="detail-form-message"
-                    id="detail-form-message"
-                    aria-live="polite"
-                ></p>
-
-                <a
-                    href="products.html"
-                    class="text-link"
-                >
-                    Return to all products
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-   
-<!-- GLOBALSTEPPER PREMIUM FOOTER -->
-
-<footer class="gs-premium-footer">
-
-  <div class="gs-footer-container">
-
-    <!-- GLOBALSTEPPER BRAND -->
-    <div class="gs-footer-brand">
-
-      <a href="index.html" class="gs-footer-logo-link">
         <img
-          src="media/images/globalstepper-loader.png"
-          alt="GLOBALSTEPPER"
-          class="gs-footer-loader-logo"
+          id="detail-product-image"
+          src="images/global tracksuit 1.jpeg"
+          alt="Grey No Love Lost Tracksuit"
         >
-      </a>
 
-      <p class="gs-footer-description">
-        Premium streetwear representing ambition,
-        confidence and progression.
-      </p>
+      </div>
 
-    </div>
+      <!-- PRODUCT INFORMATION -->
 
-    <!-- QUICK LINKS -->
-    <div class="gs-footer-column">
+      <div class="product-detail-content">
 
-      <h2 class="gs-footer-heading">QUICK LINKS</h2>
+        <p
+          class="product-category"
+          id="detail-product-category"
+        >
+          TRACKSUITS
+        </p>
 
-      <a href="index.html">HOME</a>
-      <a href="products.html">SHOP</a>
-      <a href="about.html">ABOUT</a>
-      <a href="contact.html">CONTACT</a>
+        <h1 id="detail-product-name">
+          Grey No Love Lost Tracksuit
+        </h1>
 
-    </div>
+        <p
+          class="product-detail-price"
+          id="detail-product-price"
+        >
+          £195.00
+        </p>
 
-    <!-- CUSTOMER SUPPORT -->
-    <div class="gs-footer-column">
+        <span class="detail-archive-status">
+          SOLD OUT — ARCHIVED
+        </span>
 
-      <h2 class="gs-footer-heading">
-        CUSTOMER SUPPORT
+        <p
+          class="product-detail-description"
+          id="detail-product-description"
+        >
+
+          Premium unisex streetwear designed for
+          comfort, confidence and everyday wear.
+
+        </p>
+
+        <!-- PRODUCT FEATURES -->
+
+        <ul class="product-feature-list">
+
+          <li>
+            Premium unisex fit
+          </li>
+
+          <li>
+            Comfortable everyday fabric
+          </li>
+
+          <li>
+            Exclusive GLOBALSTEPPER design
+          </li>
+
+          <li>
+            Previous GLOBALSTEPPER release
+          </li>
+
+        </ul>
+
+        <!-- SIZE SELECTION -->
+
+        <div class="product-option">
+
+          <label for="product-size">
+            Select Size
+          </label>
+
+          <select
+            id="product-size"
+            disabled
+          >
+
+            <option value="">
+              Choose a size
+            </option>
+
+            <option value="XS">XS</option>
+
+            <option value="S">S</option>
+
+            <option value="M">M</option>
+
+            <option value="L">L</option>
+
+            <option value="XL">XL</option>
+
+          </select>
+
+        </div>
+
+        <!-- QUANTITY SELECTION -->
+
+        <div class="product-option">
+
+          <label for="product-quantity">
+            Quantity
+          </label>
+
+          <input
+            id="product-quantity"
+            type="number"
+            min="1"
+            max="10"
+            value="1"
+            disabled
+          >
+
+        </div>
+
+        <!-- SOLD OUT BUTTON -->
+
+        <button
+          class="detail-add-to-cart-btn"
+          id="detail-add-to-cart"
+          type="button"
+          disabled
+        >
+
+          SOLD OUT
+
+        </button>
+
+        <p
+          class="detail-form-message"
+          id="detail-form-message"
+          aria-live="polite"
+        ></p>
+
+        <!-- ARCHIVE NOTICE -->
+
+        <div class="detail-archive-notice">
+
+          <h3>
+            PART OF OUR HISTORY
+          </h3>
+
+          <p>
+
+            This product is part of the
+            GLOBALSTEPPER archive and is no longer
+            available for purchase. Explore our
+            previous collections and stay ready
+            for our next release.
+
+          </p>
+
+        </div>
+
+        <!-- RETURN TO ARCHIVE -->
+
+        <a
+          class="text-link"
+          href="products.html"
+        >
+
+          RETURN TO THE ARCHIVE
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- GLOBALSTEPPER BRAND MESSAGE -->
+
+    <section class="detail-brand-section">
+
+      <h2>
+        GLOBAL NOT LOCAL.
       </h2>
 
-      <a href="contact.html">CONTACT US</a>
-      <a href="wishlist.html">WISHLIST</a>
-      <a href="cart.html">SHOPPING CART</a>
+      <p>
+        THE WORLD IS YOURS. STEP INTO IT.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
+
+  <footer class="gs-premium-footer">
+
+    <div class="gs-footer-container">
+
+      <div class="gs-footer-brand">
+
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
+        >
+
+          <img
+            src="media/images/globalstepper-loader.png"
+            alt="GLOBALSTEPPER"
+            class="gs-footer-loader-logo"
+          >
+
+        </a>
+
+        <p class="gs-footer-description">
+
+          Premium streetwear representing ambition,
+          confidence and progression.
+
+        </p>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          QUICK LINKS
+        </h2>
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          CUSTOMER SUPPORT
+        </h2>
+
+        <a href="contact.html">
+          CONTACT US
+        </a>
+
+        <a href="wishlist.html">
+          WISHLIST
+        </a>
+
+        <a href="cart.html">
+          SHOPPING CART
+        </a>
+
+      </div>
 
     </div>
 
-  </div>
+    <div class="gs-footer-bottom">
 
-  <!-- COPYRIGHT AND SLOGAN -->
-  <div class="gs-footer-bottom">
+      <div class="gs-footer-copyright">
 
-    <div class="gs-footer-copyright">
-      © <span id="current-year">2026</span>
-      GLOBALSTEPPER. ALL RIGHTS RESERVED.
+        © <span id="current-year">2026</span>
+        GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
+      </div>
+
+      <div class="gs-footer-signature">
+
+        BUILT FOR THOSE WHO KEEP STEPPING.
+
+      </div>
+
     </div>
 
-    <div class="gs-footer-signature">
-      BUILT FOR THOSE WHO KEEP STEPPING.
-    </div>
+  </footer>
 
-  </div>
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
 
-</footer>
+  <script src="js/script.js?v=unified1"></script>
 
-    <script src="js/script.js"></script>
+  <!-- ARCHIVE PRODUCT FUNCTIONALITY -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        /* AUTOMATIC COPYRIGHT YEAR */
+
+        const year = document.getElementById(
+          "current-year"
+        );
+
+        if (year) {
+
+          year.textContent =
+            new Date().getFullYear();
+
+        }
+
+        /* ARCHIVE PRODUCT DATABASE */
+
+        const archiveProducts = {
+
+          "1": {
+
+            name: "Grey No Love Lost Tracksuit",
+
+            category: "TRACKSUITS / 001",
+
+            price: 195,
+
+            image: "images/global tracksuit 1.jpeg"
+
+          },
+
+          "2": {
+
+            name: "Black Been Da Goat Tracksuit",
+
+            category: "TRACKSUITS / 002",
+
+            price: 195,
+
+            image: "images/global tracksuit 2.jpeg"
+
+          },
+
+          "3": {
+
+            name: "Signature Tracksuit",
+
+            category: "TRACKSUITS / 003",
+
+            price: 195,
+
+            image: "images/global tracksuit 3.jpeg"
+
+          },
+
+          "4": {
+
+            name: "Grey Logo Short Set",
+
+            category: "SHORT SETS / 004",
+
+            price: 130,
+
+            image: "images/shortset.jpeg"
+
+          }
+
+        };
+
+        /* GET SELECTED PRODUCT */
+
+        const params = new URLSearchParams(
+          window.location.search
+        );
+
+        const productId = params.get("id") || "1";
+
+        const product =
+          Object.prototype.hasOwnProperty.call(
+            archiveProducts,
+            productId
+          )
+            ? archiveProducts[productId]
+            : null;
+
+        /* PRODUCT ELEMENTS */
+
+        const productName =
+          document.getElementById(
+            "detail-product-name"
+          );
+
+        const productCategory =
+          document.getElementById(
+            "detail-product-category"
+          );
+
+        const productPrice =
+          document.getElementById(
+            "detail-product-price"
+          );
+
+        const productImage =
+          document.getElementById(
+            "detail-product-image"
+          );
+
+        const breadcrumb =
+          document.getElementById(
+            "breadcrumb-product"
+          );
+
+        /* DISPLAY PRODUCT INFORMATION */
+
+        if (product) {
+
+          productName.textContent =
+            product.name.toUpperCase();
+
+          productCategory.textContent =
+            product.category;
+
+          productPrice.textContent =
+            "£" + product.price.toFixed(2);
+
+          productImage.src =
+            product.image;
+
+          productImage.alt =
+            product.name;
+
+          breadcrumb.textContent =
+            product.name;
+
+          document.title =
+            product.name + " | GLOBALSTEPPER";
+
+        } else {
+
+          productName.textContent =
+            "PRODUCT NOT FOUND";
+
+          productCategory.textContent =
+            "THE ARCHIVE";
+
+          productPrice.textContent = "";
+
+          productImage.hidden = true;
+
+          breadcrumb.textContent =
+            "PRODUCT NOT FOUND";
+
+          document.querySelector(
+            ".product-detail-description"
+          ).textContent =
+            "This product could not be found. Please return to the archive.";
+
+          document.querySelectorAll(
+            ".product-feature-list, .product-option, .detail-sold-badge, .detail-archive-status, .detail-archive-notice"
+          ).forEach(function (element) {
+
+            element.hidden = true;
+
+          });
+
+        }
+
+        /* KEEP ARCHIVE PRODUCTS SOLD OUT */
+
+        const addToCart =
+          document.getElementById(
+            "detail-add-to-cart"
+          );
+
+        const size =
+          document.getElementById(
+            "product-size"
+          );
+
+        const quantity =
+          document.getElementById(
+            "product-quantity"
+          );
+
+        function disablePurchase() {
+
+          if (addToCart) {
+
+            if (!addToCart.disabled) {
+              addToCart.disabled = true;
+            }
+
+            if (addToCart.textContent !== "SOLD OUT") {
+              addToCart.textContent = "SOLD OUT";
+            }
+
+            addToCart.hidden = !product;
+
+          }
+
+          if (size && !size.disabled) {
+
+            size.disabled = true;
+
+          }
+
+          if (quantity && !quantity.disabled) {
+
+            quantity.disabled = true;
+
+          }
+
+        }
+
+        disablePurchase();
+
+        /* PREVENT SHARED SCRIPT FROM
+           RE-ENABLING ARCHIVE PURCHASES */
+
+        const observer = new MutationObserver(
+          disablePurchase
+        );
+
+        [addToCart, size, quantity]
+          .filter(Boolean)
+          .forEach(function (element) {
+
+            observer.observe(
+              element,
+              {
+                attributes: true,
+                attributeFilter: ["disabled"],
+                childList: true,
+                characterData: true,
+                subtree: true
+              }
+            );
+
+          });
+
+      }
+    );
+
+  </script>
 
 </body>
-
 </html>
