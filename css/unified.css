@@ -827,3 +827,101 @@ footer.gs-premium-footer {
         display: none;
     }
 }
+/* =========================================
+   GLOBALSTEPPER — UNIVERSAL BRAND STATEMENT
+========================================= */
+
+.gs-universal-statement {
+    width: 100%;
+    background: #111111;
+    color: #ffffff;
+    padding: 100px 24px;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.gs-statement-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.gs-statement-label {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #aaaaaa;
+    margin-bottom: 25px;
+}
+
+.gs-universal-statement h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(42px, 8vw, 120px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin: 0 0 28px;
+}
+
+.gs-universal-statement p {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    line-height: 1.8;
+    color: #bbbbbb;
+    margin: 0 0 35px;
+}
+
+.gs-statement-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #111111 !important;
+    border: 1px solid #ffffff;
+    padding: 18px 32px;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+}
+
+.gs-statement-button:hover {
+    background: transparent;
+    color: #ffffff !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .gs-universal-statement {
+        padding: 65px 20px;
+    }
+
+    .gs-universal-statement h2 {
+        font-size: clamp(38px, 9vw, 70px);
+        letter-spacing: 0;
+    }
+
+    .gs-statement-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .gs-universal-statement p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .gs-statement-button {
+        padding: 16px 24px;
+        font-size: 10px;
+    }
+}
