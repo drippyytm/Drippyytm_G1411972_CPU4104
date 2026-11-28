@@ -1,335 +1,1033 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="stylesheet" href="css/style.css">
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+  <meta charset="UTF-8">
 
-    <meta
-        name="description"
-        content="Review and manage your GLOBALSTEPPER shopping cart."
-    >
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-    <title>Shopping Cart | GLOBALSTEPPER</title>
+  <meta name="theme-color" content="#111111">
 
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
+  <meta name="description"
+        content="Review and manage your GLOBALSTEPPER shopping cart.">
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="images/logo.png"
-    >
+  <title>Shopping Cart | GLOBALSTEPPER</title>
 
+  <link rel="icon"
+        href="media/images/logo.png"
+        type="image/png">
 
-<link rel="stylesheet" href="css/globalstepper-footer.css">
-    
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="css/style.css?v=unified1">
+
+  <link rel="stylesheet"
+        href="css/globalstepper-footer.css">
+
+  <style>
+
+    /* GLOBALSTEPPER SHOPPING CART */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .cart-page {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cart-page h1,
+    .cart-page h2,
+    .cart-page h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* CART HERO */
+
+    .cart-page .cart-header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: none;
+      min-height: 440px;
+      margin: 0;
+      padding: 85px 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .cart-page .cart-header::before {
+      content: "GS";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(250px, 43vw, 680px);
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .cart-header .section-label {
+      color: #bbb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 0 0 25px;
+    }
+
+    .cart-page .cart-header h1 {
+      color: #fff;
+      font-size: clamp(75px, 13vw, 170px);
+      font-weight: 900;
+      line-height: .9;
+      margin: 0 0 25px;
+    }
+
+    .cart-header p:last-child {
+      color: #bbb;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    /* SHOPPING CART LAYOUT */
+
+    .cart-page .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr)
+                             minmax(0, 1fr);
+      align-items: start;
+      gap: 35px;
+      width: min(1400px, 92%);
+      min-height: 450px;
+      margin: 0 auto;
+      padding: 65px 0 100px;
+    }
+
+    .cart-page .cart-items-section {
+      min-width: 0;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      background: #fff;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .cart-items-section > h2 {
+      color: #111;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 25px;
+      padding: 0 0 20px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .cart-page .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* EMPTY CART */
+
+    .cart-page .empty-cart-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 340px;
+      margin: 0;
+      padding: 55px 25px;
+      background: #f4f4f4;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+      text-align: center;
+    }
+
+    .cart-page [hidden] {
+      display: none !important;
+    }
+
+    .empty-cart-icon {
+      display: block;
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 25px;
+      color: #111;
+    }
+
+    .cart-page .empty-cart-message h3 {
+      color: #111;
+      font-size: clamp(35px, 5vw, 55px);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 20px;
+    }
+
+    .cart-page .empty-cart-message p {
+      max-width: 440px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 0 auto 30px;
+    }
+
+    .cart-page .empty-cart-message .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 16px 30px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #111;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: .25s ease;
+    }
+
+    .cart-page .empty-cart-message .btn:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    /* CART PRODUCT CARDS */
+
+    .cart-page .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      padding: 20px;
+      background: #f4f4f4;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .cart-page .cart-item img {
+      display: block;
+      width: 120px;
+      height: 150px;
+      flex-shrink: 0;
+      object-fit: contain !important;
+      object-position: center;
+      background: #eee;
+      border-radius: 0;
+    }
+
+    .cart-page .cart-item h3 {
+      color: #111;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .cart-page .cart-item p {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ORDER SUMMARY */
+
+    .cart-page .cart-summary {
+      position: sticky;
+      top: 120px;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 35px;
+      background: #f4f4f4;
+      color: #111;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .cart-page .cart-summary h2 {
+      color: #111;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-page .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .cart-page .summary-row span:last-child {
+      color: #111;
+      font-weight: 700;
+    }
+
+    .cart-page .summary-total {
+      margin-top: 15px;
+      padding: 25px 0;
+      border-top: 1px solid #ddd;
+      color: #111;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* CHECKOUT BUTTON */
+
+    .cart-page .checkout-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 55px;
+      margin-top: 10px;
+      padding: 18px 20px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #111;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .cart-page .checkout-button:disabled {
+      background: #333;
+      color: #fff;
+      border-color: #333;
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    /* CLEAR CART BUTTON */
+
+    .cart-page .clear-cart-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 15px 20px;
+      background: transparent;
+      color: #111;
+      border: 1px solid #ccc;
+      border-radius: 0;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .cart-page .clear-cart-button:hover {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    .cart-page .clear-cart-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    /* CHECKOUT NOTICE */
+
+    .cart-page .cart-disclaimer {
+      margin: 25px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .cart-page .cart-page-message {
+      margin-top: 15px;
+      color: #555;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .cart-page .cart-page-message:empty {
+      display: none;
+    }
+
+    /* ARCHIVE NOTICE */
+
+    .cart-archive-notice {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+    }
+
+    .cart-archive-notice h3 {
+      color: #111;
+      font-size: 26px;
+      line-height: 1;
+      margin: 0 0 12px;
+    }
+
+    .cart-archive-notice p {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* GLOBALSTEPPER BRAND MESSAGE */
+
+    .cart-brand-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 330px;
+      padding: 90px 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+
+    .cart-brand-section h2 {
+      color: #fff;
+      font-size: clamp(55px, 9vw, 115px);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 20px;
+    }
+
+    .cart-brand-section p {
+      color: #bbb;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* TABLET RESPONSIVENESS */
+
+    @media (max-width: 1050px) {
+
+      .cart-page .cart-layout {
+        gap: 25px;
+      }
+
+      .cart-page .cart-summary {
+        padding: 25px;
+      }
+
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 768px) {
+
+      .cart-page .cart-header {
+        min-height: 350px;
+        padding: 65px 15px;
+      }
+
+      .cart-page .cart-header h1 {
+        font-size: clamp(65px, 14vw, 110px);
+      }
+
+      .cart-header p:last-child {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .cart-page .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 40px 0 65px;
+      }
+
+      .cart-items-section > h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+      }
+
+      .cart-page .empty-cart-message {
+        min-height: 300px;
+        padding: 45px 20px;
+      }
+
+      .cart-page .empty-cart-message h3 {
+        font-size: 40px;
+      }
+
+      .cart-page .empty-cart-message p {
+        font-size: 12px;
+      }
+
+      .cart-page .cart-summary {
+        position: static;
+        padding: 25px 20px;
+      }
+
+      .cart-page .cart-summary h2 {
+        font-size: 32px;
+      }
+
+      .cart-page .cart-item {
+        gap: 15px;
+        padding: 15px;
+      }
+
+      .cart-page .cart-item img {
+        width: 90px;
+        height: 120px;
+      }
+
+      .cart-page .cart-item h3 {
+        font-size: 21px;
+      }
+
+      .cart-brand-section {
+        min-height: 280px;
+        padding: 65px 15px;
+      }
+
+      .cart-brand-section p {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      .cart-page .cart-summary {
+        padding: 22px 15px;
+      }
+
+      .cart-page .cart-header h1 {
+        font-size: 60px;
+      }
+
+      .cart-page .empty-cart-message h3 {
+        font-size: 34px;
+      }
+
+    }
+
+  </style>
+
+  <link rel="stylesheet"
+        href="css/unified.css?v=1">
+
 </head>
 
-<body>
+<body class="gs-unified gs-page-cart">
 
- <header class="site-header">
+  <!-- UNIFIED GLOBALSTEPPER HEADER -->
 
-    <nav class="navbar" aria-label="Main navigation">
+  <header class="unified-header">
 
-        <a
-            href="index.html"
-            class="logo"
-            aria-label="GLOBALSTEPPER home page"
-        >
-            <img
-                src="images/logo.png"
-                alt="GLOBALSTEPPER logo"
-            >
-        </a>
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
 
-        <button
-            class="menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="nav-links"
-        >
-            ☰
-        </button>
+    <div class="unified-nav-inner">
 
-        <ul class="nav-links" id="nav-links">
+      <a href="index.html"
+         class="unified-brand">
 
-            <li>
-                <a href="index.html">
-                    Home
-                </a>
-            </li>
+        <img src="media/images/logo.png"
+             alt="">
 
-            <li>
-                <a href="products.html">
-                    Shop
-                </a>
-            </li>
+        <span>GLOBALSTEPPER</span>
 
-            <li>
-                <a href="about.html">
-                    About
-                </a>
-            </li>
-
-            <li>
-                <a href="contact.html">
-                    Contact
-                </a>
-            </li>
-
-            <li>
-                <a href="wishlist.html" class="wishlist-link">
-                    Wishlist
-                    <span id="wishlist-count">0</span>
-                </a>
-            </li>
-
-            <li>
-                <button
-                    class="theme-toggle"
-                    id="theme-toggle"
-                    type="button"
-                    aria-label="Switch to dark mode"
-                    aria-pressed="false"
-                >
-                    <span aria-hidden="true">☾</span>
-                    <span class="theme-toggle-text">Dark</span>
-                </button>
-            </li>
-
-            <li>
-                <a
-                    href="cart.html"
-                    class="cart-link"
-                    aria-current="page"
-                >
-                    Cart
-                    <span
-                        id="cart-count"
-                        aria-label="items in cart"
-                    >
-                        0
-                    </span>
-                </a>
-            </li>
-
-        </ul>
-
-    </nav>
-
-</header>
-
-    <main class="cart-page">
-
-        <section class="cart-header">
-
-            <p class="section-label">
-                YOUR ORDER
-            </p>
-
-            <h1>
-                Shopping Cart
-            </h1>
-
-            <p>
-                Review your selected GLOBALSTEPPER products.
-            </p>
-
-        </section>
-
-        <section class="cart-layout">
-
-            <div class="cart-items-section">
-
-                <h2>
-                    Cart Items
-                </h2>
-
-                <div
-                    id="cart-items"
-                    class="cart-items"
-                    aria-live="polite"
-                ></div>
-
-                <div
-                    id="empty-cart-message"
-                    class="empty-cart-message"
-                    hidden
-                >
-                    <h3>Your cart is empty</h3>
-
-                    <p>
-                        Add some GLOBALSTEPPER products before checking out.
-                    </p>
-
-                    <a
-                        href="products.html"
-                        class="btn"
-                    >
-                        Continue Shopping
-                    </a>
-                </div>
-
-            </div>
-
-            <aside
-                class="cart-summary"
-                aria-labelledby="order-summary-heading"
-            >
-
-                <h2 id="order-summary-heading">
-                    Order Summary
-                </h2>
-
-                <div class="summary-row">
-
-                    <span>
-                        Subtotal
-                    </span>
-
-                    <span id="cart-subtotal">
-                        £0.00
-                    </span>
-
-                </div>
-
-                <div class="summary-row">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                    <span>
-                        Free
-                    </span>
-
-                </div>
-
-                <div class="summary-row summary-total">
-
-                    <span>
-                        Total
-                    </span>
-
-                    <span id="cart-total">
-                        £0.00
-                    </span>
-
-                </div>
-
-                <button
-                    class="checkout-button"
-                    id="checkout-button"
-                    type="button"
-                >
-                    Proceed to Checkout
-                </button>
-
-                <button
-                    class="clear-cart-button"
-                    id="clear-cart-button"
-                    type="button"
-                >
-                    Clear Cart
-                </button>
-
-                <p
-                    id="cart-page-message"
-                    class="cart-page-message"
-                    aria-live="polite"
-                ></p>
-
-                <p class="cart-disclaimer">
-                    This is a front-end student project. No real payment
-                    will be processed.
-                </p>
-
-            </aside>
-
-        </section>
-
-    </main>
-
-   
-<!-- GLOBALSTEPPER PREMIUM FOOTER -->
-
-<footer class="gs-premium-footer">
-
-  <div class="gs-footer-container">
-
-    <!-- GLOBALSTEPPER BRAND -->
-    <div class="gs-footer-brand">
-
-      <a href="index.html" class="gs-footer-logo-link">
-        <img
-          src="media/images/globalstepper-loader.png"
-          alt="GLOBALSTEPPER"
-          class="gs-footer-loader-logo"
-        >
       </a>
 
-      <p class="gs-footer-description">
-        Premium streetwear representing ambition,
-        confidence and progression.
+      <button
+        class="unified-menu"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+        <a href="wishlist.html">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
+
+        <a href="cart.html"
+           aria-current="page">
+
+          CART
+          <span id="cart-count">0</span>
+
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- GLOBALSTEPPER SHOPPING CART -->
+
+  <main class="cart-page">
+
+    <!-- CART HERO -->
+
+    <section class="cart-header">
+
+      <p class="section-label">
+        GLOBALSTEPPER / YOUR ORDER
       </p>
 
-    </div>
+      <h1>YOUR CART</h1>
 
-    <!-- QUICK LINKS -->
-    <div class="gs-footer-column">
+      <p>
+        YOUR NEXT STEP STARTS HERE.
+      </p>
 
-      <h2 class="gs-footer-heading">QUICK LINKS</h2>
+    </section>
 
-      <a href="index.html">HOME</a>
-      <a href="products.html">SHOP</a>
-      <a href="about.html">ABOUT</a>
-      <a href="contact.html">CONTACT</a>
+    <!-- CART CONTENT -->
 
-    </div>
+    <section class="cart-layout">
 
-    <!-- CUSTOMER SUPPORT -->
-    <div class="gs-footer-column">
+      <div class="cart-items-section">
 
-      <h2 class="gs-footer-heading">
-        CUSTOMER SUPPORT
+        <h2>CART ITEMS</h2>
+
+        <!-- CART PRODUCT LIST -->
+
+        <div
+          class="cart-items"
+          id="cart-items"
+          aria-live="polite"
+        ></div>
+
+        <!-- EMPTY CART MESSAGE -->
+
+        <div
+          class="empty-cart-message"
+          id="empty-cart-message"
+        >
+
+          <svg
+            class="empty-cart-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <path d="M3 6h18l-1.5 15h-15L3 6z"/>
+
+            <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+
+          </svg>
+
+          <h3>
+            YOUR CART IS EMPTY
+          </h3>
+
+          <p>
+            Explore the GLOBALSTEPPER archive
+            and discover our previous collections.
+            Stay ready for our next release.
+          </p>
+
+          <a
+            href="products.html"
+            class="btn"
+          >
+            EXPLORE THE ARCHIVE
+          </a>
+
+        </div>
+
+        <!-- ARCHIVE INFORMATION -->
+
+        <div class="cart-archive-notice">
+
+          <h3>
+            PREVIOUS COLLECTIONS
+          </h3>
+
+          <p>
+            All current GLOBALSTEPPER archive products
+            are sold out and unavailable for purchase.
+            You can still save your favourite pieces
+            to your wishlist.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- ORDER SUMMARY -->
+
+      <aside
+        class="cart-summary"
+        aria-labelledby="order-summary-heading"
+      >
+
+        <h2 id="order-summary-heading">
+          ORDER SUMMARY
+        </h2>
+
+        <div class="summary-row">
+
+          <span>
+            Subtotal
+          </span>
+
+          <span id="cart-subtotal">
+            £0.00
+          </span>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            Delivery
+          </span>
+
+          <span>
+            Not applicable
+          </span>
+
+        </div>
+
+        <div class="summary-row summary-total">
+
+          <span>
+            Total
+          </span>
+
+          <span id="cart-total">
+            £0.00
+          </span>
+
+        </div>
+
+        <!-- CHECKOUT -->
+
+        <button
+          class="checkout-button"
+          id="checkout-button"
+          type="button"
+          disabled
+        >
+          CHECKOUT UNAVAILABLE
+        </button>
+
+        <!-- CLEAR CART -->
+
+        <button
+          class="clear-cart-button"
+          id="clear-cart-button"
+          type="button"
+        >
+          CLEAR CART
+        </button>
+
+        <p
+          class="cart-page-message"
+          id="cart-page-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <p class="cart-disclaimer">
+
+          Checkout is currently unavailable.
+          No payment will be processed.
+          Stay tuned for future GLOBALSTEPPER releases.
+
+        </p>
+
+      </aside>
+
+    </section>
+
+    <!-- GLOBALSTEPPER BRAND MESSAGE -->
+
+    <section class="cart-brand-section">
+
+      <h2>
+        GLOBAL NOT LOCAL.
       </h2>
 
-      <a href="contact.html">CONTACT US</a>
-      <a href="wishlist.html">WISHLIST</a>
-      <a href="cart.html">SHOPPING CART</a>
+      <p>
+        THE WORLD IS YOURS. STEP INTO IT.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
+
+  <footer class="gs-premium-footer">
+
+    <div class="gs-footer-container">
+
+      <div class="gs-footer-brand">
+
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
+        >
+
+          <img
+            src="media/images/globalstepper-loader.png"
+            alt="GLOBALSTEPPER"
+            class="gs-footer-loader-logo"
+          >
+
+        </a>
+
+        <p class="gs-footer-description">
+          Premium streetwear representing ambition,
+          confidence and progression.
+        </p>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          QUICK LINKS
+        </h2>
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          CUSTOMER SUPPORT
+        </h2>
+
+        <a href="contact.html">
+          CONTACT US
+        </a>
+
+        <a href="wishlist.html">
+          WISHLIST
+        </a>
+
+        <a href="cart.html">
+          SHOPPING CART
+        </a>
+
+      </div>
 
     </div>
 
-  </div>
+    <div class="gs-footer-bottom">
 
-  <!-- COPYRIGHT AND SLOGAN -->
-  <div class="gs-footer-bottom">
+      <div class="gs-footer-copyright">
 
-    <div class="gs-footer-copyright">
-      © <span id="current-year">2026</span>
-      GLOBALSTEPPER. ALL RIGHTS RESERVED.
+        © <span id="current-year">2026</span>
+        GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
+      </div>
+
+      <div class="gs-footer-signature">
+        BUILT FOR THOSE WHO KEEP STEPPING.
+      </div>
+
     </div>
 
-    <div class="gs-footer-signature">
-      BUILT FOR THOSE WHO KEEP STEPPING.
-    </div>
+  </footer>
 
-  </div>
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
 
-</footer>
+  <script src="js/script.js?v=unified1"></script>
 
-    <script src="js/script.js"></script>
+  <!-- CART PAGE FUNCTIONALITY -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        /* AUTOMATIC COPYRIGHT YEAR */
+
+        const year = document.getElementById(
+          "current-year"
+        );
+
+        if (year) {
+
+          year.textContent =
+            new Date().getFullYear();
+
+        }
+
+        /* ARCHIVE CHECKOUT PROTECTION */
+
+        const checkoutButton =
+          document.getElementById(
+            "checkout-button"
+          );
+
+        function disableCheckout() {
+
+          if (!checkoutButton) {
+            return;
+          }
+
+          checkoutButton.disabled = true;
+
+          checkoutButton.textContent =
+            "CHECKOUT UNAVAILABLE";
+
+        }
+
+        disableCheckout();
+
+        if (checkoutButton) {
+
+          const observer = new MutationObserver(
+            function () {
+
+              if (
+                !checkoutButton.disabled ||
+                checkoutButton.textContent !==
+                  "CHECKOUT UNAVAILABLE"
+              ) {
+
+                disableCheckout();
+
+              }
+
+            }
+          );
+
+          observer.observe(
+            checkoutButton,
+            {
+              attributes: true,
+              attributeFilter: ["disabled"],
+              childList: true,
+              characterData: true,
+              subtree: true
+            }
+          );
+
+        }
+
+      }
+    );
+
+  </script>
 
 </body>
-
 </html>
