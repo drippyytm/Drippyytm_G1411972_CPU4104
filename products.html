@@ -3,76 +3,57 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore THE ARCHIVE — previous GLOBALSTEPPER streetwear collections. Established in 2022. Global Not Local.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Explore THE ARCHIVE. Previous sold-out GLOBALSTEPPER streetwear collections. Established 2022. Global Not Local.">
   <title>THE ARCHIVE | GLOBALSTEPPER</title>
 
-  <link rel="icon" type="image/png" href="media/images/globalstepper-loader.png">
-
+  <link rel="icon" href="media/images/globalstepper-loader.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --black: #101010;
-      --white: #ffffff;
-      --grey: #777777;
-      --light: #f5f5f5;
-      --border: #e5e5e5;
+      --black: #111;
+      --white: #fff;
+      --grey: #777;
+      --light: #f4f4f4;
+      --line: #e5e5e5;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--white);
       color: var(--black);
-      font-family: "Inter", Arial, sans-serif;
+      font-family: Inter, Arial, sans-serif;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    body.modal-open { overflow: hidden; }
 
-    button, input, select {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
 
     .container {
       width: min(1400px, 92%);
-      margin: 0 auto;
+      margin-inline: auto;
     }
 
-    /* ANNOUNCEMENT */
+    /* TOP BAR */
 
     .announcement {
       background: #111;
-      color: white;
+      color: #fff;
       text-align: center;
       padding: 11px 15px;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
     }
 
@@ -83,35 +64,35 @@
       top: 0;
       z-index: 100;
       background: white;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
     .header-inner {
-      min-height: 85px;
+      min-height: 83px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 25px;
+      gap: 20px;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+      min-width: 0;
     }
 
-    .logo img {
-      width: 49px;
-      height: 49px;
+    .brand img {
+      width: 48px;
+      height: 48px;
       object-fit: contain;
     }
 
-    .logo-text {
+    .brand-name {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 27px;
+      font-size: 29px;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: .5px;
     }
 
     .nav {
@@ -120,133 +101,126 @@
       gap: 32px;
     }
 
-    .nav a {
+    .nav a, .header-link {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.5px;
       transition: opacity .2s;
     }
 
-    .nav a:hover {
-      opacity: .5;
-    }
+    .nav a:hover, .header-link:hover { opacity: .5; }
 
     .nav a.active {
       border-bottom: 2px solid #111;
-      padding-bottom: 5px;
+      padding-bottom: 6px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
-    .header-actions a {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .menu-toggle {
+    .menu-button {
       display: none;
-      background: transparent;
+      background: none;
       border: 0;
-      font-size: 26px;
+      font-size: 27px;
       line-height: 1;
+      color: #111;
     }
 
     /* HERO */
 
     .hero {
-      background: #111;
-      color: white;
-      text-align: center;
-      padding: 115px 20px 125px;
       position: relative;
+      background: #111;
+      color: #fff;
+      min-height: 540px;
+      padding: 110px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       overflow: hidden;
     }
 
     .hero::before {
       content: "GS";
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(250px, 45vw, 700px);
+      font-size: clamp(250px, 43vw, 680px);
       font-weight: 900;
       color: rgba(255,255,255,.025);
       pointer-events: none;
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
+    .hero-content { position: relative; z-index: 1; }
 
     .eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
     .hero h1 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(85px, 15vw, 210px);
-      line-height: .9;
+      font-size: clamp(86px, 15vw, 200px);
+      line-height: .84;
+      letter-spacing: -2px;
       font-weight: 900;
-      letter-spacing: -3px;
       margin: 30px 0;
     }
 
     .hero p {
       color: #bbb;
-      font-size: 12px;
-      letter-spacing: 3px;
+      font-size: 11px;
       line-height: 2;
+      letter-spacing: 3px;
     }
 
-    .hero-button {
+    .outline-button {
       display: inline-block;
-      margin-top: 35px;
-      padding: 17px 34px;
-      border: 1px solid white;
-      font-size: 11px;
+      margin-top: 36px;
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 17px 32px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
       transition: .25s;
     }
 
-    .hero-button:hover {
-      background: white;
-      color: black;
+    .outline-button:hover {
+      background: #fff;
+      color: #111;
     }
 
     /* INTRO */
 
     .intro {
-      padding: 100px 0 65px;
       text-align: center;
+      padding: 95px 0 65px;
     }
 
     .intro h2 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(40px, 7vw, 72px);
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
       font-weight: 900;
-      margin: 12px 0;
+      margin: 16px 0 20px;
     }
 
     .intro p {
-      max-width: 650px;
-      margin: 0 auto;
       color: #666;
       font-size: 13px;
       line-height: 2;
+      max-width: 660px;
+      margin: auto;
     }
 
-    /* TOOLBAR */
+    /* COLLECTION TOOLBAR */
 
     .toolbar {
       display: flex;
@@ -254,43 +228,38 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 20px;
-      padding: 22px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
     .toolbar-title {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 25px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: 1px;
     }
 
     .toolbar-controls {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .toolbar select,
-    .toolbar input {
+    .toolbar input, .toolbar select {
+      min-height: 44px;
       border: 1px solid #ddd;
       background: white;
       color: #111;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-size: 11px;
-      outline: none;
-      min-height: 43px;
+      outline-offset: 3px;
     }
 
-    .toolbar input {
-      width: 190px;
-    }
+    .toolbar input { width: 185px; }
 
     /* PRODUCTS */
 
-    .products-section {
+    .collection {
       padding: 45px 0 110px;
     }
 
@@ -300,14 +269,13 @@
       gap: 22px;
     }
 
-    .product {
-      min-width: 0;
-    }
+    .product { min-width: 0; }
+    .product[hidden] { display: none !important; }
 
     .product-image {
       position: relative;
-      background: #f2f2f2;
       aspect-ratio: 3 / 4;
+      background: #f0f0f0;
       overflow: hidden;
     }
 
@@ -315,21 +283,21 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .5s ease;
+      transition: transform .4s ease;
     }
 
     .product:hover .product-image img {
-      transform: scale(1.045);
+      transform: scale(1.04);
     }
 
-    .sold-out {
+    .sold-badge {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 13px;
+      left: 13px;
       z-index: 2;
       background: #111;
       color: white;
-      padding: 9px 12px;
+      padding: 10px 13px;
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -340,15 +308,15 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      border: 0;
-      background: rgba(17,17,17,.94);
+      background: rgba(17,17,17,.95);
       color: white;
+      border: 0;
       padding: 17px 10px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
       transform: translateY(100%);
-      transition: transform .25s ease;
+      transition: transform .25s;
     }
 
     .product:hover .quick-view,
@@ -356,80 +324,75 @@
       transform: translateY(0);
     }
 
-    .product-info {
-      padding: 19px 2px 0;
-    }
+    .product-info { padding: 18px 2px 0; }
 
-    .product-type {
+    .product-category {
       color: #888;
       font-size: 9px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .product-name {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 24px;
-      font-weight: 800;
+      font-size: 25px;
       line-height: 1.1;
+      font-weight: 800;
       text-transform: uppercase;
     }
 
     .product-price {
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 10px;
+      margin-top: 11px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .product-status {
       color: #777;
+      margin-top: 11px;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 1.5px;
-      margin-top: 10px;
-    }
-
-    .product[hidden] {
-      display: none !important;
     }
 
     .empty-state {
       display: none;
       text-align: center;
-      padding: 60px 15px;
+      padding: 70px 20px;
       color: #777;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
-    /* BRAND MESSAGE */
+    /* STORY */
 
-    .brand-banner {
+    .story {
       background: #f4f4f4;
       text-align: center;
       padding: 105px 20px;
     }
 
-    .brand-banner h2 {
+    .story h2 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(48px, 9vw, 115px);
+      font-size: clamp(55px, 9vw, 115px);
       font-weight: 900;
       line-height: 1;
     }
 
-    .brand-banner p {
-      font-size: 11px;
-      letter-spacing: 3px;
+    .story p {
       color: #777;
       margin-top: 20px;
+      font-size: 11px;
+      letter-spacing: 3px;
     }
 
-    .brand-banner a {
+    .story a {
       display: inline-block;
-      margin-top: 35px;
-      padding: 16px 30px;
+      margin-top: 34px;
       background: #111;
       color: white;
+      padding: 17px 30px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -438,8 +401,8 @@
     /* FOOTER */
 
     .footer {
-      background: #101010;
-      color: white;
+      background: #111;
+      color: #fff;
       padding: 75px 0 25px;
     }
 
@@ -449,7 +412,7 @@
       gap: 60px;
     }
 
-    .footer-brand img {
+    .footer-logo {
       width: 65px;
       height: 65px;
       object-fit: contain;
@@ -458,7 +421,7 @@
 
     .footer-brand h2 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 900;
     }
 
@@ -466,35 +429,33 @@
       color: #aaa;
       font-size: 11px;
       line-height: 2;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .footer-col h3 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
-      margin-bottom: 25px;
+      margin-bottom: 24px;
     }
 
     .footer-col a {
       display: block;
       color: #aaa;
       font-size: 11px;
-      letter-spacing: 1px;
       margin-bottom: 17px;
+      letter-spacing: 1px;
     }
 
-    .footer-col a:hover {
-      color: white;
-    }
+    .footer-col a:hover { color: #fff; }
 
     .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
       border-top: 1px solid #333;
       margin-top: 70px;
       padding-top: 25px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
       color: #999;
       font-size: 10px;
       letter-spacing: 1px;
@@ -509,117 +470,96 @@
       display: none;
       align-items: center;
       justify-content: center;
+      background: rgba(0,0,0,.82);
       padding: 20px;
-      background: rgba(0,0,0,.8);
     }
 
-    .modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
     .modal-content {
       position: relative;
-      background: white;
       width: min(850px, 100%);
       max-height: 90vh;
       overflow-y: auto;
+      background: #fff;
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
 
-    .modal-content > img {
+    .modal-image {
       width: 100%;
       height: 100%;
-      min-height: 420px;
+      min-height: 430px;
       object-fit: cover;
       background: #eee;
     }
 
-    .modal-details {
-      padding: 65px 35px 35px;
-    }
+    .modal-details { padding: 65px 35px 35px; }
 
     .modal-details h2 {
       font-family: "Barlow Condensed", sans-serif;
-      font-size: 45px;
+      font-size: 44px;
       line-height: 1;
       font-weight: 900;
-      margin: 15px 0;
+      margin: 20px 0;
     }
 
-    .modal-details p {
+    .modal-price {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .modal-description {
       color: #777;
       font-size: 12px;
-      line-height: 1.8;
-      margin-top: 20px;
+      line-height: 1.9;
+      margin-top: 25px;
     }
 
-    .modal-details .price {
-      font-weight: 700;
-      font-size: 18px;
-      color: #111;
-    }
-
-    .modal-details .unavailable {
+    .modal-soldout {
+      display: block;
       width: 100%;
-      background: #111;
-      color: white;
-      border: 0;
-      padding: 18px;
       margin-top: 30px;
+      padding: 18px;
+      background: #111;
+      color: #fff;
+      border: 0;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 2px;
-      opacity: .65;
       cursor: not-allowed;
     }
 
     .modal-close {
       position: absolute;
-      top: 15px;
-      right: 15px;
-      z-index: 2;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
       border: 0;
-      background: white;
-      color: black;
-      width: 38px;
-      height: 38px;
-      font-size: 25px;
+      background: #fff;
+      color: #111;
+      font-size: 26px;
     }
 
-    /* MOBILE */
+    /* RESPONSIVE */
 
-    @media (max-width: 1050px) {
+    @media (max-width: 1100px) {
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .nav {
-        gap: 16px;
-      }
-
-      .logo-text {
-        font-size: 23px;
-      }
+      .nav { gap: 17px; }
+      .brand-name { font-size: 24px; }
     }
 
     @media (max-width: 760px) {
-      .header-inner {
-        min-height: 72px;
-      }
+      .header-inner { min-height: 72px; }
+      .brand img { width: 39px; height: 39px; }
+      .brand-name { font-size: 22px; }
 
-      .logo img {
-        width: 40px;
-        height: 40px;
-      }
-
-      .logo-text {
-        font-size: 22px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
+      .menu-button { display: block; }
 
       .nav {
         display: none;
@@ -627,69 +567,44 @@
         top: 100%;
         left: 0;
         width: 100%;
+        padding: 25px 5%;
         background: white;
         border-bottom: 1px solid #ddd;
-        padding: 25px 5%;
         flex-direction: column;
         align-items: flex-start;
-        gap: 25px;
+        gap: 24px;
       }
 
-      .nav.open {
-        display: flex;
-      }
+      .nav.open { display: flex; }
 
-      .header-actions {
-        gap: 15px;
-      }
-
-      .header-actions a {
-        font-size: 10px;
-      }
+      .header-actions { gap: 13px; }
+      .header-link { font-size: 10px; }
 
       .hero {
-        padding: 90px 15px 100px;
+        min-height: 470px;
+        padding: 90px 15px;
       }
 
       .hero h1 {
-        font-size: clamp(68px, 16vw, 125px);
-        letter-spacing: -1px;
+        font-size: clamp(70px, 16vw, 125px);
       }
 
-      .hero p {
-        font-size: 10px;
-      }
+      .hero p { font-size: 10px; }
 
-      .intro {
-        padding: 75px 0 45px;
-      }
+      .intro { padding: 75px 0 50px; }
 
-      .toolbar {
-        align-items: stretch;
-      }
-
-      .toolbar-controls {
-        width: 100%;
-      }
+      .toolbar-controls { width: 100%; }
 
       .toolbar input {
         flex: 1;
-        min-width: 130px;
+        min-width: 140px;
       }
 
-      .product-grid {
-        gap: 13px;
-      }
+      .product-grid { gap: 14px; }
+      .product-name { font-size: 21px; }
+      .product-info { padding-top: 14px; }
 
-      .product-name {
-        font-size: 21px;
-      }
-
-      .product-info {
-        padding-top: 13px;
-      }
-
-      .sold-out {
+      .sold-badge {
         top: 9px;
         left: 9px;
         padding: 8px;
@@ -700,7 +615,7 @@
         position: static;
         transform: none;
         font-size: 9px;
-        padding: 12px;
+        padding: 13px;
       }
 
       .footer-grid {
@@ -708,40 +623,26 @@
         gap: 35px;
       }
 
-      .footer-brand {
-        grid-column: 1 / -1;
-      }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
 
-      .footer-bottom {
-        flex-direction: column;
-      }
+      .modal-content { grid-template-columns: 1fr; }
 
-      .modal-content {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-content > img {
+      .modal-image {
         height: 300px;
         min-height: 0;
       }
 
-      .modal-details {
-        padding: 30px 25px;
-      }
+      .modal-details { padding: 30px 25px; }
     }
 
-    @media (max-width: 380px) {
-      .logo-text {
-        font-size: 18px;
-      }
+    @media (max-width: 400px) {
+      .brand-name { font-size: 18px; }
+      .product-name { font-size: 18px; }
 
-      .product-name {
-        font-size: 18px;
-      }
-
-      .toolbar select,
-      .toolbar input {
+      .toolbar input, .toolbar select {
         width: 100%;
+        flex: auto;
       }
     }
 
@@ -765,13 +666,13 @@
   <header class="header">
     <div class="container header-inner">
 
-      <a href="index.html" class="logo" aria-label="GLOBALSTEPPER Home">
+      <a href="index.html" class="brand" aria-label="GLOBALSTEPPER Home">
         <img
           src="media/images/globalstepper-loader.png"
           alt=""
           onerror="this.style.display='none'"
         >
-        <span class="logo-text">GLOBALSTEPPER</span>
+        <span class="brand-name">GLOBALSTEPPER</span>
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Main navigation">
@@ -782,10 +683,12 @@
       </nav>
 
       <div class="header-actions">
-        <a href="wishlist.html">WISHLIST ♡</a>
+        <a href="wishlist.html" class="header-link">WISHLIST ♡</a>
+
         <button
-          class="menu-toggle"
-          id="menuToggle"
+          class="menu-button"
+          id="menuButton"
+          type="button"
           aria-label="Open menu"
           aria-controls="mainNav"
           aria-expanded="false"
@@ -797,10 +700,12 @@
 
   <main>
 
-    <!-- ARCHIVE HERO -->
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-content">
-        <div class="eyebrow">GLOBALSTEPPER / PREVIOUS COLLECTIONS</div>
+        <div class="eyebrow">
+          GLOBALSTEPPER / PREVIOUS COLLECTIONS
+        </div>
 
         <h1>THE<br>ARCHIVE</h1>
 
@@ -809,7 +714,7 @@
           EVERY STEP LEAVES A MARK.
         </p>
 
-        <a href="#collection" class="hero-button">
+        <a href="#collection" class="outline-button">
           EXPLORE THE ARCHIVE
         </a>
       </div>
@@ -818,15 +723,17 @@
     <!-- INTRO -->
     <section class="intro container">
       <div class="eyebrow">ESTABLISHED IN 2022</div>
+
       <h2>PAST DROPS. LASTING IMPACT.</h2>
+
       <p>
         A collection of pieces that shaped the GLOBALSTEPPER journey.
-        These designs represent our previous releases and are no longer
-        available to purchase.
+        Explore our previous releases, each representing a chapter
+        of our story. All archive items are sold out.
       </p>
     </section>
 
-    <!-- COLLECTION -->
+    <!-- ARCHIVE COLLECTION -->
     <section id="collection" class="container">
 
       <div class="toolbar">
@@ -837,10 +744,10 @@
             type="search"
             id="productSearch"
             placeholder="SEARCH ARCHIVE"
-            aria-label="Search archive"
+            aria-label="Search archive products"
           >
 
-          <select id="categoryFilter" aria-label="Filter products">
+          <select id="categoryFilter" aria-label="Filter category">
             <option value="all">ALL PRODUCTS</option>
             <option value="tracksuit">TRACKSUITS</option>
             <option value="shortset">SHORT SETS</option>
@@ -855,116 +762,136 @@
         </div>
       </div>
 
-      <div class="products-section">
+      <div class="collection">
         <div class="product-grid" id="productGrid">
 
-          <!-- PRODUCT 1 -->
+          <!-- PRODUCT 001 -->
           <article
             class="product"
-            data-name="Globalstepper Tracksuit 001"
+            data-name="Grey No Love Lost Tracksuit"
             data-category="tracksuit"
             data-price="195"
             data-order="1"
           >
             <div class="product-image">
-              <span class="sold-out">SOLD OUT</span>
+              <span class="sold-badge">SOLD OUT</span>
+
+              <!-- CHECK IMAGE FILENAME -->
               <img
                 src="images/global tracksuit 1.jpeg"
-                alt="GLOBALSTEPPER tracksuit 001"
+                alt="Grey No Love Lost Tracksuit"
                 loading="lazy"
               >
+
               <button class="quick-view" type="button">
                 QUICK VIEW
               </button>
             </div>
 
             <div class="product-info">
-              <p class="product-type">ARCHIVE / 001</p>
-              <h3 class="product-name">GLOBALSTEPPER TRACKSUIT 001</h3>
+              <p class="product-category">TRACKSUITS / 001</p>
+              <h3 class="product-name">
+                GREY NO LOVE LOST TRACKSUIT
+              </h3>
               <p class="product-price">£195.00</p>
               <p class="product-status">SOLD OUT — ARCHIVED</p>
             </div>
           </article>
 
-          <!-- PRODUCT 2 -->
+          <!-- PRODUCT 002 -->
           <article
             class="product"
-            data-name="Globalstepper Tracksuit 002"
+            data-name="Black Been Da Goat Tracksuit"
             data-category="tracksuit"
             data-price="195"
             data-order="2"
           >
             <div class="product-image">
-              <span class="sold-out">SOLD OUT</span>
+              <span class="sold-badge">SOLD OUT</span>
+
+              <!-- CHECK IMAGE FILENAME -->
               <img
                 src="images/global tracksuit 2.jpeg"
-                alt="GLOBALSTEPPER tracksuit 002"
+                alt="Black Been Da Goat Tracksuit"
                 loading="lazy"
               >
+
               <button class="quick-view" type="button">
                 QUICK VIEW
               </button>
             </div>
 
             <div class="product-info">
-              <p class="product-type">ARCHIVE / 002</p>
-              <h3 class="product-name">GLOBALSTEPPER TRACKSUIT 002</h3>
+              <p class="product-category">TRACKSUITS / 002</p>
+              <h3 class="product-name">
+                BLACK BEEN DA GOAT TRACKSUIT
+              </h3>
               <p class="product-price">£195.00</p>
               <p class="product-status">SOLD OUT — ARCHIVED</p>
             </div>
           </article>
 
-          <!-- PRODUCT 3 -->
+          <!-- PRODUCT 003 -->
           <article
             class="product"
-            data-name="Globalstepper Tracksuit 003"
+            data-name="Signature Tracksuit"
             data-category="tracksuit"
             data-price="195"
             data-order="3"
           >
             <div class="product-image">
-              <span class="sold-out">SOLD OUT</span>
+              <span class="sold-badge">SOLD OUT</span>
+
+              <!-- CHECK IMAGE FILENAME -->
               <img
                 src="images/global tracksuit 3.jpeg"
-                alt="GLOBALSTEPPER tracksuit 003"
+                alt="Signature Tracksuit"
                 loading="lazy"
               >
+
               <button class="quick-view" type="button">
                 QUICK VIEW
               </button>
             </div>
 
             <div class="product-info">
-              <p class="product-type">ARCHIVE / 003</p>
-              <h3 class="product-name">GLOBALSTEPPER TRACKSUIT 003</h3>
+              <p class="product-category">TRACKSUITS / 003</p>
+              <h3 class="product-name">
+                SIGNATURE TRACKSUIT
+              </h3>
               <p class="product-price">£195.00</p>
               <p class="product-status">SOLD OUT — ARCHIVED</p>
             </div>
           </article>
 
-          <!-- PRODUCT 4 -->
+          <!-- PRODUCT 004 -->
           <article
             class="product"
-            data-name="Globalstepper Short Set 004"
+            data-name="Grey Logo Short Set"
             data-category="shortset"
             data-price="130"
             data-order="4"
           >
             <div class="product-image">
-              <span class="sold-out">SOLD OUT</span>
+              <span class="sold-badge">SOLD OUT</span>
+
+              <!-- CHECK IMAGE FILENAME -->
               <img
                 src="images/shortset.jpeg"
-                alt="GLOBALSTEPPER short set 004"
+                alt="Grey Logo Short Set"
                 loading="lazy"
               >
+
               <button class="quick-view" type="button">
                 QUICK VIEW
               </button>
             </div>
 
             <div class="product-info">
-              <p class="product-type">ARCHIVE / 004</p>
-              <h3 class="product-name">GLOBALSTEPPER SHORT SET 004</h3>
+              <p class="product-category">SHORT SETS / 004</p>
+              <h3 class="product-name">
+                GREY LOGO SHORT SET
+              </h3>
               <p class="product-price">£130.00</p>
               <p class="product-status">SOLD OUT — ARCHIVED</p>
             </div>
@@ -972,18 +899,20 @@
 
         </div>
 
-        <div class="empty-state" id="emptyState">
+        <p class="empty-state" id="emptyState">
           NO ARCHIVE PRODUCTS MATCH YOUR SEARCH.
-        </div>
+        </p>
       </div>
-
     </section>
 
     <!-- BRAND MESSAGE -->
-    <section class="brand-banner">
+    <section class="story">
       <h2>GLOBAL NOT LOCAL.</h2>
       <p>THE WORLD IS YOURS. STEP INTO IT.</p>
-      <a href="about.html">DISCOVER OUR STORY</a>
+
+      <a href="about.html">
+        DISCOVER OUR STORY
+      </a>
     </section>
 
   </main>
@@ -996,11 +925,14 @@
 
         <div class="footer-brand">
           <img
+            class="footer-logo"
             src="media/images/globalstepper-loader.png"
             alt="GLOBALSTEPPER logo"
             onerror="this.style.display='none'"
           >
+
           <h2>GLOBALSTEPPER</h2>
+
           <p>
             PREMIUM UNISEX STREETWEAR.<br>
             ESTABLISHED IN 2022.<br>
@@ -1025,14 +957,20 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="year"></span> GLOBALSTEPPER. ALL RIGHTS RESERVED.</span>
-        <span>THE WORLD IS YOURS. STEP INTO IT.</span>
+        <span>
+          © <span id="year"></span> GLOBALSTEPPER.
+          ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+          ESTABLISHED IN 2022 — GLOBAL NOT LOCAL.
+        </span>
       </div>
 
     </div>
   </footer>
 
-  <!-- QUICK VIEW -->
+  <!-- QUICK VIEW MODAL -->
   <div
     class="modal"
     id="quickViewModal"
@@ -1042,107 +980,159 @@
     aria-hidden="true"
   >
     <div class="modal-content">
+
       <button
         class="modal-close"
         id="closeModal"
+        type="button"
         aria-label="Close quick view"
       >×</button>
 
-      <img id="modalImage" src="" alt="">
+      <img
+        class="modal-image"
+        id="modalImage"
+        src=""
+        alt=""
+      >
 
       <div class="modal-details">
-        <div class="eyebrow">GLOBALSTEPPER ARCHIVE</div>
+        <div class="eyebrow">
+          GLOBALSTEPPER / THE ARCHIVE
+        </div>
+
         <h2 id="modalName"></h2>
-        <div class="price" id="modalPrice"></div>
-        <p>
+
+        <div class="modal-price" id="modalPrice"></div>
+
+        <p class="modal-description">
           A previous GLOBALSTEPPER release.
           This piece is part of our archive and
           is no longer available for purchase.
         </p>
-        <button class="unavailable" disabled>
+
+        <button
+          class="modal-soldout"
+          type="button"
+          disabled
+        >
           SOLD OUT
         </button>
       </div>
+
     </div>
   </div>
 
+  <!-- PAGE JAVASCRIPT -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
 
-      /* FOOTER YEAR */
+      // COPYRIGHT YEAR
       document.getElementById("year").textContent =
         new Date().getFullYear();
 
-      /* MOBILE MENU */
-      const menuToggle = document.getElementById("menuToggle");
+      // MOBILE MENU
+      const menuButton = document.getElementById("menuButton");
       const nav = document.getElementById("mainNav");
 
-      menuToggle.addEventListener("click", function () {
+      function closeMenu() {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        menuButton.textContent = "☰";
+      }
+
+      menuButton.addEventListener("click", function () {
         const isOpen = nav.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuButton.setAttribute(
           "aria-label",
           isOpen ? "Close menu" : "Open menu"
         );
-        menuToggle.textContent = isOpen ? "×" : "☰";
+
+        menuButton.textContent = isOpen ? "×" : "☰";
       });
 
       nav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          nav.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.textContent = "☰";
-        });
+        link.addEventListener("click", closeMenu);
       });
 
-      /* SEARCH / FILTER / SORT */
+      // PRODUCT SEARCH / FILTER / SORT
       const grid = document.getElementById("productGrid");
-      const products = Array.from(grid.querySelectorAll(".product"));
-      const search = document.getElementById("productSearch");
-      const category = document.getElementById("categoryFilter");
-      const sort = document.getElementById("sortProducts");
-      const emptyState = document.getElementById("emptyState");
+
+      const products = Array.from(
+        grid.querySelectorAll(".product")
+      );
+
+      const searchInput =
+        document.getElementById("productSearch");
+
+      const categoryFilter =
+        document.getElementById("categoryFilter");
+
+      const sortProducts =
+        document.getElementById("sortProducts");
+
+      const emptyState =
+        document.getElementById("emptyState");
 
       function updateProducts() {
-        const query = search.value.trim().toLowerCase();
-        const selectedCategory = category.value;
-        const sortValue = sort.value;
+        const query = searchInput.value.trim().toLowerCase();
+        const category = categoryFilter.value;
+        const sorting = sortProducts.value;
 
         const ordered = [...products];
 
-        if (sortValue === "low") {
-          ordered.sort((a, b) =>
-            Number(a.dataset.price) - Number(b.dataset.price)
-          );
-        } else if (sortValue === "high") {
-          ordered.sort((a, b) =>
-            Number(b.dataset.price) - Number(a.dataset.price)
-          );
-        } else if (sortValue === "az") {
-          ordered.sort((a, b) =>
-            a.dataset.name.localeCompare(b.dataset.name)
-          );
-        } else {
-          ordered.sort((a, b) =>
-            Number(a.dataset.order) - Number(b.dataset.order)
-          );
+        if (sorting === "low") {
+          ordered.sort(function (a, b) {
+            return Number(a.dataset.price) -
+                   Number(b.dataset.price);
+          });
+        }
+
+        else if (sorting === "high") {
+          ordered.sort(function (a, b) {
+            return Number(b.dataset.price) -
+                   Number(a.dataset.price);
+          });
+        }
+
+        else if (sorting === "az") {
+          ordered.sort(function (a, b) {
+            return a.dataset.name.localeCompare(
+              b.dataset.name
+            );
+          });
+        }
+
+        else {
+          ordered.sort(function (a, b) {
+            return Number(a.dataset.order) -
+                   Number(b.dataset.order);
+          });
         }
 
         let visibleCount = 0;
 
         ordered.forEach(function (product) {
-          const matchesSearch =
-            product.dataset.name.toLowerCase().includes(query);
+          const name = product.dataset.name.toLowerCase();
+
+          const matchesSearch = name.includes(query);
 
           const matchesCategory =
-            selectedCategory === "all" ||
-            product.dataset.category === selectedCategory;
+            category === "all" ||
+            product.dataset.category === category;
 
-          const show = matchesSearch && matchesCategory;
+          const visible =
+            matchesSearch && matchesCategory;
 
-          product.hidden = !show;
+          product.hidden = !visible;
 
-          if (show) visibleCount++;
+          if (visible) visibleCount++;
 
           grid.appendChild(product);
         });
@@ -1151,57 +1141,75 @@
           visibleCount === 0 ? "block" : "none";
       }
 
-      search.addEventListener("input", updateProducts);
-      category.addEventListener("change", updateProducts);
-      sort.addEventListener("change", updateProducts);
+      searchInput.addEventListener("input", updateProducts);
+      categoryFilter.addEventListener("change", updateProducts);
+      sortProducts.addEventListener("change", updateProducts);
 
-      /* QUICK VIEW */
-      const modal = document.getElementById("quickViewModal");
-      const modalImage = document.getElementById("modalImage");
-      const modalName = document.getElementById("modalName");
-      const modalPrice = document.getElementById("modalPrice");
-      const closeModal = document.getElementById("closeModal");
+      // QUICK VIEW
+      const modal =
+        document.getElementById("quickViewModal");
+
+      const modalImage =
+        document.getElementById("modalImage");
+
+      const modalName =
+        document.getElementById("modalName");
+
+      const modalPrice =
+        document.getElementById("modalPrice");
+
+      const closeModalButton =
+        document.getElementById("closeModal");
 
       let previousFocus = null;
 
       function openQuickView(product) {
         previousFocus = document.activeElement;
 
-        const image = product.querySelector(".product-image img");
+        const image = product.querySelector(
+          ".product-image img"
+        );
 
         modalImage.src = image.getAttribute("src");
         modalImage.alt = image.alt;
 
-        modalName.textContent = product.dataset.name.toUpperCase();
+        modalName.textContent =
+          product.dataset.name.toUpperCase();
 
         modalPrice.textContent =
           "£" + Number(product.dataset.price).toFixed(2);
 
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
 
-        closeModal.focus();
+        document.body.classList.add("modal-open");
+        closeModalButton.focus();
       }
 
       function closeQuickView() {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
+
+        document.body.classList.remove("modal-open");
 
         if (previousFocus) {
           previousFocus.focus();
         }
       }
 
-      grid.querySelectorAll(".quick-view").forEach(function (button) {
-        button.addEventListener("click", function () {
-          const product = button.closest(".product");
-          openQuickView(product);
-        });
-      });
+      grid.querySelectorAll(".quick-view").forEach(
+        function (button) {
+          button.addEventListener("click", function () {
+            const product = button.closest(".product");
+            openQuickView(product);
+          });
+        }
+      );
 
-      closeModal.addEventListener("click", closeQuickView);
+      closeModalButton.addEventListener(
+        "click",
+        closeQuickView
+      );
 
       modal.addEventListener("click", function (event) {
         if (event.target === modal) {
@@ -1214,6 +1222,7 @@
 
         if (event.key === "Escape") {
           closeQuickView();
+          return;
         }
 
         if (event.key === "Tab") {
@@ -1228,17 +1237,27 @@
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
 
-          if (event.shiftKey && document.activeElement === first) {
+          if (
+            event.shiftKey &&
+            document.activeElement === first
+          ) {
             event.preventDefault();
             last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
+          }
+
+          else if (
+            !event.shiftKey &&
+            document.activeElement === last
+          ) {
             event.preventDefault();
             first.focus();
           }
         }
       });
 
+      // INITIAL DISPLAY
       updateProducts();
+
     });
   </script>
 
