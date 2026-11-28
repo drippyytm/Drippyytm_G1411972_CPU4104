@@ -925,3 +925,68 @@ footer.gs-premium-footer {
         font-size: 10px;
     }
 }
+/* GLOBALSTEPPER — MATCHING PRODUCT IMAGES */
+
+body.gs-unified .gs-shared-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+body.gs-unified .gs-shared-image img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    border-radius: 0 !important;
+}
+
+body.gs-unified .gs-shared-card:hover img {
+    transform: none !important;
+}
+
+/* PREVENT CROPPING IN QUICK VIEW */
+
+.gs-modal-image,
+.modal-image,
+#gsWishlistModalImage,
+#detail-product-image {
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* MATCH PRODUCT INFORMATION */
+
+.gs-shared-card .product-info {
+    padding: 18px 2px 0;
+    text-align: left;
+}
+
+.gs-shared-card .product-name {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.gs-shared-card .product-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+}
+
+@media (max-width: 768px) {
+
+    .gs-shared-card .product-name {
+        font-size: 21px;
+    }
+
+    .gs-shared-card .product-info {
+        padding: 14px 2px 0;
+    }
+
+}
