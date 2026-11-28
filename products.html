@@ -5,13 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Explore THE ARCHIVE. Previous sold-out GLOBALSTEPPER streetwear collections. Established 2022. Global Not Local.">
+  <meta name="description" content="Explore THE ARCHIVE. Previous sold-out GLOBALSTEPPER streetwear collections.">
   <title>THE ARCHIVE | GLOBALSTEPPER</title>
 
-  <link rel="icon" href="media/images/globalstepper-loader.png">
+  <link rel="icon" href="media/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=unified1">
+  <link rel="stylesheet" href="css/globalstepper-footer.css">
 
   <style>
     :root {
@@ -22,119 +25,61 @@
       --line: #e5e5e5;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      background: var(--white);
-      color: var(--black);
+      background: #fff;
+      color: #111;
       font-family: Inter, Arial, sans-serif;
       overflow-x: hidden;
     }
 
-    body.modal-open { overflow: hidden; }
+    body.modal-open {
+      overflow: hidden;
+    }
 
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-    img { display: block; max-width: 100%; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     .container {
       width: min(1400px, 92%);
       margin-inline: auto;
     }
 
-    /* TOP BAR */
-
-    .announcement {
-      background: #111;
-      color: #fff;
-      text-align: center;
-      padding: 11px 15px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    /* HEADER */
-
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: white;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      min-height: 83px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-    }
-
-    .brand-name {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 29px;
-      font-weight: 900;
-      letter-spacing: .5px;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav a, .header-link {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      transition: opacity .2s;
-    }
-
-    .nav a:hover, .header-link:hover { opacity: .5; }
-
-    .nav a.active {
-      border-bottom: 2px solid #111;
-      padding-bottom: 6px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .menu-button {
-      display: none;
-      background: none;
-      border: 0;
-      font-size: 27px;
-      line-height: 1;
-      color: #111;
-    }
-
-    /* HERO */
+    /* ARCHIVE HERO */
 
     .hero {
       position: relative;
-      background: #111;
+      isolation: isolate;
+      background: #111 !important;
+      background-image: none !important;
       color: #fff;
       min-height: 540px;
       padding: 110px 20px;
@@ -155,7 +100,11 @@
       pointer-events: none;
     }
 
-    .hero-content { position: relative; z-index: 1; }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
 
     .eyebrow {
       font-size: 10px;
@@ -171,6 +120,7 @@
       letter-spacing: -2px;
       font-weight: 900;
       margin: 30px 0;
+      color: #fff;
     }
 
     .hero p {
@@ -197,7 +147,7 @@
       color: #111;
     }
 
-    /* INTRO */
+    /* ARCHIVE INTRODUCTION */
 
     .intro {
       text-align: center;
@@ -220,7 +170,7 @@
       margin: auto;
     }
 
-    /* COLLECTION TOOLBAR */
+    /* SEARCH AND FILTERS */
 
     .toolbar {
       display: flex;
@@ -245,19 +195,23 @@
       flex-wrap: wrap;
     }
 
-    .toolbar input, .toolbar select {
+    .toolbar input,
+    .toolbar select {
       min-height: 44px;
       border: 1px solid #ddd;
-      background: white;
+      border-radius: 0;
+      background: #fff;
       color: #111;
       padding: 11px 13px;
       font-size: 11px;
       outline-offset: 3px;
     }
 
-    .toolbar input { width: 185px; }
+    .toolbar input {
+      width: 185px;
+    }
 
-    /* PRODUCTS */
+    /* PRODUCT COLLECTION */
 
     .collection {
       padding: 45px 0 110px;
@@ -267,10 +221,18 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 22px;
+      align-items: start;
     }
 
-    .product { min-width: 0; }
-    .product[hidden] { display: none !important; }
+    .product {
+      min-width: 0;
+      position: relative;
+      background: transparent;
+    }
+
+    .product[hidden] {
+      display: none !important;
+    }
 
     .product-image {
       position: relative;
@@ -282,25 +244,23 @@
     .product-image img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
       transition: transform .4s ease;
-    }
-
-    .product:hover .product-image img {
-      transform: scale(1.04);
     }
 
     .sold-badge {
       position: absolute;
       top: 13px;
       left: 13px;
-      z-index: 2;
+      z-index: 3;
       background: #111;
-      color: white;
+      color: #fff;
       padding: 10px 13px;
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 1.5px;
+      pointer-events: none;
     }
 
     .quick-view {
@@ -309,14 +269,16 @@
       left: 0;
       width: 100%;
       background: rgba(17,17,17,.95);
-      color: white;
+      color: #fff;
       border: 0;
+      border-radius: 0;
       padding: 17px 10px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
       transform: translateY(100%);
       transition: transform .25s;
+      z-index: 4;
     }
 
     .product:hover .quick-view,
@@ -324,7 +286,37 @@
       transform: translateY(0);
     }
 
-    .product-info { padding: 18px 2px 0; }
+    .wishlist-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #111;
+      border: 0;
+      border-radius: 50%;
+      font-size: 25px;
+      line-height: 1;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .wishlist-button.active,
+    .wishlist-button[aria-pressed="true"] {
+      background: #111;
+      color: #fff;
+    }
+
+    .product-info {
+      padding: 18px 2px 0;
+      text-align: left;
+      background: transparent;
+    }
 
     .product-category {
       color: #888;
@@ -365,7 +357,7 @@
       letter-spacing: 1px;
     }
 
-    /* STORY */
+    /* BRAND STORY */
 
     .story {
       background: #f4f4f4;
@@ -391,74 +383,11 @@
       display: inline-block;
       margin-top: 34px;
       background: #111;
-      color: white;
+      color: #fff;
       padding: 17px 30px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 2px;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      background: #111;
-      color: #fff;
-      padding: 75px 0 25px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 60px;
-    }
-
-    .footer-logo {
-      width: 65px;
-      height: 65px;
-      object-fit: contain;
-      margin-bottom: 18px;
-    }
-
-    .footer-brand h2 {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 36px;
-      font-weight: 900;
-    }
-
-    .footer-brand p {
-      color: #aaa;
-      font-size: 11px;
-      line-height: 2;
-      margin-top: 14px;
-    }
-
-    .footer-col h3 {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 23px;
-      font-weight: 800;
-      margin-bottom: 24px;
-    }
-
-    .footer-col a {
-      display: block;
-      color: #aaa;
-      font-size: 11px;
-      margin-bottom: 17px;
-      letter-spacing: 1px;
-    }
-
-    .footer-col a:hover { color: #fff; }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid #333;
-      margin-top: 70px;
-      padding-top: 25px;
-      color: #999;
-      font-size: 10px;
-      letter-spacing: 1px;
     }
 
     /* QUICK VIEW MODAL */
@@ -466,41 +395,46 @@
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 300;
+      z-index: 100000;
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(0,0,0,.82);
       padding: 20px;
+      background: rgba(0,0,0,.82);
     }
 
-    .modal.open { display: flex; }
+    .modal.open {
+      display: flex;
+    }
 
     .modal-content {
       position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       width: min(850px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       background: #fff;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      color: #111;
     }
 
     .modal-image {
       width: 100%;
       height: 100%;
       min-height: 430px;
-      object-fit: cover;
-      background: #eee;
+      object-fit: contain;
+      background: #f0f0f0;
     }
 
-    .modal-details { padding: 65px 35px 35px; }
+    .modal-details {
+      padding: 65px 35px 35px;
+    }
 
     .modal-details h2 {
       font-family: "Barlow Condensed", sans-serif;
       font-size: 44px;
-      line-height: 1;
       font-weight: 900;
+      line-height: 1;
       margin: 20px 0;
     }
 
@@ -510,10 +444,10 @@
     }
 
     .modal-description {
-      color: #777;
       font-size: 12px;
       line-height: 1.9;
-      margin-top: 25px;
+      color: #777;
+      margin-top: 20px;
     }
 
     .modal-soldout {
@@ -521,9 +455,9 @@
       width: 100%;
       margin-top: 30px;
       padding: 18px;
+      border: 0;
       background: #111;
       color: #fff;
-      border: 0;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -534,75 +468,82 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      z-index: 3;
+      z-index: 5;
       width: 40px;
       height: 40px;
       border: 0;
       background: #fff;
       color: #111;
       font-size: 26px;
+      cursor: pointer;
     }
 
-    /* RESPONSIVE */
+    /* TABLET RESPONSIVE */
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1050px) {
+
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
       }
 
-      .nav { gap: 17px; }
-      .brand-name { font-size: 24px; }
     }
 
-    @media (max-width: 760px) {
-      .header-inner { min-height: 72px; }
-      .brand img { width: 39px; height: 39px; }
-      .brand-name { font-size: 22px; }
+    /* MOBILE RESPONSIVE */
 
-      .menu-button { display: block; }
-
-      .nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 25px 5%;
-        background: white;
-        border-bottom: 1px solid #ddd;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 24px;
-      }
-
-      .nav.open { display: flex; }
-
-      .header-actions { gap: 13px; }
-      .header-link { font-size: 10px; }
+    @media (max-width: 768px) {
 
       .hero {
-        min-height: 470px;
-        padding: 90px 15px;
+        min-height: 420px;
+        padding: 75px 15px;
       }
 
       .hero h1 {
-        font-size: clamp(70px, 16vw, 125px);
+        font-size: clamp(65px, 16vw, 120px);
       }
 
-      .hero p { font-size: 10px; }
+      .hero p {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
 
-      .intro { padding: 75px 0 50px; }
+      .intro {
+        padding: 65px 0 40px;
+      }
 
-      .toolbar-controls { width: 100%; }
+      .toolbar {
+        align-items: stretch;
+        gap: 15px;
+      }
+
+      .toolbar-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
 
       .toolbar input {
-        flex: 1;
-        min-width: 140px;
+        width: 100%;
+        grid-column: 1 / -1;
       }
 
-      .product-grid { gap: 14px; }
-      .product-name { font-size: 21px; }
-      .product-info { padding-top: 14px; }
+      .toolbar select {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .collection {
+        padding: 30px 0 65px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .product-name {
+        font-size: 21px;
+      }
 
       .sold-badge {
         top: 9px;
@@ -611,366 +552,633 @@
         font-size: 8px;
       }
 
+      .wishlist-button {
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        font-size: 21px;
+      }
+
       .quick-view {
-        position: static;
-        transform: none;
+        transform: translateY(0);
+        padding: 13px 6px;
         font-size: 9px;
-        padding: 13px;
       }
 
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px;
+      .product-status {
+        font-size: 8px;
+        letter-spacing: 1px;
       }
 
-      .footer-brand { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; }
+      .story {
+        padding: 70px 15px;
+      }
 
-      .modal-content { grid-template-columns: 1fr; }
+      .modal-content {
+        grid-template-columns: 1fr;
+      }
 
       .modal-image {
         height: 300px;
         min-height: 0;
       }
 
-      .modal-details { padding: 30px 25px; }
-    }
-
-    @media (max-width: 400px) {
-      .brand-name { font-size: 18px; }
-      .product-name { font-size: 18px; }
-
-      .toolbar input, .toolbar select {
-        width: 100%;
-        flex: auto;
+      .modal-details {
+        padding: 30px 25px;
       }
+
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
+    @media (hover: none) {
+
+      .quick-view {
+        transform: translateY(0);
       }
+
     }
+
+    @media (max-width: 380px) {
+
+      .product-name {
+        font-size: 18px;
+      }
+
+      .product-grid {
+        gap: 10px;
+      }
+
+    }
+
   </style>
+
+  <link rel="stylesheet" href="css/unified.css?v=1">
+
 </head>
 
-<body>
+<body class="gs-unified gs-page-products">
 
-  <!-- ANNOUNCEMENT -->
-  <div class="announcement">
-    GLOBAL NOT LOCAL — ESTABLISHED IN 2022
-  </div>
+  <!-- UNIFIED GLOBALSTEPPER HEADER -->
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header-inner">
+  <header class="unified-header">
 
-      <a href="index.html" class="brand" aria-label="GLOBALSTEPPER Home">
-        <img
-          src="media/images/globalstepper-loader.png"
-          alt=""
-          onerror="this.style.display='none'"
-        >
-        <span class="brand-name">GLOBALSTEPPER</span>
+    <div class="unified-announcement">
+      GLOBAL NOT LOCAL — ESTABLISHED IN 2022
+    </div>
+
+    <div class="unified-nav-inner">
+
+      <a href="index.html" class="unified-brand">
+
+        <img src="media/images/logo.png" alt="">
+
+        <span>GLOBALSTEPPER</span>
+
       </a>
 
-      <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <button
+        class="unified-menu"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
+
+      <nav
+        class="unified-links"
+        id="nav-links"
+        aria-label="Main navigation"
+      >
+
         <a href="index.html">HOME</a>
-        <a href="products.html" class="active" aria-current="page">SHOP</a>
+
+        <a href="products.html" aria-current="page">
+          SHOP
+        </a>
+
         <a href="about.html">ABOUT</a>
+
         <a href="contact.html">CONTACT</a>
+
+        <a href="wishlist.html">
+          WISHLIST ♡
+          <span id="wishlist-count">0</span>
+        </a>
+
+        <a href="cart.html">
+          CART
+          <span id="cart-count">0</span>
+        </a>
+
       </nav>
 
-      <div class="header-actions">
-        <a href="wishlist.html" class="header-link">WISHLIST ♡</a>
-
-        <button
-          class="menu-button"
-          id="menuButton"
-          type="button"
-          aria-label="Open menu"
-          aria-controls="mainNav"
-          aria-expanded="false"
-        >☰</button>
-      </div>
-
     </div>
+
   </header>
 
   <main>
 
-    <!-- HERO -->
+    <!-- ARCHIVE HERO -->
+
     <section class="hero">
+
       <div class="hero-content">
+
         <div class="eyebrow">
-          GLOBALSTEPPER / PREVIOUS COLLECTIONS
+          GLOBALSTEPPER / ESTABLISHED 2022
         </div>
 
-        <h1>THE<br>ARCHIVE</h1>
+        <h1>THE ARCHIVE</h1>
 
         <p>
-          EVERY DROP TELLS A STORY.<br>
-          EVERY STEP LEAVES A MARK.
+          PREVIOUS COLLECTIONS. PERMANENT LEGACY.
         </p>
 
-        <a href="#collection" class="outline-button">
+        <p>
+          GLOBAL NOT LOCAL.
+        </p>
+
+        <a href="#archive" class="outline-button">
           EXPLORE THE ARCHIVE
         </a>
+
       </div>
+
     </section>
 
-    <!-- INTRO -->
-    <section class="intro container">
-      <div class="eyebrow">ESTABLISHED IN 2022</div>
+    <!-- ARCHIVE INTRODUCTION -->
 
-      <h2>PAST DROPS. LASTING IMPACT.</h2>
+    <section class="intro" id="archive">
 
-      <p>
-        A collection of pieces that shaped the GLOBALSTEPPER journey.
-        Explore our previous releases, each representing a chapter
-        of our story. All archive items are sold out.
-      </p>
+      <div class="container">
+
+        <div class="eyebrow">
+          ARCHIVE / 001 — 004
+        </div>
+
+        <h2>EVERY PIECE TELLS A STORY.</h2>
+
+        <p>
+          Explore previous GLOBALSTEPPER releases.
+          Every piece represents a chapter of our journey.
+          All products in the archive are sold out
+          and are no longer available for purchase.
+        </p>
+
+      </div>
+
     </section>
 
-    <!-- ARCHIVE COLLECTION -->
-    <section id="collection" class="container">
+    <!-- PRODUCT SEARCH AND FILTERS -->
+
+    <div class="container">
 
       <div class="toolbar">
-        <h2 class="toolbar-title">ARCHIVE / 001—004</h2>
+
+        <div class="toolbar-title">
+          THE COLLECTION
+        </div>
 
         <div class="toolbar-controls">
+
           <input
-            type="search"
             id="productSearch"
-            placeholder="SEARCH ARCHIVE"
+            type="search"
+            placeholder="Search the archive..."
             aria-label="Search archive products"
           >
 
-          <select id="categoryFilter" aria-label="Filter category">
-            <option value="all">ALL PRODUCTS</option>
-            <option value="tracksuit">TRACKSUITS</option>
-            <option value="shortset">SHORT SETS</option>
+          <select
+            id="categoryFilter"
+            aria-label="Filter by category"
+          >
+
+            <option value="all">
+              ALL CATEGORIES
+            </option>
+
+            <option value="tracksuit">
+              TRACKSUITS
+            </option>
+
+            <option value="shortset">
+              SHORT SETS
+            </option>
+
           </select>
 
-          <select id="sortProducts" aria-label="Sort products">
-            <option value="default">FEATURED</option>
-            <option value="low">PRICE: LOW TO HIGH</option>
-            <option value="high">PRICE: HIGH TO LOW</option>
-            <option value="az">NAME: A TO Z</option>
+          <select
+            id="sortProducts"
+            aria-label="Sort products"
+          >
+
+            <option value="default">
+              FEATURED
+            </option>
+
+            <option value="low">
+              PRICE: LOW TO HIGH
+            </option>
+
+            <option value="high">
+              PRICE: HIGH TO LOW
+            </option>
+
+            <option value="az">
+              NAME: A–Z
+            </option>
+
           </select>
+
         </div>
+
       </div>
 
-      <div class="collection">
-        <div class="product-grid" id="productGrid">
+    </div>
+
+    <!-- ARCHIVE PRODUCTS -->
+
+    <section class="collection">
+
+      <div class="container">
+
+        <div
+          class="product-grid gs-shared-grid"
+          id="productGrid"
+        >
 
           <!-- PRODUCT 001 -->
-          <article
-            class="product"
-            data-name="Grey No Love Lost Tracksuit"
-            data-category="tracksuit"
-            data-price="195"
-            data-order="1"
-          >
-            <div class="product-image">
-              <span class="sold-badge">SOLD OUT</span>
 
-              <!-- CHECK IMAGE FILENAME -->
+          <article
+            class="product gs-shared-card"
+            data-category="tracksuit"
+            data-name="Grey No Love Lost Tracksuit"
+            data-order="1"
+            data-price="195"
+          >
+
+            <div class="product-image gs-shared-image">
+
+              <span class="sold-badge">
+                SOLD OUT
+              </span>
+
               <img
                 src="images/global tracksuit 1.jpeg"
                 alt="Grey No Love Lost Tracksuit"
                 loading="lazy"
               >
 
-              <button class="quick-view" type="button">
+              <button
+                class="quick-view"
+                type="button"
+              >
                 QUICK VIEW
               </button>
+
+              <button
+                class="wishlist-button"
+                data-product-id="1"
+                aria-label="Save Grey No Love Lost Tracksuit to wishlist"
+                aria-pressed="false"
+                type="button"
+              >
+                ♡
+              </button>
+
             </div>
 
             <div class="product-info">
-              <p class="product-category">TRACKSUITS / 001</p>
+
+              <p class="product-category">
+                TRACKSUITS / 001
+              </p>
+
               <h3 class="product-name">
                 GREY NO LOVE LOST TRACKSUIT
               </h3>
-              <p class="product-price">£195.00</p>
-              <p class="product-status">SOLD OUT — ARCHIVED</p>
+
+              <p class="product-price">
+                £195.00
+              </p>
+
+              <p class="product-status">
+                SOLD OUT — ARCHIVED
+              </p>
+
             </div>
+
           </article>
 
           <!-- PRODUCT 002 -->
-          <article
-            class="product"
-            data-name="Black Been Da Goat Tracksuit"
-            data-category="tracksuit"
-            data-price="195"
-            data-order="2"
-          >
-            <div class="product-image">
-              <span class="sold-badge">SOLD OUT</span>
 
-              <!-- CHECK IMAGE FILENAME -->
+          <article
+            class="product gs-shared-card"
+            data-category="tracksuit"
+            data-name="Black Been Da Goat Tracksuit"
+            data-order="2"
+            data-price="195"
+          >
+
+            <div class="product-image gs-shared-image">
+
+              <span class="sold-badge">
+                SOLD OUT
+              </span>
+
               <img
                 src="images/global tracksuit 2.jpeg"
                 alt="Black Been Da Goat Tracksuit"
                 loading="lazy"
               >
 
-              <button class="quick-view" type="button">
+              <button
+                class="quick-view"
+                type="button"
+              >
                 QUICK VIEW
               </button>
+
+              <button
+                class="wishlist-button"
+                data-product-id="2"
+                aria-label="Save Black Been Da Goat Tracksuit to wishlist"
+                aria-pressed="false"
+                type="button"
+              >
+                ♡
+              </button>
+
             </div>
 
             <div class="product-info">
-              <p class="product-category">TRACKSUITS / 002</p>
+
+              <p class="product-category">
+                TRACKSUITS / 002
+              </p>
+
               <h3 class="product-name">
                 BLACK BEEN DA GOAT TRACKSUIT
               </h3>
-              <p class="product-price">£195.00</p>
-              <p class="product-status">SOLD OUT — ARCHIVED</p>
+
+              <p class="product-price">
+                £195.00
+              </p>
+
+              <p class="product-status">
+                SOLD OUT — ARCHIVED
+              </p>
+
             </div>
+
           </article>
 
           <!-- PRODUCT 003 -->
-          <article
-            class="product"
-            data-name="Signature Tracksuit"
-            data-category="tracksuit"
-            data-price="195"
-            data-order="3"
-          >
-            <div class="product-image">
-              <span class="sold-badge">SOLD OUT</span>
 
-              <!-- CHECK IMAGE FILENAME -->
+          <article
+            class="product gs-shared-card"
+            data-category="tracksuit"
+            data-name="Signature Tracksuit"
+            data-order="3"
+            data-price="195"
+          >
+
+            <div class="product-image gs-shared-image">
+
+              <span class="sold-badge">
+                SOLD OUT
+              </span>
+
               <img
                 src="images/global tracksuit 3.jpeg"
                 alt="Signature Tracksuit"
                 loading="lazy"
               >
 
-              <button class="quick-view" type="button">
+              <button
+                class="quick-view"
+                type="button"
+              >
                 QUICK VIEW
               </button>
+
+              <button
+                class="wishlist-button"
+                data-product-id="3"
+                aria-label="Save Signature Tracksuit to wishlist"
+                aria-pressed="false"
+                type="button"
+              >
+                ♡
+              </button>
+
             </div>
 
             <div class="product-info">
-              <p class="product-category">TRACKSUITS / 003</p>
+
+              <p class="product-category">
+                TRACKSUITS / 003
+              </p>
+
               <h3 class="product-name">
                 SIGNATURE TRACKSUIT
               </h3>
-              <p class="product-price">£195.00</p>
-              <p class="product-status">SOLD OUT — ARCHIVED</p>
+
+              <p class="product-price">
+                £195.00
+              </p>
+
+              <p class="product-status">
+                SOLD OUT — ARCHIVED
+              </p>
+
             </div>
+
           </article>
 
           <!-- PRODUCT 004 -->
-          <article
-            class="product"
-            data-name="Grey Logo Short Set"
-            data-category="shortset"
-            data-price="130"
-            data-order="4"
-          >
-            <div class="product-image">
-              <span class="sold-badge">SOLD OUT</span>
 
-              <!-- CHECK IMAGE FILENAME -->
+          <article
+            class="product gs-shared-card"
+            data-category="shortset"
+            data-name="Grey Logo Short Set"
+            data-order="4"
+            data-price="130"
+          >
+
+            <div class="product-image gs-shared-image">
+
+              <span class="sold-badge">
+                SOLD OUT
+              </span>
+
               <img
                 src="images/shortset.jpeg"
                 alt="Grey Logo Short Set"
                 loading="lazy"
               >
 
-              <button class="quick-view" type="button">
+              <button
+                class="quick-view"
+                type="button"
+              >
                 QUICK VIEW
               </button>
+
+              <button
+                class="wishlist-button"
+                data-product-id="4"
+                aria-label="Save Grey Logo Short Set to wishlist"
+                aria-pressed="false"
+                type="button"
+              >
+                ♡
+              </button>
+
             </div>
 
             <div class="product-info">
-              <p class="product-category">SHORT SETS / 004</p>
+
+              <p class="product-category">
+                SHORT SETS / 004
+              </p>
+
               <h3 class="product-name">
                 GREY LOGO SHORT SET
               </h3>
-              <p class="product-price">£130.00</p>
-              <p class="product-status">SOLD OUT — ARCHIVED</p>
+
+              <p class="product-price">
+                £130.00
+              </p>
+
+              <p class="product-status">
+                SOLD OUT — ARCHIVED
+              </p>
+
             </div>
+
           </article>
 
         </div>
 
-        <p class="empty-state" id="emptyState">
+        <p
+          class="empty-state"
+          id="emptyState"
+          aria-live="polite"
+        >
           NO ARCHIVE PRODUCTS MATCH YOUR SEARCH.
         </p>
+
       </div>
+
     </section>
 
-    <!-- BRAND MESSAGE -->
+    <!-- GLOBALSTEPPER BRAND MESSAGE -->
+
     <section class="story">
+
       <h2>GLOBAL NOT LOCAL.</h2>
-      <p>THE WORLD IS YOURS. STEP INTO IT.</p>
+
+      <p>
+        THE WORLD IS YOURS. STEP INTO IT.
+      </p>
 
       <a href="about.html">
         DISCOVER OUR STORY
       </a>
+
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
+  <!-- UNIFIED GLOBALSTEPPER FOOTER -->
 
-      <div class="footer-grid">
+  <footer class="gs-premium-footer">
 
-        <div class="footer-brand">
+    <div class="gs-footer-container">
+
+      <div class="gs-footer-brand">
+
+        <a
+          href="index.html"
+          class="gs-footer-logo-link"
+        >
+
           <img
-            class="footer-logo"
             src="media/images/globalstepper-loader.png"
-            alt="GLOBALSTEPPER logo"
-            onerror="this.style.display='none'"
+            alt="GLOBALSTEPPER"
+            class="gs-footer-loader-logo"
           >
 
-          <h2>GLOBALSTEPPER</h2>
+        </a>
 
-          <p>
-            PREMIUM UNISEX STREETWEAR.<br>
-            ESTABLISHED IN 2022.<br>
-            GLOBAL NOT LOCAL.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3>QUICK LINKS</h3>
-          <a href="index.html">HOME</a>
-          <a href="products.html">SHOP</a>
-          <a href="about.html">ABOUT</a>
-          <a href="contact.html">CONTACT</a>
-        </div>
-
-        <div class="footer-col">
-          <h3>CUSTOMER SUPPORT</h3>
-          <a href="contact.html">CONTACT US</a>
-          <a href="wishlist.html">WISHLIST</a>
-        </div>
+        <p class="gs-footer-description">
+          Premium streetwear representing ambition,
+          confidence and progression.
+        </p>
 
       </div>
 
-      <div class="footer-bottom">
-        <span>
-          © <span id="year"></span> GLOBALSTEPPER.
-          ALL RIGHTS RESERVED.
-        </span>
+      <div class="gs-footer-column">
 
-        <span>
-          ESTABLISHED IN 2022 — GLOBAL NOT LOCAL.
-        </span>
+        <h2 class="gs-footer-heading">
+          QUICK LINKS
+        </h2>
+
+        <a href="index.html">HOME</a>
+
+        <a href="products.html">SHOP</a>
+
+        <a href="about.html">ABOUT</a>
+
+        <a href="contact.html">CONTACT</a>
+
+      </div>
+
+      <div class="gs-footer-column">
+
+        <h2 class="gs-footer-heading">
+          CUSTOMER SUPPORT
+        </h2>
+
+        <a href="contact.html">
+          CONTACT US
+        </a>
+
+        <a href="wishlist.html">
+          WISHLIST
+        </a>
+
+        <a href="cart.html">
+          SHOPPING CART
+        </a>
+
       </div>
 
     </div>
+
+    <div class="gs-footer-bottom">
+
+      <div class="gs-footer-copyright">
+
+        © <span id="current-year">2026</span>
+        GLOBALSTEPPER. ALL RIGHTS RESERVED.
+
+      </div>
+
+      <div class="gs-footer-signature">
+        BUILT FOR THOSE WHO KEEP STEPPING.
+      </div>
+
+    </div>
+
   </footer>
 
   <!-- QUICK VIEW MODAL -->
+
   <div
     class="modal"
     id="quickViewModal"
@@ -979,6 +1187,7 @@
     aria-labelledby="modalName"
     aria-hidden="true"
   >
+
     <div class="modal-content">
 
       <button
@@ -986,23 +1195,28 @@
         id="closeModal"
         type="button"
         aria-label="Close quick view"
-      >×</button>
+      >
+        ×
+      </button>
 
       <img
         class="modal-image"
         id="modalImage"
-        src=""
         alt=""
       >
 
       <div class="modal-details">
+
         <div class="eyebrow">
           GLOBALSTEPPER / THE ARCHIVE
         </div>
 
         <h2 id="modalName"></h2>
 
-        <div class="modal-price" id="modalPrice"></div>
+        <div
+          class="modal-price"
+          id="modalPrice"
+        ></div>
 
         <p class="modal-description">
           A previous GLOBALSTEPPER release.
@@ -1017,249 +1231,327 @@
         >
           SOLD OUT
         </button>
+
       </div>
 
     </div>
+
   </div>
 
-  <!-- PAGE JAVASCRIPT -->
+  <!-- ARCHIVE PAGE JAVASCRIPT -->
+
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
 
-      // COPYRIGHT YEAR
-      document.getElementById("year").textContent =
-        new Date().getFullYear();
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
 
-      // MOBILE MENU
-      const menuButton = document.getElementById("menuButton");
-      const nav = document.getElementById("mainNav");
+        /* COPYRIGHT YEAR */
 
-      function closeMenu() {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open menu");
-        menuButton.textContent = "☰";
-      }
+        document.getElementById(
+          "current-year"
+        ).textContent = new Date().getFullYear();
 
-      menuButton.addEventListener("click", function () {
-        const isOpen = nav.classList.toggle("open");
+        /* SEARCH, FILTER AND SORT */
 
-        menuButton.setAttribute(
-          "aria-expanded",
-          String(isOpen)
+        const grid = document.getElementById(
+          "productGrid"
         );
 
-        menuButton.setAttribute(
-          "aria-label",
-          isOpen ? "Close menu" : "Open menu"
+        const products = Array.from(
+          grid.querySelectorAll(".product")
         );
 
-        menuButton.textContent = isOpen ? "×" : "☰";
-      });
-
-      nav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", closeMenu);
-      });
-
-      // PRODUCT SEARCH / FILTER / SORT
-      const grid = document.getElementById("productGrid");
-
-      const products = Array.from(
-        grid.querySelectorAll(".product")
-      );
-
-      const searchInput =
-        document.getElementById("productSearch");
-
-      const categoryFilter =
-        document.getElementById("categoryFilter");
-
-      const sortProducts =
-        document.getElementById("sortProducts");
-
-      const emptyState =
-        document.getElementById("emptyState");
-
-      function updateProducts() {
-        const query = searchInput.value.trim().toLowerCase();
-        const category = categoryFilter.value;
-        const sorting = sortProducts.value;
-
-        const ordered = [...products];
-
-        if (sorting === "low") {
-          ordered.sort(function (a, b) {
-            return Number(a.dataset.price) -
-                   Number(b.dataset.price);
-          });
-        }
-
-        else if (sorting === "high") {
-          ordered.sort(function (a, b) {
-            return Number(b.dataset.price) -
-                   Number(a.dataset.price);
-          });
-        }
-
-        else if (sorting === "az") {
-          ordered.sort(function (a, b) {
-            return a.dataset.name.localeCompare(
-              b.dataset.name
-            );
-          });
-        }
-
-        else {
-          ordered.sort(function (a, b) {
-            return Number(a.dataset.order) -
-                   Number(b.dataset.order);
-          });
-        }
-
-        let visibleCount = 0;
-
-        ordered.forEach(function (product) {
-          const name = product.dataset.name.toLowerCase();
-
-          const matchesSearch = name.includes(query);
-
-          const matchesCategory =
-            category === "all" ||
-            product.dataset.category === category;
-
-          const visible =
-            matchesSearch && matchesCategory;
-
-          product.hidden = !visible;
-
-          if (visible) visibleCount++;
-
-          grid.appendChild(product);
-        });
-
-        emptyState.style.display =
-          visibleCount === 0 ? "block" : "none";
-      }
-
-      searchInput.addEventListener("input", updateProducts);
-      categoryFilter.addEventListener("change", updateProducts);
-      sortProducts.addEventListener("change", updateProducts);
-
-      // QUICK VIEW
-      const modal =
-        document.getElementById("quickViewModal");
-
-      const modalImage =
-        document.getElementById("modalImage");
-
-      const modalName =
-        document.getElementById("modalName");
-
-      const modalPrice =
-        document.getElementById("modalPrice");
-
-      const closeModalButton =
-        document.getElementById("closeModal");
-
-      let previousFocus = null;
-
-      function openQuickView(product) {
-        previousFocus = document.activeElement;
-
-        const image = product.querySelector(
-          ".product-image img"
+        const searchInput = document.getElementById(
+          "productSearch"
         );
 
-        modalImage.src = image.getAttribute("src");
-        modalImage.alt = image.alt;
+        const categoryFilter = document.getElementById(
+          "categoryFilter"
+        );
 
-        modalName.textContent =
-          product.dataset.name.toUpperCase();
+        const sortProducts = document.getElementById(
+          "sortProducts"
+        );
 
-        modalPrice.textContent =
-          "£" + Number(product.dataset.price).toFixed(2);
+        const emptyState = document.getElementById(
+          "emptyState"
+        );
 
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
+        function updateProducts() {
 
-        document.body.classList.add("modal-open");
-        closeModalButton.focus();
-      }
+          const query =
+            searchInput.value.trim().toLowerCase();
 
-      function closeQuickView() {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
+          const category = categoryFilter.value;
 
-        document.body.classList.remove("modal-open");
+          const sorting = sortProducts.value;
 
-        if (previousFocus) {
-          previousFocus.focus();
-        }
-      }
+          const ordered = [...products];
 
-      grid.querySelectorAll(".quick-view").forEach(
-        function (button) {
-          button.addEventListener("click", function () {
-            const product = button.closest(".product");
-            openQuickView(product);
+          if (sorting === "low") {
+
+            ordered.sort(function (a, b) {
+
+              return Number(a.dataset.price) -
+                     Number(b.dataset.price);
+
+            });
+
+          } else if (sorting === "high") {
+
+            ordered.sort(function (a, b) {
+
+              return Number(b.dataset.price) -
+                     Number(a.dataset.price);
+
+            });
+
+          } else if (sorting === "az") {
+
+            ordered.sort(function (a, b) {
+
+              return a.dataset.name.localeCompare(
+                b.dataset.name
+              );
+
+            });
+
+          } else {
+
+            ordered.sort(function (a, b) {
+
+              return Number(a.dataset.order) -
+                     Number(b.dataset.order);
+
+            });
+
+          }
+
+          let visibleCount = 0;
+
+          ordered.forEach(function (product) {
+
+            const name =
+              product.dataset.name.toLowerCase();
+
+            const matchesSearch =
+              name.includes(query);
+
+            const matchesCategory =
+              category === "all" ||
+              product.dataset.category === category;
+
+            const visible =
+              matchesSearch && matchesCategory;
+
+            product.hidden = !visible;
+
+            if (visible) {
+              visibleCount++;
+            }
+
+            grid.appendChild(product);
+
           });
-        }
-      );
 
-      closeModalButton.addEventListener(
-        "click",
-        closeQuickView
-      );
+          emptyState.style.display =
+            visibleCount === 0 ? "block" : "none";
 
-      modal.addEventListener("click", function (event) {
-        if (event.target === modal) {
-          closeQuickView();
-        }
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (!modal.classList.contains("open")) return;
-
-        if (event.key === "Escape") {
-          closeQuickView();
-          return;
         }
 
-        if (event.key === "Tab") {
-          const focusable = Array.from(
-            modal.querySelectorAll(
-              'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])'
-            )
+        searchInput.addEventListener(
+          "input",
+          updateProducts
+        );
+
+        categoryFilter.addEventListener(
+          "change",
+          updateProducts
+        );
+
+        sortProducts.addEventListener(
+          "change",
+          updateProducts
+        );
+
+        /* QUICK VIEW MODAL */
+
+        const modal = document.getElementById(
+          "quickViewModal"
+        );
+
+        const modalImage = document.getElementById(
+          "modalImage"
+        );
+
+        const modalName = document.getElementById(
+          "modalName"
+        );
+
+        const modalPrice = document.getElementById(
+          "modalPrice"
+        );
+
+        const closeModalButton = document.getElementById(
+          "closeModal"
+        );
+
+        let previousFocus = null;
+
+        function openQuickView(product) {
+
+          previousFocus = document.activeElement;
+
+          const image = product.querySelector(
+            ".product-image img"
           );
 
-          if (!focusable.length) return;
+          modalImage.src =
+            image.getAttribute("src");
 
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
+          modalImage.alt = image.alt;
 
-          if (
-            event.shiftKey &&
-            document.activeElement === first
-          ) {
-            event.preventDefault();
-            last.focus();
-          }
+          modalName.textContent =
+            product.dataset.name.toUpperCase();
 
-          else if (
-            !event.shiftKey &&
-            document.activeElement === last
-          ) {
-            event.preventDefault();
-            first.focus();
-          }
+          modalPrice.textContent =
+            "£" + Number(
+              product.dataset.price
+            ).toFixed(2);
+
+          modal.classList.add("open");
+
+          modal.setAttribute(
+            "aria-hidden",
+            "false"
+          );
+
+          document.body.classList.add(
+            "modal-open"
+          );
+
+          closeModalButton.focus();
+
         }
-      });
 
-      // INITIAL DISPLAY
-      updateProducts();
+        function closeQuickView() {
 
-    });
+          modal.classList.remove("open");
+
+          modal.setAttribute(
+            "aria-hidden",
+            "true"
+          );
+
+          document.body.classList.remove(
+            "modal-open"
+          );
+
+          if (previousFocus) {
+            previousFocus.focus();
+          }
+
+        }
+
+        grid.querySelectorAll(".quick-view")
+          .forEach(function (button) {
+
+            button.addEventListener(
+              "click",
+              function () {
+
+                const product = button.closest(
+                  ".product"
+                );
+
+                openQuickView(product);
+
+              }
+            );
+
+          });
+
+        closeModalButton.addEventListener(
+          "click",
+          closeQuickView
+        );
+
+        modal.addEventListener(
+          "click",
+          function (event) {
+
+            if (event.target === modal) {
+              closeQuickView();
+            }
+
+          }
+        );
+
+        document.addEventListener(
+          "keydown",
+          function (event) {
+
+            if (!modal.classList.contains("open")) {
+              return;
+            }
+
+            if (event.key === "Escape") {
+
+              closeQuickView();
+
+              return;
+
+            }
+
+            if (event.key === "Tab") {
+
+              const focusable = Array.from(
+                modal.querySelectorAll(
+                  'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])'
+                )
+              );
+
+              if (!focusable.length) return;
+
+              const first = focusable[0];
+
+              const last =
+                focusable[focusable.length - 1];
+
+              if (
+                event.shiftKey &&
+                document.activeElement === first
+              ) {
+
+                event.preventDefault();
+                last.focus();
+
+              } else if (
+                !event.shiftKey &&
+                document.activeElement === last
+              ) {
+
+                event.preventDefault();
+                first.focus();
+
+              }
+
+            }
+
+          }
+        );
+
+        updateProducts();
+
+      }
+    );
+
   </script>
+
+  <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
+
+  <script src="js/script.js?v=unified1"></script>
 
 </body>
 </html>
