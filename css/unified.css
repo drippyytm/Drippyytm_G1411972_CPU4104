@@ -1770,3 +1770,31 @@ body.gs-unified .gs-culture-card img {
     }
 
 }
+
+
+/* GLOBALSTEPPER GALLERY FINAL POLISH */
+
+body.gs-unified .gs-culture-card img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 9 / 16 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+.gs-culture-track {
+    scrollbar-width: thin !important;
+    scrollbar-color: #555 #111 !important;
+}
+
+.gs-culture-track::-webkit-scrollbar {
+    height: 4px !important;
+}
+
+.gs-culture-track::-webkit-scrollbar-track {
+    background: #111 !important;
+}
+
+.gs-culture-track::-webkit-scrollbar-thumb {
+    background: #555 !important;
+}
