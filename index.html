@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -345,6 +346,7 @@
       pointer-events: none;
     }
 
+    
     .gs-quick-view {
       display: block;
       width: 100%;
@@ -516,31 +518,31 @@
       display: flex;
     }
 
-   #gsQuickViewModal .gs-modal-content {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    width: min(850px, 100%);
-    height: 565px !important;
-    max-height: 85vh !important;
-    overflow: auto;
-    background: #ffffff;
-    color: #111111;
-}
+    #gsQuickViewModal .gs-modal-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      width: min(850px, 100%);
+      height: 565px !important;
+      max-height: 85vh !important;
+      overflow: auto;
+      background: #ffffff;
+      color: #111111;
+    }
 
-#gsQuickViewModal #gsModalImage {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    object-position: center !important;
-    background: #f4f4f4;
-    transform: none !important;
-}
-    
+    #gsQuickViewModal #gsModalImage {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #f4f4f4;
+      transform: none !important;
+    }
+
     .gs-modal-details {
       padding: 65px 35px 35px;
     }
@@ -606,6 +608,7 @@
       .why-shop-logo {
         max-width: 650px;
       }
+
     }
 
     /* MOBILE RESPONSIVE */
@@ -677,24 +680,26 @@
         font-size: 16px;
       }
 
-     #gsQuickViewModal .gs-modal-content {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 280px auto;
-    width: 100%;
-    height: auto !important;
-    max-height: 90vh !important;
-    overflow-y: auto;
-}
+      #gsQuickViewModal .gs-modal-content {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 280px auto;
+        width: 100%;
+        height: auto !important;
+        max-height: 90vh !important;
+        overflow-y: auto;
+      }
 
-#gsQuickViewModal #gsModalImage {
-    width: 100% !important;
-    height: 280px !important;
-    min-height: 0 !important;
-    object-fit: contain !important;
-}
+      #gsQuickViewModal #gsModalImage {
+        width: 100% !important;
+        height: 280px !important;
+        min-height: 0 !important;
+        object-fit: contain !important;
+      }
+
       .gs-modal-details {
         padding: 30px 25px;
       }
+
     }
 
     @media (max-width: 380px) {
@@ -706,6 +711,7 @@
       .featured-products .product-grid {
         gap: 10px !important;
       }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -722,6 +728,7 @@
       .gs-intro-progress span {
         transform: scaleX(1);
       }
+
     }
 
 
@@ -882,10 +889,13 @@
     letter-spacing: 3px;
 }
 
+/* CLASSIFIED ANIMATIONS */
+
 @keyframes gsClassifiedScan {
     from {
         transform: translateY(-100px);
     }
+
     to {
         transform: translateY(850px);
     }
@@ -895,12 +905,16 @@
     0%, 100% {
         opacity: 1;
     }
+
     50% {
         opacity: .3;
     }
 }
 
+/* CLASSIFIED MOBILE RESPONSIVE */
+
 @media (max-width: 768px) {
+
     .gs-classified {
         min-height: 500px;
         padding: 65px 15px;
@@ -923,23 +937,305 @@
     .gs-classified-bottom {
         letter-spacing: 2px;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .gs-classified-scan,
     .gs-classified-status span {
         animation: none;
     }
+
 }
 
-    
+
+/* GLOBALSTEPPER CULTURE GALLERY */
+
+body.gs-unified .gs-culture {
+    position: relative;
+    width: 100%;
+    padding: 90px 5%;
+    background: #080808;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.gs-culture-header {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.gs-culture-label {
+    color: #999;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.gs-culture h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(65px, 12vw, 150px);
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -2px;
+    color: #fff !important;
+    margin: 25px 0;
+}
+
+.gs-culture-header p {
+    color: #aaa !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.gs-culture-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0 20px;
+}
+
+.gs-culture-toolbar span {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gs-culture-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.gs-culture-controls button {
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border: 1px solid #555;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 23px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.gs-culture-controls button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.gs-culture-track {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #777 #222;
+    padding-bottom: 20px;
+    overscroll-behavior-x: contain;
+}
+
+.gs-culture-track::-webkit-scrollbar {
+    height: 3px;
+}
+
+.gs-culture-track::-webkit-scrollbar-thumb {
+    background: #777;
+}
+
+body.gs-unified .gs-culture-card {
+    position: relative;
+    display: block;
+    flex: 0 0 calc((100% - 54px) / 4);
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: zoom-in;
+    scroll-snap-align: start;
+    text-align: left;
+}
+
+body.gs-unified .gs-culture-card img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 9 / 16;
+    object-fit: contain !important;
+    object-position: center;
+    background: #111;
+    transition: filter .4s ease;
+}
+
+.gs-culture-card:hover img {
+    filter: brightness(1.12);
+}
+
+.gs-culture-card span {
+    display: block;
+    padding: 18px 12px;
+    background: #111;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.gs-culture-bottom {
+    max-width: 1500px;
+    margin: 25px auto 0;
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* FULL-SCREEN CAMPAIGN VIEWER */
+
+#gsCultureViewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 55px 20px 20px;
+    border: none;
+    background: #080808;
+    color: #fff;
+    overflow: auto;
+}
+
+#gsCultureViewer[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#gsCultureViewer::backdrop {
+    background: rgba(0,0,0,.95);
+}
+
+#gsCultureFullImage {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 80vh;
+    max-height: 80dvh;
+    object-fit: contain !important;
+}
+
+#gsCultureClose {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    border: 0;
+    border-radius: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#gsCultureCaption {
+    margin: 18px 0 0;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* GALLERY TABLET RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    body.gs-unified .gs-culture-card {
+        flex-basis: calc((100% - 36px) / 3);
+    }
+
+}
+
+/* GALLERY MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    body.gs-unified .gs-culture {
+        padding: 65px 5%;
+    }
+
+    .gs-culture h2 {
+        font-size: clamp(55px, 15vw, 100px);
+    }
+
+    .gs-culture-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .gs-culture-header p {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+    .gs-culture-track {
+        gap: 12px;
+    }
+
+    body.gs-unified .gs-culture-card {
+        flex-basis: 78%;
+    }
+
+    .gs-culture-toolbar span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .gs-culture-controls button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .gs-culture-bottom {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-culture-card img,
+    .gs-culture-controls button {
+        transition: none;
+    }
+
+}
+
   </style>
 
   <link rel="stylesheet" href="css/unified.css?v=6">
-  
+
 </head>
 
 <body class="gs-unified gs-page-index">
+
 
   <!-- GLOBALSTEPPER ANIMATED INTRO -->
 
@@ -988,7 +1284,7 @@
         aria-current="page"
       >
 
-        <img src="media/images/logo.png" alt="">
+        <img src="media/images/logo.png" alt="GLOBALSTEPPER">
 
         <span>GLOBALSTEPPER</span>
 
@@ -997,6 +1293,7 @@
       <button
         class="unified-menu"
         id="menu-toggle"
+        type="button"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="nav-links"
@@ -1103,51 +1400,59 @@
 
     </section>
 
+    <!-- GLOBALSTEPPER CLASSIFIED COLLECTION -->
 
-<!-- GLOBALSTEPPER CLASSIFIED COLLECTION -->
+    <section class="gs-classified">
 
-<section class="gs-classified">
+      <div class="gs-classified-grid"></div>
 
-    <div class="gs-classified-grid"></div>
-    <div class="gs-classified-scan"></div>
+      <div class="gs-classified-scan"></div>
 
-    <div class="gs-classified-content">
+      <div class="gs-classified-content">
 
         <div class="gs-classified-status">
-            <span></span>
-            TRANSMISSION ACTIVE
+
+          <span></span>
+
+          TRANSMISSION ACTIVE
+
         </div>
 
         <p class="gs-classified-reference">
-            GLOBALSTEPPER / FILE 005
+          GLOBALSTEPPER / FILE 005
         </p>
 
-        <h2>ACCESS<br>RESTRICTED.</h2>
+        <h2>
+          ACCESS<br>RESTRICTED.
+        </h2>
 
         <div class="gs-classified-divider"></div>
 
-        <h3>THE NEXT CHAPTER IS CLASSIFIED.</h3>
+        <h3>
+          THE NEXT CHAPTER IS CLASSIFIED.
+        </h3>
 
         <p class="gs-classified-description">
-            Something bigger is coming.
-            Not everyone will see it first.
+          Something bigger is coming.
+          Not everyone will see it first.
         </p>
 
-        <a href="#newsletter-heading"
-           class="gs-classified-button">
-            REQUEST EARLY ACCESS ↗
+        <a
+          href="#newsletter-heading"
+          class="gs-classified-button"
+        >
+          REQUEST EARLY ACCESS ↗
         </a>
 
         <p class="gs-classified-bottom">
-            EST. 2022 — GLOBAL NOT LOCAL
+          EST. 2022 — GLOBAL NOT LOCAL
         </p>
 
-    </div>
+      </div>
 
-</section>
+    </section>
 
 
-    
     <!-- GLOBALSTEPPER INVENTORY -->
 
     <section
@@ -1466,6 +1771,216 @@
 
     </section>
 
+
+    <!-- GLOBALSTEPPER CAMPAIGN GALLERY -->
+
+    <section class="gs-culture" id="gs-culture">
+
+      <div class="gs-culture-header">
+
+        <div class="gs-culture-label">
+          GLOBALSTEPPER / VISUAL ARCHIVE
+        </div>
+
+        <h2>THE CULTURE.</h2>
+
+        <p>
+          REAL PEOPLE. REAL MOMENTS. GLOBAL MOVEMENT.
+        </p>
+
+        <div class="gs-culture-toolbar">
+
+          <span>
+            CAMPAIGN FILES / 001 — 008
+          </span>
+
+          <div class="gs-culture-controls">
+
+            <button
+              type="button"
+              id="gsCulturePrev"
+              aria-label="Previous photographs"
+            >
+              ←
+            </button>
+
+            <button
+              type="button"
+              id="gsCultureNext"
+              aria-label="Next photographs"
+            >
+              →
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="gs-culture-track" id="gsCultureTrack">
+
+        <!-- CAMPAIGN 001 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-01.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 001"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 001 / THE MOVEMENT
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 002 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-02.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 002"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 002 / STREET CULTURE
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 003 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-03.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 003"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 003 / THE ORIGINS
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 004 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-04.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 004"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 004 / NO BOUNDARIES
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 005 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-05.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 005"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 005 / AFTER HOURS
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 006 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-06.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 006"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 006 / GLOBAL IDENTITY
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 007 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-07.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 007"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 007 / THE DETAILS
+          </span>
+
+        </button>
+
+        <!-- CAMPAIGN 008 -->
+
+        <button type="button" class="gs-culture-card">
+
+          <img
+            src="images/media/campaign/campaign-08.jpeg"
+            alt="GLOBALSTEPPER campaign photograph 008"
+            loading="lazy"
+          >
+
+          <span>
+            FILE 008 / THE LEGACY
+          </span>
+
+        </button>
+
+      </div>
+
+      <div class="gs-culture-bottom">
+
+        SWIPE TO EXPLORE — TAP TO VIEW
+
+      </div>
+
+    </section>
+
+
+    <!-- FULL-SCREEN CAMPAIGN VIEWER -->
+
+    <dialog
+      id="gsCultureViewer"
+      aria-label="Campaign photograph"
+    >
+
+      <button
+        type="button"
+        id="gsCultureClose"
+        aria-label="Close photograph"
+      >
+        ×
+      </button>
+
+      <img id="gsCultureFullImage" alt="">
+
+      <p id="gsCultureCaption"></p>
+
+    </dialog>
+
+
     <!-- WHY SHOP WITH US -->
 
     <section class="brand-benefits reveal">
@@ -1554,6 +2069,7 @@
 
     </section>
 
+
     <!-- GLOBALSTEPPER BRAND STORY -->
 
     <section class="brand-story reveal-left">
@@ -1588,6 +2104,7 @@
       </div>
 
     </section>
+
 
     <!-- GLOBALSTEPPER NEWSLETTER -->
 
@@ -1648,13 +2165,13 @@
 
     </section>
 
-     
-
   </main>
+
 
   <!-- UNIFIED GLOBALSTEPPER FOOTER -->
 
   <footer class="gs-premium-footer">
+
     <div class="gs-footer-container">
 
       <div class="gs-footer-brand">
@@ -1679,6 +2196,9 @@
 
       </div>
 
+
+      <!-- QUICK LINKS -->
+
       <div class="gs-footer-column">
 
         <h2 class="gs-footer-heading">
@@ -1694,6 +2214,9 @@
         <a href="contact.html">CONTACT</a>
 
       </div>
+
+
+      <!-- CUSTOMER SUPPORT -->
 
       <div class="gs-footer-column">
 
@@ -1717,6 +2240,9 @@
 
     </div>
 
+
+    <!-- FOOTER BOTTOM -->
+
     <div class="gs-footer-bottom">
 
       <div class="gs-footer-copyright">
@@ -1733,6 +2259,7 @@
     </div>
 
   </footer>
+
 
   <!-- GLOBALSTEPPER QUICK VIEW MODAL -->
 
@@ -1795,334 +2322,555 @@
 
   </div>
 
+
   <!-- SHARED GLOBALSTEPPER JAVASCRIPT -->
 
   <script src="js/script.js?v=unified1"></script>
 
-  <!-- HOMEPAGE FUNCTIONALITY -->
 
   <script>
 
+    /* GLOBALSTEPPER LOADING EXPERIENCE */
+
     (function () {
 
-      /* HERO VIDEO PLAYBACK */
+      const intro = document.getElementById("gs-intro");
+      const globeContainer = document.getElementById("falling-globes");
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (!intro) return;
+
+      if (globeContainer && !reducedMotion) {
+
+        for (let i = 0; i < 24; i++) {
+
+          const globe = document.createElement("img");
+
+          globe.src = "media/images/logo.png";
+          globe.alt = "";
+          globe.className = "falling-globe";
+
+          globe.setAttribute("aria-hidden", "true");
+
+          globe.style.setProperty(
+            "--size",
+            (25 + Math.random() * 75) + "px"
+          );
+
+          globe.style.setProperty(
+            "--x",
+            Math.random() * 100 + "vw"
+          );
+
+          globe.style.setProperty(
+            "--duration",
+            (2 + Math.random() * 2) + "s"
+          );
+
+          globe.style.setProperty(
+            "--delay",
+            Math.random() * 1.5 + "s"
+          );
+
+          globe.style.setProperty(
+            "--drift",
+            (Math.random() * 150 - 75) + "px"
+          );
+
+          globe.style.setProperty(
+            "--spin",
+            (Math.random() * 720 - 360) + "deg"
+          );
+
+          globeContainer.appendChild(globe);
+
+        }
+
+      }
+
+      let introFinished = false;
+
+      function finishIntro() {
+
+        if (introFinished) return;
+
+        introFinished = true;
+
+        intro.classList.add("gs-finished");
+
+        setTimeout(function () {
+
+          intro.style.display = "none";
+
+          if (globeContainer) {
+            globeContainer.innerHTML = "";
+          }
+
+        }, 750);
+
+      }
+
+      if (reducedMotion) {
+
+        finishIntro();
+
+      } else {
+
+        setTimeout(finishIntro, 3000);
+
+      }
+
+      window.addEventListener("pageshow", function (event) {
+
+        if (event.persisted) {
+          finishIntro();
+        }
+
+      });
+
+    })();
+
+
+    /* GLOBALSTEPPER HERO VIDEO */
+
+    (function () {
 
       const video = document.getElementById(
         "globalstepper-hero-video"
       );
 
-      if (video) {
+      if (!video) return;
 
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
 
-        function playVideo() {
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
 
-          const attempt = video.play();
+      function playVideo() {
 
-          if (
-            attempt &&
-            typeof attempt.catch === "function"
-          ) {
+        const playback = video.play();
 
-            attempt.catch(function (error) {
+        if (playback !== undefined) {
 
-              console.warn(
-                "GLOBALSTEPPER video could not autoplay:",
-                error
-              );
+          playback.catch(function () {
 
-            });
+            console.log(
+              "Hero video awaiting browser playback permission."
+            );
 
-          }
+          });
 
         }
 
-        video.addEventListener(
-          "canplay",
-          playVideo,
-          { once: true }
-        );
+      }
 
-        video.addEventListener(
-          "error",
-          function () {
+      if (document.readyState === "complete") {
 
-            console.error(
-              "Check media/videos/Hero-small.mp4"
-            );
+        playVideo();
 
-          }
-        );
+      } else {
 
-        if (video.readyState >= 2) {
+        window.addEventListener("load", playVideo, {
+          once: true
+        });
+
+      }
+
+      document.addEventListener("visibilitychange", function () {
+
+        if (!document.hidden) {
           playVideo();
         }
 
-      }
+      });
 
-      /* GLOBALSTEPPER ANIMATED INTRO */
+      document.addEventListener("touchstart", playVideo, {
+        once: true,
+        passive: true
+      });
 
-      const intro = document.getElementById(
-        "gs-intro"
-      );
+    })();
 
-      const layer = document.getElementById(
-        "falling-globes"
-      );
 
-      if (intro && layer) {
+    /* AUTOMATIC FOOTER YEAR */
 
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
+    (function () {
 
-        if (!reducedMotion) {
-
-          const globePath = "media/images/logo.png";
-
-          const testImage = new Image();
-
-          testImage.onload = function () {
-
-            if (!intro.isConnected) return;
-
-            for (let i = 0; i < 24; i++) {
-
-              const globe = document.createElement(
-                "img"
-              );
-
-              globe.src = globePath;
-              globe.alt = "";
-              globe.className = "falling-globe";
-
-              globe.style.setProperty(
-                "--x",
-                Math.random() * 92 + "vw"
-              );
-
-              globe.style.setProperty(
-                "--size",
-                28 + Math.random() * 60 + "px"
-              );
-
-              globe.style.setProperty(
-                "--duration",
-                2.2 + Math.random() * 1.4 + "s"
-              );
-
-              globe.style.setProperty(
-                "--delay",
-                -1.5 + Math.random() * 2 + "s"
-              );
-
-              globe.style.setProperty(
-                "--drift",
-                (Math.random() - .5) * 110 + "px"
-              );
-
-              globe.style.setProperty(
-                "--spin",
-                (Math.random() > .5 ? 1 : -1) *
-                (120 + Math.random() * 300) + "deg"
-              );
-
-              layer.appendChild(globe);
-
-            }
-
-          };
-
-          testImage.src = globePath;
-
-        }
-
-        setTimeout(function () {
-
-          intro.classList.add("gs-finished");
-
-          setTimeout(function () {
-
-            intro.remove();
-
-          }, 750);
-
-        }, 3000);
-
-      }
-
-      /* AUTOMATIC COPYRIGHT YEAR */
-
-      const year = document.getElementById(
-        "current-year"
-      );
+      const year = document.getElementById("current-year");
 
       if (year) {
 
-        year.textContent =
-          new Date().getFullYear();
+        year.textContent = new Date().getFullYear();
 
       }
 
-      /* GLOBALSTEPPER QUICK VIEW */
+    })();
 
-      const modal = document.getElementById(
-        "gsQuickViewModal"
-      );
 
-      const modalImage = document.getElementById(
-        "gsModalImage"
-      );
+    /* GLOBALSTEPPER QUICK VIEW */
 
-      const modalName = document.getElementById(
-        "gsModalName"
-      );
+    (function () {
 
-      const modalPrice = document.getElementById(
-        "gsModalPrice"
-      );
+      const modal = document.getElementById("gsQuickViewModal");
+      const modalImage = document.getElementById("gsModalImage");
+      const modalName = document.getElementById("gsModalName");
+      const modalPrice = document.getElementById("gsModalPrice");
+      const modalClose = document.getElementById("gsModalClose");
 
-      const closeButton = document.getElementById(
-        "gsModalClose"
-      );
+      if (
+        !modal ||
+        !modalImage ||
+        !modalName ||
+        !modalPrice ||
+        !modalClose
+      ) return;
+
+      const buttons = document.querySelectorAll(".gs-quick-view");
 
       let previousFocus = null;
+      let previousOverflow = "";
 
       function openModal(button) {
 
-        previousFocus = document.activeElement;
+        const name = button.dataset.name;
+        const image = button.dataset.image;
+        const price = Number(button.dataset.price);
 
-        modalName.textContent =
-          button.dataset.name.toUpperCase();
+        if (!name || !image) return;
 
-        modalPrice.textContent =
-          "£" + Number(button.dataset.price).toFixed(2);
+        previousFocus = button;
+        previousOverflow = document.body.style.overflow;
 
-        modalImage.src = button.dataset.image;
+        modalName.textContent = name;
 
-        modalImage.alt = button.dataset.name;
+        modalImage.src = image;
+        modalImage.alt = name;
+
+        modalPrice.textContent = Number.isFinite(price)
+          ? "£" + price.toFixed(2)
+          : "";
 
         modal.classList.add("open");
 
-        modal.setAttribute(
-          "aria-hidden",
-          "false"
-        );
+        modal.setAttribute("aria-hidden", "false");
 
         document.body.style.overflow = "hidden";
 
-        closeButton.focus();
+        modalClose.focus();
 
       }
 
       function closeModal() {
 
+        if (!modal.classList.contains("open")) return;
+
         modal.classList.remove("open");
 
-        modal.setAttribute(
-          "aria-hidden",
-          "true"
-        );
+        modal.setAttribute("aria-hidden", "true");
 
-        document.body.style.overflow = "";
+        document.body.style.overflow = previousOverflow;
 
         if (previousFocus) {
+
           previousFocus.focus();
+
         }
 
       }
 
-      document.querySelectorAll(".gs-quick-view")
-        .forEach(function (button) {
+      buttons.forEach(function (button) {
 
-          button.addEventListener(
-            "click",
-            function () {
+        button.addEventListener("click", function (event) {
 
-              openModal(button);
+          event.preventDefault();
 
-            }
-          );
+          openModal(button);
 
         });
 
-      closeButton.addEventListener(
-        "click",
-        closeModal
-      );
+      });
 
-      modal.addEventListener(
-        "click",
-        function (event) {
+      modalClose.addEventListener("click", closeModal);
 
-          if (event.target === modal) {
-            closeModal();
-          }
+      modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+
+          closeModal();
 
         }
-      );
 
-      document.addEventListener(
-        "keydown",
-        function (event) {
+      });
 
-          if (!modal.classList.contains("open")) {
-            return;
-          }
+      document.addEventListener("keydown", function (event) {
 
-          if (event.key === "Escape") {
+        if (!modal.classList.contains("open")) return;
 
-            closeModal();
+        if (event.key === "Escape") {
 
-            return;
-
-          }
-
-          if (event.key === "Tab") {
-
-            const focusable = Array.from(
-              modal.querySelectorAll(
-                'button:not([disabled]), a[href], input, select, [tabindex]:not([tabindex="-1"])'
-              )
-            );
-
-            if (!focusable.length) return;
-
-            const first = focusable[0];
-
-            const last =
-              focusable[focusable.length - 1];
-
-            if (
-              event.shiftKey &&
-              document.activeElement === first
-            ) {
-
-              event.preventDefault();
-
-              last.focus();
-
-            } else if (
-              !event.shiftKey &&
-              document.activeElement === last
-            ) {
-
-              event.preventDefault();
-
-              first.focus();
-
-            }
-
-          }
+          closeModal();
 
         }
+
+        if (event.key === "Tab") {
+
+          event.preventDefault();
+
+          modalClose.focus();
+
+        }
+
+      });
+
+    })();
+
+  </script>
+
+
+  <!-- GLOBALSTEPPER INTERACTIVE CAMPAIGN GALLERY -->
+
+  <script>
+
+    (function () {
+
+      const track = document.getElementById("gsCultureTrack");
+      const previous = document.getElementById("gsCulturePrev");
+      const next = document.getElementById("gsCultureNext");
+
+      const viewer = document.getElementById("gsCultureViewer");
+      const fullImage = document.getElementById("gsCultureFullImage");
+      const caption = document.getElementById("gsCultureCaption");
+      const close = document.getElementById("gsCultureClose");
+
+      if (
+        !track ||
+        !viewer ||
+        !previous ||
+        !next ||
+        !fullImage ||
+        !caption ||
+        !close
+      ) return;
+
+      const cards = Array.from(
+        track.querySelectorAll(".gs-culture-card")
       );
+
+      if (!cards.length) return;
+
+      let activeIndex = 0;
+      let previousFocus = null;
+      let previousOverflow = "";
+
+
+      /* HORIZONTAL GALLERY NAVIGATION */
+
+      function scrollGallery(direction) {
+
+        const card = cards[0];
+
+        if (!card) return;
+
+        const gap = parseFloat(
+          getComputedStyle(track).columnGap
+        ) || 0;
+
+        const distance = card.offsetWidth + gap;
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        track.scrollBy({
+
+          left: direction * distance,
+
+          behavior: reducedMotion ? "auto" : "smooth"
+
+        });
+
+      }
+
+      previous.addEventListener("click", function () {
+
+        scrollGallery(-1);
+
+      });
+
+      next.addEventListener("click", function () {
+
+        scrollGallery(1);
+
+      });
+
+
+      /* DISPLAY FULL-SCREEN PHOTOGRAPH */
+
+      function showPhoto(index) {
+
+        activeIndex = (
+          index + cards.length
+        ) % cards.length;
+
+        const card = cards[activeIndex];
+
+        const image = card.querySelector("img");
+
+        const label = card.querySelector("span");
+
+        if (!image) return;
+
+        fullImage.src = image.currentSrc || image.src;
+
+        fullImage.alt = image.alt;
+
+        caption.textContent = label
+          ? label.textContent.trim()
+          : "";
+
+      }
+
+
+      /* OPEN CAMPAIGN VIEWER */
+
+      cards.forEach(function (card, index) {
+
+        card.addEventListener("click", function () {
+
+          if (viewer.open) return;
+
+          previousFocus = card;
+
+          previousOverflow = document.body.style.overflow;
+
+          showPhoto(index);
+
+          viewer.showModal();
+
+          document.body.style.overflow = "hidden";
+
+          close.focus();
+
+        });
+
+      });
+
+
+      /* CLOSE CAMPAIGN VIEWER */
+
+      close.addEventListener("click", function () {
+
+        viewer.close();
+
+      });
+
+      viewer.addEventListener("close", function () {
+
+        document.body.style.overflow = previousOverflow;
+
+        if (previousFocus) {
+
+          previousFocus.focus();
+
+        }
+
+      });
+
+      viewer.addEventListener("click", function (event) {
+
+        if (event.target === viewer) {
+
+          viewer.close();
+
+        }
+
+      });
+
+
+      /* KEYBOARD PHOTOGRAPH NAVIGATION */
+
+      viewer.addEventListener("keydown", function (event) {
+
+        if (event.key === "ArrowRight") {
+
+          event.preventDefault();
+
+          showPhoto(activeIndex + 1);
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+          event.preventDefault();
+
+          showPhoto(activeIndex - 1);
+
+        }
+
+      });
+
+
+      /* MOBILE SWIPE NAVIGATION */
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      viewer.addEventListener("touchstart", function (event) {
+
+        touchStartX = event.changedTouches[0].clientX;
+
+        touchStartY = event.changedTouches[0].clientY;
+
+      }, {
+
+        passive: true
+
+      });
+
+      viewer.addEventListener("touchend", function (event) {
+
+        const distanceX =
+          event.changedTouches[0].clientX - touchStartX;
+
+        const distanceY =
+          event.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(distanceY) > Math.abs(distanceX)) {
+
+          return;
+
+        }
+
+        if (distanceX > 60) {
+
+          showPhoto(activeIndex - 1);
+
+        }
+
+        if (distanceX < -60) {
+
+          showPhoto(activeIndex + 1);
+
+        }
+
+      }, {
+
+        passive: true
+
+      });
 
     })();
 
   </script>
 
 </body>
+
 </html>
+
+
