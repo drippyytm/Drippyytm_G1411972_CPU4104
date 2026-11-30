@@ -1436,3 +1436,32 @@ body.gs-unified video {
         height: 55px !important;
     }
 }
+/* CONSISTENT QUICK VIEW DIMENSIONS */
+
+.gs-modal-image,
+.modal-image,
+#gsWishlistModalImage {
+    display: block !important;
+    width: 100% !important;
+    height: 600px !important;
+    max-height: 75vh !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #f4f4f4 !important;
+    transform: none !important;
+}
+
+/* MOBILE QUICK VIEW */
+
+@media (max-width: 768px) {
+
+    .gs-modal-image,
+    .modal-image,
+    #gsWishlistModalImage {
+        width: 100% !important;
+        height: 320px !important;
+        max-height: 40vh !important;
+        object-fit: contain !important;
+    }
+
+}
