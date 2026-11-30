@@ -1301,3 +1301,103 @@ body.gs-unified video {
 .unified-header .unified-brand span {
     display: none !important;
 }
+/* =========================================
+   GLOBALSTEPPER — ANIMATED NAVIGATION LOGO
+========================================= */
+
+.unified-header .unified-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    perspective: 800px;
+}
+
+/* KEEP BRAND TEXT HIDDEN */
+
+.unified-header .unified-brand span {
+    display: none !important;
+}
+
+/* BIGGER LOGO */
+
+.unified-header .unified-brand img {
+    display: block !important;
+    width: 85px !important;
+    height: 85px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    transform-origin: center;
+    animation:
+        gsLogoEntrance 0.8s ease-out,
+        gsLogoFloat 4s ease-in-out 0.8s infinite;
+}
+
+/* ENTRANCE ANIMATION */
+
+@keyframes gsLogoEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.65) rotate(-15deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* SMOOTH FLOATING EFFECT */
+
+@keyframes gsLogoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* 3D HOVER ANIMATION */
+
+@media (hover: hover) {
+
+    .unified-header .unified-brand:hover img {
+        animation: gsLogoSpin 1s ease-in-out;
+    }
+
+}
+
+@keyframes gsLogoSpin {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* MOBILE LOGO SIZE */
+
+@media (max-width: 768px) {
+
+    .unified-header .unified-brand img {
+        width: 65px !important;
+        height: 65px !important;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .unified-header .unified-brand img,
+    .unified-header .unified-brand:hover img {
+        animation: none !important;
+    }
+
+}
