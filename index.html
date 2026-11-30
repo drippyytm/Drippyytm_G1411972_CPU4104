@@ -2086,6 +2086,53 @@ body.gs-unified .gs-culture-card img {
 
     </dialog>
 
+    <!-- GLOBALSTEPPER INTERACTIVE WORLD -->
+
+<section id="gs-world">
+
+    <p class="gs-world-label">
+        GLOBALSTEPPER / WORLDWIDE MOVEMENT
+    </p>
+
+    <h2>GLOBAL NOT LOCAL.</h2>
+
+    <canvas
+        id="gsWorldCanvas"
+        width="650"
+        height="650"
+        role="img"
+        aria-label="Rotating wireframe globe with London marked"
+    ></canvas>
+
+    <p class="gs-world-location">
+        LONDON / UNITED KINGDOM
+    </p>
+
+    <p class="gs-world-description">
+        BORN IN LONDON. BUILT FOR THE WORLD.
+    </p>
+
+    <div class="gs-world-controls">
+
+        <button type="button" id="gsWorldLeft">
+            ←
+        </button>
+
+        <button type="button" id="gsWorldPause">
+            PAUSE
+        </button>
+
+        <button type="button" id="gsWorldRight">
+            →
+        </button>
+
+    </div>
+
+    <p class="gs-world-instruction">
+        DRAG TO EXPLORE THE WORLD
+    </p>
+
+</section>
 
     <!-- WHY SHOP WITH US -->
 
@@ -2974,6 +3021,388 @@ body.gs-unified .gs-culture-card img {
     })();
 
   </script>
+
+  <script>
+(function () {
+
+    const canvas = document.getElementById("gsWorldCanvas");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    let rotation = 0;
+    let dragging = false;
+    let previousX = 0;
+
+    let paused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let visible = true;
+
+    const pauseButton =
+        document.getElementById("gsWorldPause");
+
+    const leftButton =
+        document.getElementById("gsWorldLeft");
+
+    const rightButton =
+        document.getElementById("gsWorldRight");
+
+    pauseButton.textContent = paused ? "PLAY" : "PAUSE";
+
+    const radians = Math.PI / 180;
+
+    function project(lat, lon, radius) {
+
+        const latitude = lat * radians;
+        const longitude = lon * radians + rotation;
+
+        const x =
+            radius * Math.cos(latitude) *
+            Math.sin(longitude);
+
+        const y =
+            -radius * Math.sin(latitude);
+
+        const z =
+            radius * Math.cos(latitude) *
+            Math.cos(longitude);
+
+        return { x, y, z };
+
+    }
+
+    function drawLine(points, radius) {
+
+        ctx.beginPath();
+
+        let started = false;
+
+        points.forEach(function (point) {
+
+            const p = project(
+                point[0],
+                point[1],
+                radius
+            );
+
+            if (p.z >= 0) {
+
+                if (!started) {
+
+                    ctx.moveTo(p.x, p.y);
+                    started = true;
+
+                } else {
+
+                    ctx.lineTo(p.x, p.y);
+
+                }
+
+            } else {
+
+                started = false;
+
+            }
+
+        });
+
+        ctx.stroke();
+
+    }
+
+    function drawGlobe() {
+
+        const size = canvas.width;
+        const center = size / 2;
+        const radius = size * .40;
+
+        ctx.clearRect(0, 0, size, size);
+
+        ctx.save();
+
+        ctx.translate(center, center);
+
+        const glow = ctx.createRadialGradient(
+            0, 0, radius * .65,
+            0, 0, radius * 1.25
+        );
+
+        glow.addColorStop(0, "rgba(255,255,255,.08)");
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.fillStyle = glow;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            0, 0,
+            radius * 1.25,
+            0, Math.PI * 2
+        );
+
+        ctx.fill();
+
+        const sphere = ctx.createRadialGradient(
+            -radius * .35,
+            -radius * .4,
+            5,
+            0, 0, radius
+        );
+
+        sphere.addColorStop(0, "#444");
+        sphere.addColorStop(.5, "#171717");
+        sphere.addColorStop(1, "#050505");
+
+        ctx.fillStyle = sphere;
+
+        ctx.beginPath();
+
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        ctx.strokeStyle = "#777";
+        ctx.lineWidth = 1;
+
+        /* LATITUDE LINES */
+
+        for (let lat = -75; lat <= 75; lat += 15) {
+
+            const points = [];
+
+            for (let lon = -180; lon <= 180; lon += 2) {
+
+                points.push([lat, lon]);
+
+            }
+
+            drawLine(points, radius);
+
+        }
+
+        /* LONGITUDE LINES */
+
+        for (let lon = -180; lon < 180; lon += 15) {
+
+            const points = [];
+
+            for (let lat = -90; lat <= 90; lat += 2) {
+
+                points.push([lat, lon]);
+
+            }
+
+            drawLine(points, radius);
+
+        }
+
+        /* CHROME OUTLINE */
+
+        const chrome = ctx.createLinearGradient(
+            -radius, -radius,
+            radius, radius
+        );
+
+        chrome.addColorStop(0, "#ffffff");
+        chrome.addColorStop(.3, "#777777");
+        chrome.addColorStop(.6, "#eeeeee");
+        chrome.addColorStop(1, "#444444");
+
+        ctx.strokeStyle = chrome;
+        ctx.lineWidth = 2.5;
+
+        ctx.beginPath();
+
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+
+        ctx.stroke();
+
+        /* LONDON LOCATION */
+
+        const london = project(
+            51.5074,
+            -0.1278,
+            radius
+        );
+
+        if (london.z > 0) {
+
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 18;
+
+            ctx.fillStyle = "#ffffff";
+
+            ctx.beginPath();
+
+            ctx.arc(
+                london.x,
+                london.y,
+                5,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                london.x,
+                london.y,
+                12,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.stroke();
+
+            ctx.font = "700 12px Arial";
+            ctx.fillStyle = "#ffffff";
+
+            ctx.textAlign = london.x > 0
+                ? "right"
+                : "left";
+
+            ctx.fillText(
+                "LONDON",
+                london.x + (london.x > 0 ? -18 : 18),
+                london.y - 15
+            );
+
+        }
+
+        ctx.restore();
+
+    }
+
+    let previousTime = 0;
+
+    function animate(time) {
+
+        const elapsed = previousTime
+            ? Math.min(time - previousTime, 50)
+            : 0;
+
+        previousTime = time;
+
+        if (visible && !document.hidden) {
+
+            if (!paused && !dragging) {
+
+                rotation += elapsed * .0003;
+
+            }
+
+            drawGlobe();
+
+        }
+
+        requestAnimationFrame(animate);
+
+    }
+
+    canvas.addEventListener(
+        "pointerdown",
+        function (event) {
+
+            dragging = true;
+            previousX = event.clientX;
+
+            canvas.setPointerCapture(event.pointerId);
+
+        }
+    );
+
+    canvas.addEventListener(
+        "pointermove",
+        function (event) {
+
+            if (!dragging) return;
+
+            rotation +=
+                (event.clientX - previousX) * .008;
+
+            previousX = event.clientX;
+
+            drawGlobe();
+
+        }
+    );
+
+    function stopDragging() {
+
+        dragging = false;
+
+    }
+
+    canvas.addEventListener(
+        "pointerup",
+        stopDragging
+    );
+
+    canvas.addEventListener(
+        "pointercancel",
+        stopDragging
+    );
+
+    canvas.addEventListener(
+        "lostpointercapture",
+        stopDragging
+    );
+
+    pauseButton.addEventListener("click", function () {
+
+        paused = !paused;
+
+        pauseButton.textContent =
+            paused ? "PLAY" : "PAUSE";
+
+    });
+
+    leftButton.addEventListener("click", function () {
+
+        rotation -= .4;
+        drawGlobe();
+
+    });
+
+    rightButton.addEventListener("click", function () {
+
+        rotation += .4;
+        drawGlobe();
+
+    });
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            function (entries) {
+
+                visible = entries[0].isIntersecting;
+
+            }
+        );
+
+        observer.observe(canvas);
+
+    }
+
+    drawGlobe();
+
+    requestAnimationFrame(animate);
+
+})();
+</script>
 
 </body>
 
