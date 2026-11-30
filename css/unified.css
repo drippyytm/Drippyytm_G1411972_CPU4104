@@ -1401,3 +1401,38 @@ body.gs-unified video {
     }
 
 }
+
+/* RESPONSIVE NAVIGATION LOGO */
+
+.unified-header .unified-brand img {
+    width: 85px !important;
+    height: 85px !important;
+    object-fit: contain !important;
+}
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+    .unified-header .unified-brand img {
+        width: 75px !important;
+        height: 75px !important;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 768px) {
+    .unified-header .unified-brand img {
+        width: 65px !important;
+        height: 65px !important;
+    }
+}
+
+/* SMALL MOBILE PHONES */
+
+@media (max-width: 380px) {
+    .unified-header .unified-brand img {
+        width: 55px !important;
+        height: 55px !important;
+    }
+}
