@@ -1798,3 +1798,17 @@ body.gs-unified .gs-culture-card img {
 .gs-culture-track::-webkit-scrollbar-thumb {
     background: #555 !important;
 }
+
+
+/* HIDE CAMPAIGN GALLERY SCROLLBAR */
+
+body.gs-unified #gsCultureTrack {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+body.gs-unified #gsCultureTrack::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
