@@ -724,6 +724,215 @@
       }
     }
 
+
+/* GLOBALSTEPPER CLASSIFIED EXPERIENCE */
+
+.gs-classified {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 580px;
+    padding: 90px 20px;
+    overflow: hidden;
+    background: #080808;
+    color: #ffffff;
+    text-align: center;
+}
+
+.gs-classified-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+    background-size: 45px 45px;
+    pointer-events: none;
+}
+
+.gs-classified-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: -1;
+    background: linear-gradient(
+        transparent,
+        rgba(255,255,255,.06),
+        transparent
+    );
+    animation: gsClassifiedScan 7s linear infinite;
+    pointer-events: none;
+}
+
+.gs-classified-content {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.gs-classified-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #333;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.gs-classified-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff3030;
+    box-shadow: 0 0 15px #ff3030;
+    animation: gsClassifiedPulse 2s infinite;
+}
+
+.gs-classified-reference {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.gs-classified h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(65px, 13vw, 165px);
+    font-weight: 900;
+    line-height: .82;
+    letter-spacing: -2px;
+    margin: 0 0 35px;
+    color: #fff;
+    background: linear-gradient(
+        180deg,
+        #ffffff 10%,
+        #aaaaaa 45%,
+        #ffffff 65%,
+        #777777 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gs-classified-divider {
+    width: 70px;
+    height: 2px;
+    background: #777;
+    margin: 30px auto;
+}
+
+.gs-classified h3 {
+    color: #fff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.gs-classified-description {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px auto 30px;
+}
+
+.gs-classified-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 19px 30px;
+    border: 1px solid #fff;
+    background: #fff;
+    color: #000 !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.gs-classified-button:hover {
+    background: transparent;
+    color: #fff !important;
+    box-shadow: 0 0 25px rgba(255,255,255,.15);
+}
+
+.gs-classified-bottom {
+    margin-top: 40px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@keyframes gsClassifiedScan {
+    from {
+        transform: translateY(-100px);
+    }
+    to {
+        transform: translateY(850px);
+    }
+}
+
+@keyframes gsClassifiedPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .3;
+    }
+}
+
+@media (max-width: 768px) {
+    .gs-classified {
+        min-height: 500px;
+        padding: 65px 15px;
+    }
+
+    .gs-classified h2 {
+        font-size: clamp(54px, 14vw, 100px);
+    }
+
+    .gs-classified-reference {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .gs-classified-button {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .gs-classified-bottom {
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-classified-scan,
+    .gs-classified-status span {
+        animation: none;
+    }
+}
+
+    
   </style>
 
   <link rel="stylesheet" href="css/unified.css?v=6">
@@ -894,6 +1103,51 @@
 
     </section>
 
+
+<!-- GLOBALSTEPPER CLASSIFIED COLLECTION -->
+
+<section class="gs-classified">
+
+    <div class="gs-classified-grid"></div>
+    <div class="gs-classified-scan"></div>
+
+    <div class="gs-classified-content">
+
+        <div class="gs-classified-status">
+            <span></span>
+            TRANSMISSION ACTIVE
+        </div>
+
+        <p class="gs-classified-reference">
+            GLOBALSTEPPER / FILE 005
+        </p>
+
+        <h2>ACCESS<br>RESTRICTED.</h2>
+
+        <div class="gs-classified-divider"></div>
+
+        <h3>THE NEXT CHAPTER IS CLASSIFIED.</h3>
+
+        <p class="gs-classified-description">
+            Something bigger is coming.
+            Not everyone will see it first.
+        </p>
+
+        <a href="#newsletter-heading"
+           class="gs-classified-button">
+            REQUEST EARLY ACCESS ↗
+        </a>
+
+        <p class="gs-classified-bottom">
+            EST. 2022 — GLOBAL NOT LOCAL
+        </p>
+
+    </div>
+
+</section>
+
+
+    
     <!-- GLOBALSTEPPER INVENTORY -->
 
     <section
