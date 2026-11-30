@@ -1650,6 +1650,118 @@ body.gs-unified .gs-standard-card p {
     }
 
 }
+
+    /* GLOBALSTEPPER RELAUNCH COUNTDOWN */
+
+#gs-countdown {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+#gs-countdown .gs-countdown-label {
+    color: #aaaaaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+#gs-countdown .gs-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#gs-countdown .gs-countdown-unit {
+    position: relative;
+    padding: 22px 8px;
+    background: linear-gradient(
+        145deg,
+        #1c1c1c,
+        #080808
+    );
+    border: 1px solid #383838;
+    overflow: hidden;
+    transition: border-color .3s ease;
+}
+
+#gs-countdown .gs-countdown-unit:hover {
+    border-color: #aaaaaa;
+}
+
+#gs-countdown .gs-countdown-unit strong {
+    display: block;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(38px, 6vw, 85px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #eeeeee,
+        #777777
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#gs-countdown .gs-countdown-unit span {
+    display: block;
+    color: #aaaaaa;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+#gsCountdownStatus {
+    color: #999999;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+}
+
+/* MOBILE COUNTDOWN */
+
+@media (max-width: 600px) {
+
+    #gs-countdown {
+        max-width: 100%;
+        margin: 30px auto;
+    }
+
+    #gs-countdown .gs-countdown-grid {
+        gap: 6px;
+    }
+
+    #gs-countdown .gs-countdown-unit {
+        padding: 16px 4px;
+    }
+
+    #gs-countdown .gs-countdown-unit strong {
+        font-size: clamp(30px, 9vw, 48px);
+    }
+
+    #gs-countdown .gs-countdown-unit span {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    #gs-countdown .gs-countdown-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #gsCountdownStatus {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+}
     
   </style>
 
@@ -1859,6 +1971,44 @@ body.gs-unified .gs-standard-card p {
           Something bigger is coming.
           Not everyone will see it first.
         </p>
+
+        <!-- GLOBALSTEPPER RELAUNCH COUNTDOWN -->
+
+<div id="gs-countdown">
+
+    <p class="gs-countdown-label">
+        OFFICIAL RELAUNCH / 01.01.2027
+    </p>
+
+    <div class="gs-countdown-grid">
+
+        <div class="gs-countdown-unit">
+            <strong id="gsDays">00</strong>
+            <span>DAYS</span>
+        </div>
+
+        <div class="gs-countdown-unit">
+            <strong id="gsHours">00</strong>
+            <span>HOURS</span>
+        </div>
+
+        <div class="gs-countdown-unit">
+            <strong id="gsMinutes">00</strong>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="gs-countdown-unit">
+            <strong id="gsSeconds">00</strong>
+            <span>SECONDS</span>
+        </div>
+
+    </div>
+
+    <p id="gsCountdownStatus">
+        THE WORLD ISN'T READY.
+    </p>
+
+</div>
 
         <a
           href="#newsletter-heading"
@@ -4439,6 +4589,79 @@ body.gs-unified .gs-standard-card p {
             "rotateX(0deg) rotateY(0deg)";
 
     });
+
+})();
+
+</script>
+
+  <script>
+
+/* GLOBALSTEPPER LIVE RELAUNCH COUNTDOWN */
+
+(function () {
+
+    const launchDate = new Date(
+        "2027-01-01T00:00:00Z"
+    ).getTime();
+
+    const days = document.getElementById("gsDays");
+    const hours = document.getElementById("gsHours");
+    const minutes = document.getElementById("gsMinutes");
+    const seconds = document.getElementById("gsSeconds");
+    const status = document.getElementById("gsCountdownStatus");
+
+    if (!days || !hours || !minutes || !seconds || !status) {
+        return;
+    }
+
+    let countdownTimer;
+
+    function updateCountdown() {
+
+        const remaining = launchDate - Date.now();
+
+        if (remaining <= 0) {
+
+            days.textContent = "00";
+            hours.textContent = "00";
+            minutes.textContent = "00";
+            seconds.textContent = "00";
+
+            status.textContent =
+                "THE WAIT IS OVER.";
+
+            clearInterval(countdownTimer);
+
+            return;
+
+        }
+
+        const d = Math.floor(
+            remaining / 86400000
+        );
+
+        const h = Math.floor(
+            (remaining % 86400000) / 3600000
+        );
+
+        const m = Math.floor(
+            (remaining % 3600000) / 60000
+        );
+
+        const s = Math.floor(
+            (remaining % 60000) / 1000
+        );
+
+        days.textContent = String(d).padStart(2, "0");
+        hours.textContent = String(h).padStart(2, "0");
+        minutes.textContent = String(m).padStart(2, "0");
+        seconds.textContent = String(s).padStart(2, "0");
+
+    }
+
+    countdownTimer = setInterval(updateCountdown, 1000);
+
+    updateCountdown();
 
 })();
 
