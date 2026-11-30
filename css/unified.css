@@ -1465,3 +1465,25 @@ body.gs-unified video {
     }
 
 }
+/* REMOVE PRODUCT IMAGE BORDERS */
+
+body.gs-unified .gs-shared-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+/* REMOVE QUICK VIEW IMAGE BORDERS */
+
+#gsQuickViewModal #gsModalImage,
+body.gs-unified .gs-modal-image,
+body.gs-unified .modal-image,
+body.gs-unified #gsWishlistModalImage {
+    object-fit: cover !important;
+    object-position: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
