@@ -1296,3 +1296,8 @@ body.gs-unified video {
     }
 
 }
+/* REMOVE BRAND TEXT FROM NAVIGATION */
+
+.unified-header .unified-brand span {
+    display: none !important;
+}
