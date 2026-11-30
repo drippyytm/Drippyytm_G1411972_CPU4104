@@ -1487,3 +1487,8 @@ body.gs-unified #gsWishlistModalImage {
     margin: 0 !important;
     border: none !important;
 }
+/* REMOVE GLOBAL NOT LOCAL BRAND STATEMENT */
+
+.gs-universal-statement {
+    display: none !important;
+}
