@@ -3022,7 +3022,7 @@ body.gs-unified .gs-culture-card img {
 
   </script>
 
-  <script>
+ <script>
 (function () {
 
     const canvas = document.getElementById("gsWorldCanvas");
@@ -3033,46 +3033,90 @@ body.gs-unified .gs-culture-card img {
 
     if (!ctx) return;
 
+    const pauseButton = document.getElementById("gsWorldPause");
+    const leftButton = document.getElementById("gsWorldLeft");
+    const rightButton = document.getElementById("gsWorldRight");
+
     let rotation = 0;
     let dragging = false;
     let previousX = 0;
+    let previousTime = 0;
+    let visible = true;
+    let continents = [];
 
     let paused = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let visible = true;
-
-    const pauseButton =
-        document.getElementById("gsWorldPause");
-
-    const leftButton =
-        document.getElementById("gsWorldLeft");
-
-    const rightButton =
-        document.getElementById("gsWorldRight");
-
-    pauseButton.textContent = paused ? "PLAY" : "PAUSE";
-
     const radians = Math.PI / 180;
 
-    function project(lat, lon, radius) {
+    canvas.setAttribute(
+        "aria-label",
+        "Interactive chrome Earth with London marked"
+    );
 
-        const latitude = lat * radians;
+    /* LOAD WORLD GEOGRAPHY */
+
+    fetch(
+        "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_land.geojson"
+    )
+    .then(response => {
+        if (!response.ok) throw new Error("Map unavailable");
+        return response.json();
+    })
+    .then(data => {
+
+        data.features.forEach(feature => {
+
+            const geometry = feature.geometry;
+
+            if (geometry.type === "Polygon") {
+
+                continents.push(geometry.coordinates[0]);
+
+            }
+
+            if (geometry.type === "MultiPolygon") {
+
+                geometry.coordinates.forEach(polygon => {
+
+                    continents.push(polygon[0]);
+
+                });
+
+            }
+
+        });
+
+        drawGlobe();
+
+    })
+    .catch(error => {
+
+        console.warn("GLOBALSTEPPER map:", error);
+
+        drawGlobe();
+
+    });
+
+    /* 3D PROJECTION */
+
+    function project(lon, lat, radius) {
+
         const longitude = lon * radians + rotation;
+        const latitude = lat * radians;
 
-        const x =
-            radius * Math.cos(latitude) *
-            Math.sin(longitude);
+        return {
 
-        const y =
-            -radius * Math.sin(latitude);
+            x: radius * Math.cos(latitude) *
+                Math.sin(longitude),
 
-        const z =
-            radius * Math.cos(latitude) *
-            Math.cos(longitude);
+            y: -radius * Math.sin(latitude),
 
-        return { x, y, z };
+            z: Math.cos(latitude) *
+                Math.cos(longitude)
+
+        };
 
     }
 
@@ -3082,7 +3126,7 @@ body.gs-unified .gs-culture-card img {
 
         let started = false;
 
-        points.forEach(function (point) {
+        points.forEach(point => {
 
             const p = project(
                 point[0],
@@ -3115,61 +3159,141 @@ body.gs-unified .gs-culture-card img {
 
     }
 
-    function drawGlobe() {
+    /* CHROME ORBITAL RINGS */
 
-        const size = canvas.width;
-        const center = size / 2;
-        const radius = size * .40;
-
-        ctx.clearRect(0, 0, size, size);
+    function drawRing(radius, front) {
 
         ctx.save();
 
-        ctx.translate(center, center);
+        ctx.rotate(-0.35);
+
+        ctx.strokeStyle = front
+            ? "rgba(230,230,230,.85)"
+            : "rgba(150,150,150,.25)";
+
+        ctx.lineWidth = front ? 1.6 : 1;
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            0,
+            0,
+            radius * 1.22,
+            radius * .32,
+            0,
+            front ? 0 : Math.PI,
+            front ? Math.PI : Math.PI * 2
+        );
+
+        ctx.stroke();
+
+        ctx.restore();
+
+    }
+
+    /* DRAW CHROME EARTH */
+
+    function drawGlobe() {
+
+        const size = canvas.clientWidth;
+
+        if (!size) return;
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        const resolution = Math.round(size * dpr);
+
+        if (
+            canvas.width !== resolution ||
+            canvas.height !== resolution
+        ) {
+
+            canvas.width = resolution;
+            canvas.height = resolution;
+
+        }
+
+        ctx.setTransform(
+            dpr, 0,
+            0, dpr,
+            resolution / 2,
+            resolution / 2
+        );
+
+        ctx.clearRect(
+            -size / 2,
+            -size / 2,
+            size,
+            size
+        );
+
+        const radius = size * .37;
+
+        /* ATMOSPHERIC GLOW */
 
         const glow = ctx.createRadialGradient(
             0, 0, radius * .65,
-            0, 0, radius * 1.25
+            0, 0, radius * 1.35
         );
 
-        glow.addColorStop(0, "rgba(255,255,255,.08)");
+        glow.addColorStop(0, "rgba(255,255,255,.15)");
+        glow.addColorStop(.6, "rgba(255,255,255,.05)");
         glow.addColorStop(1, "rgba(255,255,255,0)");
 
         ctx.fillStyle = glow;
+
+        ctx.fillRect(
+            -size / 2,
+            -size / 2,
+            size,
+            size
+        );
+
+        drawRing(radius, false);
+
+        ctx.save();
 
         ctx.beginPath();
 
         ctx.arc(
             0, 0,
-            radius * 1.25,
+            radius,
             0, Math.PI * 2
         );
 
-        ctx.fill();
+        ctx.clip();
 
-        const sphere = ctx.createRadialGradient(
-            -radius * .35,
+        /* BLACK METALLIC OCEANS */
+
+        const ocean = ctx.createRadialGradient(
             -radius * .4,
-            5,
-            0, 0, radius
+            -radius * .5,
+            0,
+            0, 0,
+            radius
         );
 
-        sphere.addColorStop(0, "#444");
-        sphere.addColorStop(.5, "#171717");
-        sphere.addColorStop(1, "#050505");
+        ocean.addColorStop(0, "#555555");
+        ocean.addColorStop(.3, "#292929");
+        ocean.addColorStop(.65, "#111111");
+        ocean.addColorStop(1, "#030303");
 
-        ctx.fillStyle = sphere;
+        ctx.fillStyle = ocean;
 
-        ctx.beginPath();
+        ctx.fillRect(
+            -radius,
+            -radius,
+            radius * 2,
+            radius * 2
+        );
 
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        /* SUBTLE WORLD GRID */
 
-        ctx.fill();
-
-        ctx.strokeStyle = "#777";
-        ctx.lineWidth = 1;
-
-        /* LATITUDE LINES */
+        ctx.strokeStyle = "rgba(255,255,255,.12)";
+        ctx.lineWidth = .6;
 
         for (let lat = -75; lat <= 75; lat += 15) {
 
@@ -3177,15 +3301,13 @@ body.gs-unified .gs-culture-card img {
 
             for (let lon = -180; lon <= 180; lon += 2) {
 
-                points.push([lat, lon]);
+                points.push([lon, lat]);
 
             }
 
             drawLine(points, radius);
 
         }
-
-        /* LONGITUDE LINES */
 
         for (let lon = -180; lon < 180; lon += 15) {
 
@@ -3193,7 +3315,7 @@ body.gs-unified .gs-culture-card img {
 
             for (let lat = -90; lat <= 90; lat += 2) {
 
-                points.push([lat, lon]);
+                points.push([lon, lat]);
 
             }
 
@@ -3201,39 +3323,61 @@ body.gs-unified .gs-culture-card img {
 
         }
 
-        /* CHROME OUTLINE */
+        /* SILVER CONTINENT OUTLINES */
 
         const chrome = ctx.createLinearGradient(
-            -radius, -radius,
-            radius, radius
+            -radius,
+            -radius,
+            radius,
+            radius
         );
 
         chrome.addColorStop(0, "#ffffff");
-        chrome.addColorStop(.3, "#777777");
-        chrome.addColorStop(.6, "#eeeeee");
-        chrome.addColorStop(1, "#444444");
+        chrome.addColorStop(.25, "#bcbcbc");
+        chrome.addColorStop(.45, "#666666");
+        chrome.addColorStop(.65, "#eeeeee");
+        chrome.addColorStop(1, "#777777");
 
         ctx.strokeStyle = chrome;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 1.4;
+
+        continents.forEach(continent => {
+
+            drawLine(continent, radius);
+
+        });
+
+        ctx.restore();
+
+        /* METALLIC EARTH OUTLINE */
+
+        ctx.strokeStyle = chrome;
+        ctx.lineWidth = 2.2;
 
         ctx.beginPath();
 
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.arc(
+            0, 0,
+            radius,
+            0, Math.PI * 2
+        );
 
         ctx.stroke();
+
+        drawRing(radius, true);
 
         /* LONDON LOCATION */
 
         const london = project(
-            51.5074,
             -0.1278,
+            51.5074,
             radius
         );
 
         if (london.z > 0) {
 
             ctx.shadowColor = "#ffffff";
-            ctx.shadowBlur = 18;
+            ctx.shadowBlur = 20;
 
             ctx.fillStyle = "#ffffff";
 
@@ -3242,7 +3386,7 @@ body.gs-unified .gs-culture-card img {
             ctx.arc(
                 london.x,
                 london.y,
-                5,
+                4,
                 0,
                 Math.PI * 2
             );
@@ -3259,15 +3403,14 @@ body.gs-unified .gs-culture-card img {
             ctx.arc(
                 london.x,
                 london.y,
-                12,
+                10,
                 0,
                 Math.PI * 2
             );
 
             ctx.stroke();
 
-            ctx.font = "700 12px Arial";
-            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 11px Arial";
 
             ctx.textAlign = london.x > 0
                 ? "right"
@@ -3275,17 +3418,15 @@ body.gs-unified .gs-culture-card img {
 
             ctx.fillText(
                 "LONDON",
-                london.x + (london.x > 0 ? -18 : 18),
-                london.y - 15
+                london.x + (london.x > 0 ? -16 : 16),
+                london.y - 14
             );
 
         }
 
-        ctx.restore();
-
     }
 
-    let previousTime = 0;
+    /* AUTOMATIC ROTATION */
 
     function animate(time) {
 
@@ -3295,13 +3436,14 @@ body.gs-unified .gs-culture-card img {
 
         previousTime = time;
 
-        if (visible && !document.hidden) {
+        if (
+            visible &&
+            !document.hidden &&
+            !paused &&
+            !dragging
+        ) {
 
-            if (!paused && !dragging) {
-
-                rotation += elapsed * .0003;
-
-            }
+            rotation += elapsed * .00025;
 
             drawGlobe();
 
@@ -3311,33 +3453,30 @@ body.gs-unified .gs-culture-card img {
 
     }
 
-    canvas.addEventListener(
-        "pointerdown",
-        function (event) {
+    /* DRAG CONTROLS */
 
-            dragging = true;
-            previousX = event.clientX;
+    canvas.addEventListener("pointerdown", event => {
 
-            canvas.setPointerCapture(event.pointerId);
+        dragging = true;
 
-        }
-    );
+        previousX = event.clientX;
 
-    canvas.addEventListener(
-        "pointermove",
-        function (event) {
+        canvas.setPointerCapture(event.pointerId);
 
-            if (!dragging) return;
+    });
 
-            rotation +=
-                (event.clientX - previousX) * .008;
+    canvas.addEventListener("pointermove", event => {
 
-            previousX = event.clientX;
+        if (!dragging) return;
 
-            drawGlobe();
+        rotation +=
+            (event.clientX - previousX) * .008;
 
-        }
-    );
+        previousX = event.clientX;
+
+        drawGlobe();
+
+    });
 
     function stopDragging() {
 
@@ -3345,57 +3484,84 @@ body.gs-unified .gs-culture-card img {
 
     }
 
-    canvas.addEventListener(
-        "pointerup",
-        stopDragging
-    );
+    canvas.addEventListener("pointerup", stopDragging);
 
-    canvas.addEventListener(
-        "pointercancel",
-        stopDragging
-    );
+    canvas.addEventListener("pointercancel", stopDragging);
 
     canvas.addEventListener(
         "lostpointercapture",
         stopDragging
     );
 
-    pauseButton.addEventListener("click", function () {
+    /* PLAY AND PAUSE */
 
-        paused = !paused;
+    function updatePauseButton() {
 
         pauseButton.textContent =
             paused ? "PLAY" : "PAUSE";
 
+        pauseButton.setAttribute(
+            "aria-pressed",
+            String(paused)
+        );
+
+    }
+
+    pauseButton.addEventListener("click", () => {
+
+        paused = !paused;
+
+        updatePauseButton();
+
     });
 
-    leftButton.addEventListener("click", function () {
+    leftButton.addEventListener("click", () => {
 
         rotation -= .4;
+
         drawGlobe();
 
     });
 
-    rightButton.addEventListener("click", function () {
+    rightButton.addEventListener("click", () => {
 
         rotation += .4;
+
         drawGlobe();
 
     });
+
+    /* PERFORMANCE OPTIMISATION */
 
     if ("IntersectionObserver" in window) {
 
-        const observer = new IntersectionObserver(
-            function (entries) {
+        const observer = new IntersectionObserver(entries => {
 
-                visible = entries[0].isIntersecting;
+            visible = entries[0].isIntersecting;
 
-            }
-        );
+            if (visible) drawGlobe();
+
+        });
 
         observer.observe(canvas);
 
     }
+
+    /* RESPONSIVE RETINA DISPLAY */
+
+    if ("ResizeObserver" in window) {
+
+        const resizeObserver = new ResizeObserver(drawGlobe);
+
+        resizeObserver.observe(canvas);
+
+    } else {
+
+        window.addEventListener("resize", drawGlobe);
+
+    }
+
+    updatePauseButton();
 
     drawGlobe();
 
