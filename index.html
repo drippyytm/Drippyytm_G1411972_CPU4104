@@ -2258,6 +2258,117 @@ body.gs-unified .gs-culture-card img {
 
     </section>
 
+    <!-- GLOBALSTEPPER VIP EXPERIENCE -->
+
+<section id="gs-vip">
+
+    <div class="gs-vip-inner">
+
+        <div class="gs-vip-visual">
+
+            <div class="gs-vip-card">
+
+                <div class="gs-vip-shine"></div>
+
+                <div class="gs-vip-card-top">
+
+                    <span>GLOBALSTEPPER</span>
+
+                    <img
+                        src="media/images/logo.png"
+                        alt="GLOBALSTEPPER"
+                    >
+
+                </div>
+
+                <div class="gs-vip-card-center">
+
+                    <span>PRIVATE MEMBERSHIP</span>
+
+                    <h3>VIP ACCESS.</h3>
+
+                    <p>GLOBAL NOT LOCAL.</p>
+
+                </div>
+
+                <div class="gs-vip-card-bottom">
+
+                    <div>
+                        <small>MEMBERSHIP</small>
+                        <strong>EXCLUSIVE ACCESS</strong>
+                    </div>
+
+                    <div>
+                        <small>ESTABLISHED</small>
+                        <strong>2022</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="gs-vip-card-caption">
+                GLOBALSTEPPER / MEMBERSHIP CONCEPT
+            </p>
+
+        </div>
+
+        <div class="gs-vip-content">
+
+            <span class="gs-vip-label">
+                GLOBALSTEPPER / PRIVATE ACCESS
+            </span>
+
+            <h2>NOT FOR<br>EVERYONE.</h2>
+
+            <p class="gs-vip-description">
+                More than clothing. More than a brand.
+                Become part of the movement and be first
+                to discover what comes next.
+            </p>
+
+            <div class="gs-vip-benefits">
+
+                <div>
+                    <span>01</span>
+                    EARLY ACCESS
+                </div>
+
+                <div>
+                    <span>02</span>
+                    EXCLUSIVE RELEASES
+                </div>
+
+                <div>
+                    <span>03</span>
+                    PRIVATE COLLECTIONS
+                </div>
+
+                <div>
+                    <span>04</span>
+                    MEMBERS-ONLY UPDATES
+                </div>
+
+            </div>
+
+            <a
+                href="#newsletter-heading"
+                class="gs-vip-button"
+            >
+                REQUEST VIP ACCESS
+                <span>↗</span>
+            </a>
+
+            <p class="gs-vip-note">
+                THE NEXT CHAPTER STARTS HERE.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
 
     <!-- GLOBALSTEPPER NEWSLETTER -->
 
@@ -3568,6 +3679,390 @@ body.gs-unified .gs-culture-card img {
     requestAnimationFrame(animate);
 
 })();
+</script>
+
+  <style>
+
+/* GLOBALSTEPPER VIP EXPERIENCE */
+
+#gs-vip {
+    position: relative;
+    overflow: hidden;
+    background: #080808;
+    color: #ffffff;
+    padding: 110px 5%;
+    border-top: 1px solid #252525;
+}
+
+#gs-vip * {
+    box-sizing: border-box;
+}
+
+#gs-vip .gs-vip-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+#gs-vip .gs-vip-visual {
+    perspective: 1200px;
+    width: 100%;
+}
+
+/* METALLIC MEMBERSHIP CARD */
+
+#gs-vip .gs-vip-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 1.586 / 1;
+    padding: 6%;
+    border-radius: 20px;
+    border: 1px solid #777;
+    background: linear-gradient(
+        135deg,
+        #080808 0%,
+        #303030 25%,
+        #101010 50%,
+        #353535 75%,
+        #080808 100%
+    );
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.7),
+        inset 0 1px 2px rgba(255,255,255,.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .2s ease-out;
+    transform-style: preserve-3d;
+}
+
+#gs-vip .gs-vip-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .12;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        #ffffff 3px
+    );
+    pointer-events: none;
+}
+
+/* ANIMATED CHROME SHINE */
+
+#gs-vip .gs-vip-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255,255,255,.13) 45%,
+        rgba(255,255,255,.3) 50%,
+        transparent 65%
+    );
+    transform: translateX(-150%);
+    animation: gsVipShine 6s infinite;
+}
+
+@keyframes gsVipShine {
+
+    0%, 20% {
+        transform: translateX(-150%);
+    }
+
+    65%, 100% {
+        transform: translateX(150%);
+    }
+
+}
+
+/* CARD CONTENT */
+
+#gs-vip .gs-vip-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#gs-vip .gs-vip-card-top span {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(14px, 2vw, 26px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #eeeeee;
+}
+
+#gs-vip .gs-vip-card-top img {
+    width: 15% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    filter: grayscale(1) brightness(1.5);
+}
+
+#gs-vip .gs-vip-card-center span {
+    font-size: clamp(7px, 1vw, 11px);
+    letter-spacing: 3px;
+    color: #aaaaaa;
+}
+
+#gs-vip .gs-vip-card-center h3 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(38px, 5vw, 85px);
+    font-weight: 900;
+    line-height: 1;
+    margin: 8px 0;
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #999999,
+        #eeeeee
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#gs-vip .gs-vip-card-center p {
+    font-size: clamp(7px, 1vw, 11px);
+    letter-spacing: 3px;
+    color: #bbbbbb;
+    margin: 0;
+}
+
+#gs-vip .gs-vip-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#gs-vip .gs-vip-card-bottom small {
+    display: block;
+    color: #888888;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+#gs-vip .gs-vip-card-bottom strong {
+    display: block;
+    font-size: clamp(9px, 1vw, 13px);
+    letter-spacing: 2px;
+    color: #eeeeee;
+}
+
+#gs-vip .gs-vip-card-caption {
+    text-align: center;
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+/* VIP INFORMATION */
+
+#gs-vip .gs-vip-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #999999;
+}
+
+#gs-vip .gs-vip-content h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(65px, 8vw, 120px);
+    font-weight: 900;
+    line-height: .85;
+    color: #ffffff !important;
+    margin: 25px 0;
+}
+
+#gs-vip .gs-vip-description {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 450px;
+}
+
+#gs-vip .gs-vip-benefits {
+    margin: 30px 0;
+}
+
+#gs-vip .gs-vip-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #292929;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #eeeeee;
+}
+
+#gs-vip .gs-vip-benefits span {
+    color: #777777;
+    font-size: 10px;
+}
+
+/* VIP ACCESS BUTTON */
+
+#gs-vip .gs-vip-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    color: #000000 !important;
+    padding: 20px 25px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-decoration: none !important;
+    border: 1px solid #ffffff;
+    transition: .3s ease;
+}
+
+#gs-vip .gs-vip-button:hover {
+    background: #080808;
+    color: #ffffff !important;
+}
+
+#gs-vip .gs-vip-note {
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+    #gs-vip {
+        padding: 75px 6%;
+    }
+
+    #gs-vip .gs-vip-inner {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    #gs-vip .gs-vip-visual {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    #gs-vip .gs-vip-content h2 {
+        font-size: clamp(65px, 13vw, 100px);
+    }
+
+    #gs-vip .gs-vip-card-center h3 {
+        font-size: clamp(40px, 10vw, 80px);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #gs-vip {
+        padding: 60px 5%;
+    }
+
+    #gs-vip .gs-vip-card {
+        border-radius: 12px;
+    }
+
+    #gs-vip .gs-vip-card-bottom small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    #gs-vip .gs-vip-card-bottom strong {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #gs-vip .gs-vip-card-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    #gs-vip .gs-vip-button {
+        font-size: 17px;
+        padding: 18px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #gs-vip .gs-vip-shine {
+        animation: none;
+    }
+
+    #gs-vip .gs-vip-card {
+        transition: none;
+        transform: none !important;
+    }
+
+}
+
+</style>
+
+<script>
+
+(function () {
+
+    const card = document.querySelector(
+        "#gs-vip .gs-vip-card"
+    );
+
+    if (!card) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    card.addEventListener("pointermove", function (event) {
+
+        if (event.pointerType !== "mouse") return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x =
+            (event.clientX - rect.left) / rect.width;
+
+        const y =
+            (event.clientY - rect.top) / rect.height;
+
+        const rotateX = (0.5 - y) * 18;
+        const rotateY = (x - 0.5) * 18;
+
+        card.style.transform =
+            "rotateX(" + rotateX + "deg) " +
+            "rotateY(" + rotateY + "deg)";
+
+    });
+
+    card.addEventListener("pointerleave", function () {
+
+        card.style.transform =
+            "rotateX(0deg) rotateY(0deg)";
+
+    });
+
+})();
+
 </script>
 
 </body>
