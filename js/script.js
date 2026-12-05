@@ -3213,20 +3213,14 @@ window.Globalstepper = {
 ========================================== */
 
 /* ==========================================
-   GLOBALSTEPPER CINEMATIC PAGE TRANSITIONS
+   GLOBALSTEPPER MINIMAL PAGE TRANSITION
 ========================================== */
 
 (function () {
 
-    "use strict";
-
-    function initialisePageTransitions() {
+    function initialiseMinimalTransition() {
 
         if (!document.body.classList.contains("gs-unified")) {
-            return;
-        }
-
-        if (document.getElementById("gs-page-transition")) {
             return;
         }
 
@@ -3234,9 +3228,9 @@ window.Globalstepper = {
             "(prefers-reduced-motion: reduce)"
         );
 
-        if (reducedMotion.matches) {
-            return;
-        }
+        if (reducedMotion.matches) return;
+
+        if (document.getElementById("gs-page-transition")) return;
 
         const transition = document.createElement("div");
 
@@ -3245,29 +3239,11 @@ window.Globalstepper = {
         transition.setAttribute("aria-hidden", "true");
 
         transition.innerHTML = `
-
-            <div class="gs-transition-content">
-
-                <img
-                    src="media/images/globalstepper-loader.png"
-                    class="gs-transition-logo"
-                    alt=""
-                >
-
-                <p class="gs-transition-slogan">
-                    GLOBAL NOT LOCAL.
-                </p>
-
-                <div class="gs-transition-progress">
-                    <span></span>
-                </div>
-
-                <p class="gs-transition-reference">
-                    ESTABLISHED IN 2022
-                </p>
-
-            </div>
-
+            <img
+                src="media/images/globalstepper-loader.png"
+                class="gs-transition-logo"
+                alt=""
+            >
         `;
 
         document.body.appendChild(transition);
@@ -3289,86 +3265,53 @@ window.Globalstepper = {
             if (
                 event.defaultPrevented ||
                 event.button !== 0 ||
-                event.ctrlKey ||
                 event.metaKey ||
+                event.ctrlKey ||
                 event.shiftKey ||
                 event.altKey ||
                 reducedMotion.matches
-            ) {
-                return;
-            }
+            ) return;
 
-            if (!(event.target instanceof Element)) {
-                return;
-            }
+            if (!(event.target instanceof Element)) return;
 
             const link = event.target.closest("a[href]");
 
-            if (!link) {
-                return;
-            }
+            if (!link) return;
 
             if (
                 link.hasAttribute("download") ||
                 (link.target && link.target !== "_self")
-            ) {
-                return;
-            }
+            ) return;
 
             const href = link.getAttribute("href");
 
-            if (!href || href.startsWith("#")) {
-                return;
-            }
+            if (!href || href.startsWith("#")) return;
 
             const destination = new URL(
                 link.href,
                 window.location.href
             );
 
-            if (destination.origin !== window.location.origin) {
-                return;
-            }
+            if (
+                destination.origin !== window.location.origin
+            ) return;
 
             const pageName =
                 destination.pathname.split("/").pop()
                 || "index.html";
 
-            if (!allowedPages.has(pageName)) {
-                return;
-            }
+            if (!allowedPages.has(pageName)) return;
 
             if (
-                destination.pathname === window.location.pathname &&
-                destination.search === window.location.search
-            ) {
-                return;
-            }
+                destination.pathname === location.pathname &&
+                destination.search === location.search
+            ) return;
 
             event.preventDefault();
 
-            if (navigating) {
-                return;
-            }
+            if (navigating) return;
 
             navigating = true;
-
-            try {
-
-                sessionStorage.setItem(
-                    "gs-page-transition-next",
-                    "1"
-                );
-
-            } catch (error) {
-
-                /* Navigation still works without storage. */
-
-            }
-
-            transition.classList.remove(
-                "gs-transition-exit"
-            );
 
             transition.classList.add(
                 "gs-transition-active"
@@ -3378,91 +3321,17 @@ window.Globalstepper = {
 
                 window.location.assign(destination.href);
 
-            }, 450);
+            }, 180);
 
         });
 
-        /* ENTRANCE ANIMATION */
+        window.addEventListener("pageshow", function () {
 
-        let arriving = false;
+            navigating = false;
 
-        try {
-
-            arriving = sessionStorage.getItem(
-                "gs-page-transition-next"
-            ) === "1";
-
-            sessionStorage.removeItem(
-                "gs-page-transition-next"
-            );
-
-        } catch (error) {
-
-            arriving = false;
-
-        }
-
-       const existingLoader = document.querySelector(
-    "#gs-intro, #loader, #page-loader, " +
-    "#globalstepper-loader, .gs-loader, .loading-screen"
-);
-       
-        const loaderVisible = existingLoader &&
-            !existingLoader.hidden &&
-            getComputedStyle(existingLoader).display !== "none" &&
-            getComputedStyle(existingLoader).visibility !== "hidden" &&
-            getComputedStyle(existingLoader).opacity !== "0";
-
-        if (arriving && !loaderVisible) {
-
-            transition.style.transition = "none";
-
-            transition.classList.add(
+            transition.classList.remove(
                 "gs-transition-active"
             );
-
-            requestAnimationFrame(function () {
-
-                requestAnimationFrame(function () {
-
-                    transition.style.transition = "";
-
-                    transition.classList.remove(
-                        "gs-transition-active"
-                    );
-
-                    transition.classList.add(
-                        "gs-transition-exit"
-                    );
-
-                    setTimeout(function () {
-
-                        transition.classList.remove(
-                            "gs-transition-exit"
-                        );
-
-                    }, 400);
-
-                });
-
-            });
-
-        }
-
-        /* RESET WHEN USING BROWSER BACK BUTTON */
-
-        window.addEventListener("pageshow", function (event) {
-
-            if (event.persisted) {
-
-                navigating = false;
-
-                transition.classList.remove(
-                    "gs-transition-active",
-                    "gs-transition-exit"
-                );
-
-            }
 
         });
 
@@ -3472,12 +3341,12 @@ window.Globalstepper = {
 
         document.addEventListener(
             "DOMContentLoaded",
-            initialisePageTransitions
+            initialiseMinimalTransition
         );
 
     } else {
 
-        initialisePageTransitions();
+        initialiseMinimalTransition();
 
     }
 
