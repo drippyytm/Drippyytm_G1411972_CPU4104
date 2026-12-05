@@ -3402,7 +3402,7 @@ window.Globalstepper = {
 
         }
 
-        const existingLoader = document.querySelector(
+       const existingLoader = document.querySelector(
     "#gs-intro, #loader, #page-loader, " +
     "#globalstepper-loader, .gs-loader, .loading-screen"
 );
