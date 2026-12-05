@@ -1812,3 +1812,145 @@ body.gs-unified #gsCultureTrack::-webkit-scrollbar {
     width: 0 !important;
     height: 0 !important;
 }
+
+/* ==========================================
+   GLOBALSTEPPER CINEMATIC PAGE TRANSITIONS
+========================================== */
+
+#gs-page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    background: #050505;
+    color: #ffffff;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(101%);
+    transition:
+        transform 0.35s cubic-bezier(.76, 0, .24, 1),
+        visibility 0s linear 0.35s;
+}
+
+#gs-page-transition.gs-transition-active {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+        transform 0.35s cubic-bezier(.76, 0, .24, 1);
+}
+
+#gs-page-transition.gs-transition-exit {
+    visibility: visible;
+    transform: translateY(-101%);
+    pointer-events: none;
+}
+
+.gs-transition-content {
+    width: 85%;
+    max-width: 420px;
+    text-align: center;
+}
+
+#gs-page-transition .gs-transition-logo {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 180px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
+
+.gs-transition-slogan {
+    color: #aaaaaa;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin: 20px 0;
+}
+
+.gs-transition-progress {
+    position: relative;
+    width: 180px;
+    height: 2px;
+    margin: 25px auto;
+    background: #292929;
+    overflow: hidden;
+}
+
+.gs-transition-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #555555,
+        #ffffff,
+        #aaaaaa
+    );
+}
+
+.gs-transition-active .gs-transition-progress span {
+    animation: gsTransitionProgress 0.4s ease forwards;
+}
+
+.gs-transition-active .gs-transition-logo {
+    animation: gsTransitionLogo 0.4s ease both;
+}
+
+.gs-transition-reference {
+    color: #777777;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@keyframes gsTransitionProgress {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes gsTransitionLogo {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+
+    #gs-page-transition .gs-transition-logo {
+        max-width: 240px;
+    }
+
+    .gs-transition-slogan {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .gs-transition-progress {
+        width: 140px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #gs-page-transition {
+        display: none !important;
+    }
+
+}
