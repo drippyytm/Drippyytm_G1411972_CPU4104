@@ -3403,10 +3403,10 @@ window.Globalstepper = {
         }
 
         const existingLoader = document.querySelector(
-            "#loader, #page-loader, " +
-            "#globalstepper-loader, .gs-loader, .loading-screen"
-        );
-
+    "#gs-intro, #loader, #page-loader, " +
+    "#globalstepper-loader, .gs-loader, .loading-screen"
+);
+       
         const loaderVisible = existingLoader &&
             !existingLoader.hidden &&
             getComputedStyle(existingLoader).display !== "none" &&
