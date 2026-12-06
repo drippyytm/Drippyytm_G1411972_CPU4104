@@ -2707,6 +2707,12 @@ function initialiseNewsletter() {
             return;
         }
 
+        // Brevo manages its own validation, consent and submission.
+        if (form.id === "sib-form" || form.closest(".sib-form") ||
+            /\.sibforms\.com$/i.test(new URL(form.action, document.baseURI).hostname)) {
+            return;
+        }
+
         const emailInput = form.querySelector(
 
             'input[type="email"], ' +
@@ -3211,143 +3217,3 @@ window.Globalstepper = {
 
    END OF JAVASCRIPT
 ========================================== */
-
-/* ==========================================
-   GLOBALSTEPPER MINIMAL PAGE TRANSITION
-========================================== */
-
-(function () {
-
-    function initialiseMinimalTransition() {
-
-        if (!document.body.classList.contains("gs-unified")) {
-            return;
-        }
-
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        if (reducedMotion.matches) return;
-
-        if (document.getElementById("gs-page-transition")) return;
-
-        const transition = document.createElement("div");
-
-        transition.id = "gs-page-transition";
-
-        transition.setAttribute("aria-hidden", "true");
-
-        transition.innerHTML = `
-            <img
-                src="media/images/globalstepper-loader.png"
-                class="gs-transition-logo"
-                alt=""
-            >
-        `;
-
-        document.body.appendChild(transition);
-
-        let navigating = false;
-
-        const allowedPages = new Set([
-            "index.html",
-            "products.html",
-            "about.html",
-            "contact.html",
-            "wishlist.html",
-            "cart.html",
-            "product-details.html"
-        ]);
-
-        document.addEventListener("click", function (event) {
-
-            if (
-                event.defaultPrevented ||
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey ||
-                reducedMotion.matches
-            ) return;
-
-            if (!(event.target instanceof Element)) return;
-
-            const link = event.target.closest("a[href]");
-
-            if (!link) return;
-
-            if (
-                link.hasAttribute("download") ||
-                (link.target && link.target !== "_self")
-            ) return;
-
-            const href = link.getAttribute("href");
-
-            if (!href || href.startsWith("#")) return;
-
-            const destination = new URL(
-                link.href,
-                window.location.href
-            );
-
-            if (
-                destination.origin !== window.location.origin
-            ) return;
-
-            const pageName =
-                destination.pathname.split("/").pop()
-                || "index.html";
-
-            if (!allowedPages.has(pageName)) return;
-
-            if (
-                destination.pathname === location.pathname &&
-                destination.search === location.search
-            ) return;
-
-            event.preventDefault();
-
-            if (navigating) return;
-
-            navigating = true;
-
-            transition.classList.add(
-                "gs-transition-active"
-            );
-
-            setTimeout(function () {
-
-                window.location.assign(destination.href);
-
-            }, 180);
-
-        });
-
-        window.addEventListener("pageshow", function () {
-
-            navigating = false;
-
-            transition.classList.remove(
-                "gs-transition-active"
-            );
-
-        });
-
-    }
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialiseMinimalTransition
-        );
-
-    } else {
-
-        initialiseMinimalTransition();
-
-    }
-
-})();
