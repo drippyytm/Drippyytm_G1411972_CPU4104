@@ -980,7 +980,24 @@ function initialiseLoader() {
         return;
     }
 
-    const startTime = Date.now();
+    if (sessionStorage.getItem("gsLoaderShown") === "true") {
+
+    loader.style.display = "none";
+    loader.style.pointerEvents = "none";
+    loader.hidden = true;
+    loader.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("loading", "is-loading");
+
+    document.documentElement.classList.remove("loading", "is-loading");
+
+    return;
+
+}
+
+sessionStorage.setItem("gsLoaderShown", "true");
+
+const startTime = Date.now();
 
     const minimumDuration = 500;
 
