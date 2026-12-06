@@ -1813,47 +1813,11 @@ body.gs-unified #gsCultureTrack::-webkit-scrollbar {
     height: 0 !important;
 }
 
-/* ==========================================
-   GLOBALSTEPPER MINIMAL PAGE TRANSITION
-========================================== */
+/* DISABLE PAGE TRANSITION LOADING SCREEN */
 
 #gs-page-transition {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483647;
-    display: grid;
-    place-items: center;
-    background: #050505;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
-}
-
-#gs-page-transition.gs-transition-active {
-    opacity: 1;
-    visibility: visible;
-}
-
-#gs-page-transition .gs-transition-logo {
-    display: block;
-    width: 180px !important;
-    max-width: 45vw !important;
-    height: auto !important;
-    max-height: 100px !important;
-    object-fit: contain;
-    margin: 0;
-    padding: 0;
-}
-
-@media (max-width: 600px) {
-    #gs-page-transition .gs-transition-logo {
-        width: 140px !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #gs-page-transition {
-        display: none !important;
-    }
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
