@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -293,6 +292,20 @@ footer {
     }
 }
 
+
+.actions button,.actions a { min-height:48px; }
+.actions a { padding:16px 22px; border:1px solid #e9c77d; color:#e9c77d; text-decoration:none; font-size:12px; letter-spacing:2px; }
+.portal-panel { margin:28px 0; padding:24px 16px; border:1px solid #594829; background:#111; border-radius:14px; }
+.portal-panel h2 { color:#e9c77d; letter-spacing:2px; font-size:19px; }
+#countdown { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:20px auto; max-width:480px; }
+#countdown div { background:#080808; padding:12px 2px; border:1px solid #594829; }
+#countdown strong { display:block; font-size:clamp(20px,5vw,36px); color:#e9c77d; }
+#countdown small { letter-spacing:0; font-size:10px; }
+#savePreview { max-width:100%; height:auto; border-radius:12px; margin:16px auto; display:block; }
+#saveStatus { min-height:24px; font-size:13px; }
+#installHelp { text-align:left; max-width:520px; margin:15px auto; }
+#installHelp li { margin:12px 0; line-height:1.5; }
+@media(max-width:480px){ .actions button,.actions a { width:100%; } .card-wrap { margin-top:24px; } }
 </style>
 </head>
 
@@ -308,7 +321,7 @@ footer {
 
 <!-- CINEMATIC INTRODUCTION -->
 
-<section id="intro">
+<section id="intro" hidden>
 
     <small>PRIVATE NETWORK / INNER CIRCLE</small>
 
@@ -358,13 +371,13 @@ footer {
 
 <!-- VIP WELCOME EXPERIENCE -->
 
-<section id="welcome" hidden>
+<section id="welcome">
 
     <small>PRIVATE NETWORK / VIP DIVISION</small>
 
     <h1>
-        ACCESS<br>
-        GRANTED.
+        INNER<br>
+        CIRCLE.
     </h1>
 
     <p>WELCOME TO THE INNER CIRCLE.</p>
@@ -624,8 +637,8 @@ footer {
             FLIP CARD
         </button>
 
-        <button id="save">
-            SAVE CARD
+        <button id="save" disabled>
+            SAVE VIP CARD
         </button>
 
     </div>
@@ -634,6 +647,41 @@ footer {
         YOUR DIGITAL COLLECTIBLE
     </p>
 
+    <p id="saveStatus" role="status">Preparing your downloadable card...</p>
+    <div id="saveOptions" class="actions" hidden>
+        <a id="downloadCard" download="GLOBALSTEPPER-INNER-CIRCLE.png">DOWNLOAD PNG</a>
+        <button id="shareCard" hidden>SHARE / SAVE TO PHOTOS</button>
+        <button id="previewCard">VIEW IMAGE</button>
+    </div>
+    <div id="previewPanel" hidden>
+        <img id="savePreview" alt="Your gold GLOBALSTEPPER collectible card">
+        <p>On a phone, touch and hold the image to save it. On a computer, right-click and choose Save image as.</p>
+    </div>
+    <noscript><p>Enable JavaScript to flip or download your card.</p></noscript>
+    <section class="portal-panel">
+        <small>NETWORK TRANSMISSION / 001</small>
+        <h2>NEXT DROP</h2>
+        <p id="announcement">The next move is coming. Watch your inbox for the official release date.</p>
+        <div id="countdown" hidden>
+            <div><strong id="days">00</strong><small>DAYS</small></div>
+            <div><strong id="hours">00</strong><small>HOURS</small></div>
+            <div><strong id="minutes">00</strong><small>MINUTES</small></div>
+            <div><strong id="seconds">00</strong><small>SECONDS</small></div>
+        </div>
+        <p id="releaseDate" class="muted"></p>
+        <a class="cta" href="products.html">EXPLORE THE ARCHIVE</a>
+    </section>
+    <section class="portal-panel">
+        <small>KEEP THE NETWORK CLOSE</small>
+        <h2>YOUR VIP PORTAL</h2>
+        <p>Save a shortcut to return for the latest card and announcements.</p>
+        <button id="install" aria-expanded="false" aria-controls="installHelp">ADD TO HOME SCREEN</button>
+        <div id="installHelp" hidden><ul>
+            <li><b>iPhone / iPad:</b> Open in Safari, tap Share, then Add to Home Screen.</li>
+            <li><b>Android:</b> Open in Chrome, tap the menu, then Add to Home screen (or Install if offered).</li>
+            <li><b>Mac / Windows:</b> Bookmark this page using Command+D or Ctrl+D. Safari on supported Macs also offers Add to Dock.</li>
+        </ul><p>Open the shortcut while online to see updates. Menu names vary by browser.</p></div>
+    </section>
     <!-- VIP BENEFITS -->
 
     <div class="benefits">
@@ -663,7 +711,7 @@ footer {
 
     <p>
         <small>
-            This page celebrates your signup.
+            This is a public collectible portal, not proof of membership.
             Your subscription status is managed through Brevo.
         </small>
     </p>
@@ -695,10 +743,13 @@ const statusEl = document.getElementById('status');
 const bar = document.getElementById('bar');
 
 let timers = [];
+let seen = false;
+try { seen = sessionStorage.getItem('gsVipIntro') === '1'; } catch(e) {}
 
 function reveal() {
 
     timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('gsVipIntro','1'); } catch(e) {}
 
     intro.hidden = true;
 
@@ -710,12 +761,14 @@ function reveal() {
 
 document.getElementById('skip').onclick = reveal;
 
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
     reveal();
 
 } else {
 
+    intro.hidden = false;
+    welcome.hidden = true;
     bar.style.width = '25%';
 
     timers.push(
@@ -759,115 +812,60 @@ document.getElementById('flip').onclick = function() {
 
 };
 
-/* DOWNLOAD GOLD VIP CARD */
-
-document.getElementById('save').onclick = async function() {
-
-    const svg = document
-        .getElementById('front')
-        .cloneNode(true);
-
-    try {
-
-        const response = await fetch(
-            'media/images/logo.png'
-        );
-
-        if (!response.ok) {
-
-            throw Error('Logo unavailable');
-
+/* EDIT YOUR RELEASE DETAILS HERE. Leave date empty until confirmed.
+   Example format: 2027-01-01T18:00:00+00:00 */
+const release = { date: '', announcement: 'The next move is coming. Watch your inbox for the official release date.' };
+document.getElementById('announcement').textContent = release.announcement;
+const target = Date.parse(release.date);
+if (Number.isFinite(target)) {
+    document.getElementById('countdown').hidden = false;
+    document.getElementById('releaseDate').textContent = new Date(target).toLocaleString('en-GB',{timeZone:'Europe/London',timeZoneName:'short'});
+    function tick(){
+        let n = Math.max(0,Math.floor((target-Date.now())/1000));
+        for(const [id,unit] of [['days',86400],['hours',3600],['minutes',60],['seconds',1]]){
+            document.getElementById(id).textContent=String(Math.floor(n/unit)).padStart(2,'0'); n%=unit;
         }
-
-        const blob = await response.blob();
-
-        const data = await new Promise(
-            (resolve, reject) => {
-
-                const reader = new FileReader();
-
-                reader.onload = () => resolve(reader.result);
-
-                reader.onerror = reject;
-
-                reader.readAsDataURL(blob);
-
-            }
-        );
-
-        svg.querySelector('#brandGlobe')
-            .setAttribute('href', data);
-
-    } catch (error) {
-
-        alert(
-            'The brand logo could not load. Please try again on the published website.'
-        );
-
-        return;
-
+        if(Date.now()>=target) document.getElementById('releaseDate').textContent='Release time reached. Check the shop for availability.';
     }
-
-    svg.setAttribute('width', '1000');
-
-    svg.setAttribute('height', '630');
-
-    const url = URL.createObjectURL(
-
-        new Blob(
-
-            [new XMLSerializer().serializeToString(svg)],
-
-            { type: 'image/svg+xml' }
-
-        )
-
-    );
-
-    const img = new Image();
-
-    img.onload = () => {
-
-        const canvas = document.createElement('canvas');
-
-        canvas.width = 1000;
-
-        canvas.height = 630;
-
-        canvas.getContext('2d').drawImage(img, 0, 0);
-
-        URL.revokeObjectURL(url);
-
-        canvas.toBlob(blob => {
-
-            if (!blob) return;
-
-            const link = document.createElement('a');
-
-            link.href = URL.createObjectURL(blob);
-
-            link.download =
-                'GLOBALSTEPPER-INNER-CIRCLE.png';
-
-            link.click();
-
-            setTimeout(() => {
-
-                URL.revokeObjectURL(link.href);
-
-            }, 1000);
-
-        }, 'image/png');
-
-    };
-
-    img.onerror = () => URL.revokeObjectURL(url);
-
-    img.src = url;
-
+    tick(); setInterval(tick,1000);
+}
+document.getElementById('install').onclick=function(){
+    const help=document.getElementById('installHelp'); help.hidden=!help.hidden;
+    this.setAttribute('aria-expanded',String(!help.hidden));
 };
-
+/* Prepare PNG before the user taps, preserving browser user activation. */
+const save=document.getElementById('save'), info=document.getElementById('saveStatus');
+const download=document.getElementById('downloadCard'), share=document.getElementById('shareCard');
+let cardFile, cardURL;
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Image could not load'));im.src=src;});}
+async function prepareCard(){
+    const svg=document.getElementById('front').cloneNode(true);
+    const logo=svg.querySelector('#brandGlobe');
+    const response=await fetch(new URL(logo.getAttribute('href'),location.href));
+    if(!response.ok) throw new Error('Brand logo unavailable');
+    const blob=await response.blob();
+    const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});
+    logo.setAttribute('href',data);
+    logo.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',data);
+    svg.setAttribute('width','1500'); svg.setAttribute('height','945');
+    const source='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    const im=await loadImage(source);
+    const canvas=document.createElement('canvas');canvas.width=1500;canvas.height=945;
+    canvas.getContext('2d').drawImage(im,0,0,1500,945);
+    const png=await new Promise((resolve,reject)=>{if(canvas.toBlob) canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG export failed')),'image/png');else reject(new Error('PNG export unavailable'));});
+    cardURL=URL.createObjectURL(png);
+    download.href=cardURL;
+    document.getElementById('savePreview').src=cardURL;
+    try {cardFile=new File([png],'GLOBALSTEPPER-INNER-CIRCLE.png',{type:'image/png'});share.hidden=!(navigator.canShare && navigator.canShare({files:[cardFile]}));}catch(e){share.hidden=true;}
+    save.disabled=false; info.textContent='Your digital collectible is ready.';
+}
+function showPreview(){document.getElementById('previewPanel').hidden=false;document.getElementById('saveOptions').hidden=false;}
+save.onclick=function(){
+    showPreview(); download.click(); info.textContent='Download requested. If it does not save, use Share or touch and hold the image below.';
+};
+document.getElementById('previewCard').onclick=showPreview;
+share.onclick=async function(){try{await navigator.share({files:[cardFile],title:'GLOBALSTEPPER INNER CIRCLE'});}catch(e){if(e.name!=='AbortError'){showPreview();info.textContent='Sharing unavailable. Download or save the image manually.';}}};
+prepareCard().catch(()=>{info.textContent='Card export unavailable. Reload on the published website or take a screenshot of the card. The original logo must be available.';});
 </script>
-
 </body>
 </html>
