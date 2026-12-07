@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+
+<title>THE INNER CIRCLE | GLOBALSTEPPER</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080808;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at 50% 25%,
+        #ffffff12,
+        transparent 60%
+    );
+    z-index: -1;
+}
+
+header {
+    padding: 28px 16px;
+    border-bottom: 1px solid #292929;
+    letter-spacing: 4px;
+    font-weight: 900;
+}
+
+small, .muted {
+    color: #aaa;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+main {
+    max-width: 780px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 88px);
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+    margin: 22px 0;
+    color: #e9c77d;
+}
+
+p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+button, a.cta {
+    font: 700 12px Arial;
+    letter-spacing: 2px;
+    cursor: pointer;
+    padding: 16px 22px;
+    border: 1px solid #666;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+button:hover {
+    border-color: #e9c77d;
+    color: #e9c77d;
+}
+
+a.cta {
+    background: #e9c77d;
+    color: black;
+    border-color: #e9c77d;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #e9c77d;
+    outline-offset: 4px;
+}
+
+/* CINEMATIC SCANNER */
+
+.scanner {
+    width: 170px;
+    height: 170px;
+    margin: 35px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.scanner svg {
+    width: 100%;
+    height: 100%;
+    animation: spin 9s linear infinite;
+}
+
+.scanner::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e9c77d;
+    box-shadow: 0 0 20px #e9c77d;
+    animation: scan 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress {
+    height: 2px;
+    background: #333;
+    max-width: 320px;
+    margin: 24px auto;
+}
+
+.progress i {
+    display: block;
+    height: 100%;
+    background: #e9c77d;
+    box-shadow: 0 0 15px #e9c77d;
+    width: 0;
+    transition: width 0.5s;
+}
+
+/* GOLD VIP MEMBERSHIP CARD */
+
+.card-wrap {
+    perspective: 1000px;
+    max-width: 490px;
+    margin: 35px auto 18px;
+    aspect-ratio: 1.586;
+    position: relative;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #d6b15f;
+    box-shadow:
+        0 18px 65px #000,
+        0 0 32px #d4a54b30;
+}
+
+.face svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+.face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        #ffffff66 49%,
+        transparent 66%
+    );
+    transform: translateX(-110%);
+    animation: goldshine 5s ease-in-out infinite;
+}
+
+@keyframes goldshine {
+    0%, 55% {
+        transform: translateX(-110%);
+    }
+
+    85%, 100% {
+        transform: translateX(110%);
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 40px 0;
+}
+
+.benefits div {
+    border: 1px solid #333;
+    padding: 22px 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.reveal {
+    animation: reveal 0.8s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+footer {
+    padding: 30px;
+    border-top: 1px solid #333;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    header {
+        font-size: 15px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 30px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    GLOBALSTEPPER
+    <br>
+    <small>GLOBAL NOT LOCAL.</small>
+</header>
+
+<main>
+
+<!-- CINEMATIC INTRODUCTION -->
+
+<section id="intro">
+
+    <small>PRIVATE NETWORK / INNER CIRCLE</small>
+
+    <div class="scanner">
+
+        <svg viewBox="0 0 180 180"
+             fill="none"
+             stroke="#aaa">
+
+            <circle cx="90" cy="90" r="75"/>
+
+            <ellipse cx="90" cy="90"
+                     rx="35" ry="75"/>
+
+            <ellipse cx="90" cy="90"
+                     rx="60" ry="75"/>
+
+            <ellipse cx="90" cy="90"
+                     rx="75" ry="30"/>
+
+            <ellipse cx="90" cy="90"
+                     rx="75" ry="60"/>
+
+            <path d="M15 90H165M90 15V165"/>
+
+            <circle cx="90" cy="90"
+                    r="87"
+                    stroke-dasharray="2 7"/>
+
+        </svg>
+
+    </div>
+
+    <p id="status" aria-live="polite">
+        ESTABLISHING CONNECTION...
+    </p>
+
+    <div class="progress">
+        <i id="bar"></i>
+    </div>
+
+    <button id="skip">
+        SKIP INTRO
+    </button>
+
+</section>
+
+<!-- VIP WELCOME EXPERIENCE -->
+
+<section id="welcome" hidden>
+
+    <small>PRIVATE NETWORK / VIP DIVISION</small>
+
+    <h1>
+        ACCESS<br>
+        GRANTED.
+    </h1>
+
+    <p>WELCOME TO THE INNER CIRCLE.</p>
+
+    <div class="card-wrap">
+
+        <div class="card" id="card">
+
+            <!-- FRONT OF GOLD CARD -->
+
+            <div class="face">
+
+                <svg id="front"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 500 315">
+
+                    <defs>
+
+                        <linearGradient id="metal"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+
+                            <stop stop-color="#79501b"/>
+
+                            <stop offset=".19"
+                                  stop-color="#e9c575"/>
+
+                            <stop offset=".37"
+                                  stop-color="#fff0b0"/>
+
+                            <stop offset=".55"
+                                  stop-color="#b78936"/>
+
+                            <stop offset=".76"
+                                  stop-color="#f3d58a"/>
+
+                            <stop offset="1"
+                                  stop-color="#80551c"/>
+
+                        </linearGradient>
+
+                        <pattern id="grain"
+                            width="3"
+                            height="3"
+                            patternUnits="userSpaceOnUse">
+
+                            <path d="M0 0H3"
+                                  stroke="#fff"
+                                  stroke-opacity=".12"
+                                  stroke-width=".5"/>
+
+                        </pattern>
+
+                        <linearGradient id="silver">
+
+                            <stop stop-color="#382307"/>
+
+                            <stop offset=".5"
+                                  stop-color="#100b04"/>
+
+                            <stop offset="1"
+                                  stop-color="#52340d"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <!-- METALLIC GOLD BACKGROUND -->
+
+                    <rect width="500"
+                          height="315"
+                          rx="18"
+                          fill="url(#metal)"/>
+
+                    <rect width="500"
+                          height="315"
+                          rx="18"
+                          fill="url(#grain)"/>
+
+                    <rect x="9"
+                          y="9"
+                          width="482"
+                          height="297"
+                          rx="13"
+                          fill="none"
+                          stroke="#fff0b0"
+                          stroke-opacity=".75"/>
+
+                    <!-- GLOBALSTEPPER GLOBE -->
+
+                    <image id="brandGlobe"
+                           href="media/images/logo.png"
+                           x="302"
+                           y="64"
+                           width="170"
+                           height="170"
+                           opacity=".9"/>
+
+                    <g font-family="Arial"
+                       fill="url(#silver)">
+
+                        <text x="28"
+                              y="43"
+                              font-size="21"
+                              font-weight="900"
+                              letter-spacing="3">
+
+                            GLOBALSTEPPER
+
+                        </text>
+
+                        <text x="29"
+                              y="65"
+                              font-size="10"
+                              letter-spacing="4">
+
+                            GLOBAL NOT LOCAL.
+
+                        </text>
+
+                        <!-- GOLD MEMBERSHIP CHIP -->
+
+                        <rect x="30"
+                              y="96"
+                              width="48"
+                              height="36"
+                              rx="6"
+                              fill="#ad833d"
+                              stroke="#53350c"/>
+
+                        <path d="M30 108H78
+                                 M30 120H78
+                                 M46 96V132
+                                 M62 96V132"
+                              stroke="#61420f"
+                              fill="none"/>
+
+                        <text x="28"
+                              y="191"
+                              font-size="32"
+                              font-weight="900">
+
+                            INNER CIRCLE
+
+                        </text>
+
+                        <text x="30"
+                              y="218"
+                              font-size="13"
+                              letter-spacing="4">
+
+                            GOLD VIP MEMBERSHIP
+
+                        </text>
+
+                        <text x="30"
+                              y="282"
+                              font-size="12"
+                              letter-spacing="3">
+
+                            EST. 2022
+
+                        </text>
+
+                        <text x="425"
+                              y="282"
+                              font-size="15"
+                              font-weight="bold">
+
+                            VIP
+
+                        </text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <!-- BACK OF GOLD CARD -->
+
+            <div class="face back">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 500 315">
+
+                    <rect width="500"
+                          height="315"
+                          rx="18"
+                          fill="#b88b40"/>
+
+                    <rect y="35"
+                          width="500"
+                          height="55"
+                          fill="#050505"/>
+
+                    <g fill="#201407"
+                       font-family="Arial"
+                       text-anchor="middle">
+
+                        <text x="250"
+                              y="135"
+                              font-size="14"
+                              letter-spacing="3">
+
+                            THE INNER CIRCLE
+
+                        </text>
+
+                        <text x="250"
+                              y="170"
+                              font-size="13">
+
+                            EARLY ACCESS / RELEASE UPDATES
+
+                        </text>
+
+                        <text x="250"
+                              y="194"
+                              font-size="13">
+
+                            PRIVATE ANNOUNCEMENTS
+
+                        </text>
+
+                        <text x="250"
+                              y="252"
+                              font-size="12">
+
+                            THE WORLD IS YOURS. STEP INTO IT.
+
+                        </text>
+
+                        <text x="250"
+                              y="278"
+                              font-size="10">
+
+                            COLLECTIBLE CARD • NOT AN ACCESS CREDENTIAL
+
+                        </text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MEMBERSHIP CARD BUTTONS -->
+
+    <div class="actions">
+
+        <button id="flip" aria-pressed="false">
+            FLIP CARD
+        </button>
+
+        <button id="save">
+            SAVE CARD
+        </button>
+
+    </div>
+
+    <p class="muted">
+        YOUR DIGITAL COLLECTIBLE
+    </p>
+
+    <!-- VIP BENEFITS -->
+
+    <div class="benefits">
+
+        <div>EARLY ACCESS UPDATES</div>
+
+        <div>EXCLUSIVE DROP NEWS</div>
+
+        <div>VIP ANNOUNCEMENTS</div>
+
+    </div>
+
+    <h2>YOU'RE PART OF THE MOVEMENT.</h2>
+
+    <p>
+        Stay ready. Your next move is coming.
+        <br>
+        Keep an eye on your inbox for upcoming releases.
+    </p>
+
+    <a class="cta"
+       href="https://globalstepperldn.com/">
+
+        ENTER GLOBALSTEPPER →
+
+    </a>
+
+    <p>
+        <small>
+            This page celebrates your signup.
+            Your subscription status is managed through Brevo.
+        </small>
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+
+    THE WORLD IS YOURS. STEP INTO IT.
+
+    <br><br>
+
+    GLOBALSTEPPER © 2026
+
+</footer>
+
+<script>
+
+/* CINEMATIC INTRO */
+
+const intro = document.getElementById('intro');
+
+const welcome = document.getElementById('welcome');
+
+const statusEl = document.getElementById('status');
+
+const bar = document.getElementById('bar');
+
+let timers = [];
+
+function reveal() {
+
+    timers.forEach(clearTimeout);
+
+    intro.hidden = true;
+
+    welcome.hidden = false;
+
+    welcome.classList.add('reveal');
+
+}
+
+document.getElementById('skip').onclick = reveal;
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    reveal();
+
+} else {
+
+    bar.style.width = '25%';
+
+    timers.push(
+
+        setTimeout(() => {
+
+            statusEl.textContent =
+                'LOADING INNER CIRCLE EXPERIENCE...';
+
+            bar.style.width = '65%';
+
+        }, 850),
+
+        setTimeout(() => {
+
+            statusEl.textContent =
+                'PREPARING YOUR DIGITAL CARD...';
+
+            bar.style.width = '100%';
+
+        }, 1700),
+
+        setTimeout(reveal, 2600)
+
+    );
+
+}
+
+/* FLIP MEMBERSHIP CARD */
+
+document.getElementById('flip').onclick = function() {
+
+    const flipped = document
+        .getElementById('card')
+        .classList.toggle('flipped');
+
+    this.setAttribute(
+        'aria-pressed',
+        String(flipped)
+    );
+
+};
+
+/* DOWNLOAD GOLD VIP CARD */
+
+document.getElementById('save').onclick = async function() {
+
+    const svg = document
+        .getElementById('front')
+        .cloneNode(true);
+
+    try {
+
+        const response = await fetch(
+            'media/images/logo.png'
+        );
+
+        if (!response.ok) {
+
+            throw Error('Logo unavailable');
+
+        }
+
+        const blob = await response.blob();
+
+        const data = await new Promise(
+            (resolve, reject) => {
+
+                const reader = new FileReader();
+
+                reader.onload = () => resolve(reader.result);
+
+                reader.onerror = reject;
+
+                reader.readAsDataURL(blob);
+
+            }
+        );
+
+        svg.querySelector('#brandGlobe')
+            .setAttribute('href', data);
+
+    } catch (error) {
+
+        alert(
+            'The brand logo could not load. Please try again on the published website.'
+        );
+
+        return;
+
+    }
+
+    svg.setAttribute('width', '1000');
+
+    svg.setAttribute('height', '630');
+
+    const url = URL.createObjectURL(
+
+        new Blob(
+
+            [new XMLSerializer().serializeToString(svg)],
+
+            { type: 'image/svg+xml' }
+
+        )
+
+    );
+
+    const img = new Image();
+
+    img.onload = () => {
+
+        const canvas = document.createElement('canvas');
+
+        canvas.width = 1000;
+
+        canvas.height = 630;
+
+        canvas.getContext('2d').drawImage(img, 0, 0);
+
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob(blob => {
+
+            if (!blob) return;
+
+            const link = document.createElement('a');
+
+            link.href = URL.createObjectURL(blob);
+
+            link.download =
+                'GLOBALSTEPPER-INNER-CIRCLE.png';
+
+            link.click();
+
+            setTimeout(() => {
+
+                URL.revokeObjectURL(link.href);
+
+            }, 1000);
+
+        }, 'image/png');
+
+    };
+
+    img.onerror = () => URL.revokeObjectURL(url);
+
+    img.src = url;
+
+};
+
+</script>
+
+</body>
+</html>
