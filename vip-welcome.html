@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 
 <title>THE INNER CIRCLE | GLOBALSTEPPER</title>
-
+    
 <style>
 
 * {
@@ -812,22 +812,63 @@ document.getElementById('flip').onclick = function() {
 
 };
 
-/* EDIT YOUR RELEASE DETAILS HERE. Leave date empty until confirmed.
-   Example format: 2027-01-01T18:00:00+00:00 */
-const release = { date: '', announcement: 'The next move is coming. Watch your inbox for the official release date.' };
-document.getElementById('announcement').textContent = release.announcement;
-const target = Date.parse(release.date);
-if (Number.isFinite(target)) {
-    document.getElementById('countdown').hidden = false;
-    document.getElementById('releaseDate').textContent = new Date(target).toLocaleString('en-GB',{timeZone:'Europe/London',timeZoneName:'short'});
-    function tick(){
-        let n = Math.max(0,Math.floor((target-Date.now())/1000));
-        for(const [id,unit] of [['days',86400],['hours',3600],['minutes',60],['seconds',1]]){
-            document.getElementById(id).textContent=String(Math.floor(n/unit)).padStart(2,'0'); n%=unit;
-        }
-        if(Date.now()>=target) document.getElementById('releaseDate').textContent='Release time reached. Check the shop for availability.';
+/* GLOBALSTEPPER RELEASE SCHEDULE */
+
+const vipRelease = Date.parse('2026-12-31T18:00:00Z');
+const publicRelease = Date.parse('2027-01-01T18:00:00Z');
+
+function tick() {
+    const now = Date.now();
+    const announcement = document.getElementById('announcement');
+    const releaseDate = document.getElementById('releaseDate');
+    const countdown = document.getElementById('countdown');
+
+    countdown.hidden = false;
+
+    let target;
+
+    if (now < vipRelease) {
+        target = vipRelease;
+        announcement.textContent =
+            "I'M LIMITED EDITION BABY. — VIP EARLY ACCESS";
+        releaseDate.textContent =
+            '31 DECEMBER 2026 / 6PM UK TIME';
+
+    } else if (now < publicRelease) {
+        target = publicRelease;
+        announcement.textContent =
+            'VIP EARLY ACCESS WINDOW — PUBLIC RELEASE COUNTDOWN';
+        releaseDate.textContent =
+            'PUBLIC RELEASE: 1 JANUARY 2027 / 6PM UK TIME';
+
+    } else {
+        countdown.hidden = true;
+        announcement.textContent = 'THE DROP IS HERE.';
+        releaseDate.textContent = 'CHECK THE SHOP FOR AVAILABILITY.';
+        return;
     }
-    tick(); setInterval(tick,1000);
+
+    let remaining = Math.max(
+        0, Math.ceil((target - now) / 1000)
+    );
+
+    for (const [id, unit] of [
+        ['days', 86400],
+        ['hours', 3600],
+        ['minutes', 60],
+        ['seconds', 1]
+    ]) {
+        document.getElementById(id).textContent =
+            String(Math.floor(remaining / unit)).padStart(2, '0');
+
+        remaining %= unit;
+    }
+}
+
+tick();
+setInterval(tick, 1000);
+
+    
 }
 document.getElementById('install').onclick=function(){
     const help=document.getElementById('installHelp'); help.hidden=!help.hidden;
