@@ -318,6 +318,7 @@ footer {
 </header>
 
 <main>
+<section id="gate" role="status"><h2>VERIFYING MEMBERSHIP...</h2><p>Establishing a secure connection.</p></section>
 
 <!-- CINEMATIC INTRODUCTION -->
 
@@ -371,7 +372,7 @@ footer {
 
 <!-- VIP WELCOME EXPERIENCE -->
 
-<section id="welcome">
+<section id="welcome" hidden>
 
     <small>PRIVATE NETWORK / VIP DIVISION</small>
 
@@ -381,6 +382,7 @@ footer {
     </h1>
 
     <p>WELCOME TO THE INNER CIRCLE.</p>
+<p class="muted" style="color:#e9c77d">● VERIFIED VIP MEMBER</p>
 
     <div class="card-wrap">
 
@@ -669,7 +671,10 @@ footer {
             <div><strong id="seconds">00</strong><small>SECONDS</small></div>
         </div>
         <p id="releaseDate" class="muted"></p>
-        <a class="cta" href="products.html">EXPLORE THE ARCHIVE</a>
+        <div class="portal-panel"><small>EXCLUSIVE MEMBER PRICE</small><h2 style="font-size:36px">£180.00</h2><p><s>£200.00</s> — SAVE £20<br>£5.99 UK delivery</p><p>Keep your VIP price after the public launch.</p></div>
+        <button id="shopLocked" disabled style="cursor:not-allowed;opacity:.65">VIP SHOP LOCKED</button>
+        <a id="vipShop" class="cta" href="products.html" hidden>SHOP THE DROP →</a>
+        <p><a class="cta" href="products.html">EXPLORE THE ARCHIVE</a></p>
     </section>
     <section class="portal-panel">
         <small>KEEP THE NETWORK CLOSE</small>
@@ -703,16 +708,16 @@ footer {
     </p>
 
     <a class="cta"
-       href="https://globalstepperldn.com/">
+       href="https://www.globalstepperldn.com/">
 
         ENTER GLOBALSTEPPER →
 
     </a>
 
+    <p><button id="signOut">SIGN OUT</button></p>
     <p>
         <small>
-            This is a public collectible portal, not proof of membership.
-            Your subscription status is managed through Brevo.
+            Your digital card is a collectible, not an access credential. Membership and checkout eligibility are verified separately.
         </small>
     </p>
 
@@ -730,7 +735,26 @@ footer {
 
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+(async function(){
+const gate=document.getElementById('gate');
+const url='https://yczuoxjzpcxviwjwptyg.supabase.co';
+const key='sb_publishable_Z4S6YI-lFoSHNoLctKMYZA_iEAXWfN_';
+let client;
+try {
+ client=supabase.createClient(url,key);
+ const {data:{session},error}=await client.auth.getSession();
+ if(error || !session){location.replace('vip-login.html');return;}
+ const response=await fetch(url+'/functions/v1/verify-vip',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:key,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+ if(response.status===401 || response.status===403){await client.auth.signOut();location.replace('vip-login.html');return;}
+ if(!response.ok)throw new Error('Verification unavailable');
+ if((await response.json()).verified!==true){await client.auth.signOut();location.replace('vip-login.html');return;}
+} catch(e){gate.textContent='Unable to verify membership. Please reload or return to VIP login.';const a=document.createElement('a');a.href='vip-login.html';a.className='cta';a.textContent='VIP LOGIN';gate.append(document.createElement('br'),a);return;}
+gate.hidden=true;
+document.getElementById('signOut').onclick=async function(){this.disabled=true;const {error}=await client.auth.signOut();if(error){this.disabled=false;this.textContent='SIGN OUT FAILED — RETRY';return;}location.replace('vip-login.html');};
+client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){document.getElementById('welcome').hidden=true;location.replace('vip-login.html');}});
+
 
 /* CINEMATIC INTRO */
 
@@ -819,6 +843,8 @@ const publicRelease = Date.parse('2027-01-01T18:00:00Z');
 
 function tick() {
     const now = Date.now();
+    document.getElementById("vipShop").hidden = now < vipRelease;
+    document.getElementById("shopLocked").hidden = now >= vipRelease;
     const announcement = document.getElementById('announcement');
     const releaseDate = document.getElementById('releaseDate');
     const countdown = document.getElementById('countdown');
@@ -905,6 +931,7 @@ save.onclick=function(){
 document.getElementById('previewCard').onclick=showPreview;
 share.onclick=async function(){try{await navigator.share({files:[cardFile],title:'GLOBALSTEPPER INNER CIRCLE'});}catch(e){if(e.name!=='AbortError'){showPreview();info.textContent='Sharing unavailable. Download or save the image manually.';}}};
 prepareCard().catch(()=>{info.textContent='Card export unavailable. Reload on the published website or take a screenshot of the card. The original logo must be available.';});
+})();
 </script>
 </body>
 </html>
