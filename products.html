@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Explore THE ARCHIVE. Previous sold-out GLOBALSTEPPER streetwear collections.">
-  <title>THE ARCHIVE | GLOBALSTEPPER</title>
+  <meta name="description" content="Shop the GLOBALSTEPPER limited edition collection and explore previous releases.">
+  <title>SHOP | GLOBALSTEPPER</title>
 
   <link rel="icon" href="media/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -614,6 +613,9 @@
 
 <link rel="stylesheet" href="css/unified.css?v=14">
   
+<style>
+#gs-drop{background:#fff;color:#111;padding:65px 0 85px;font-family:Inter,Arial,sans-serif}#gs-drop *{box-sizing:border-box}#gs-drop .drop-head{text-align:center;margin:0 auto 40px;padding:0 16px}#gs-drop h1{font:900 clamp(48px,8vw,105px)/.9 "Barlow Condensed",sans-serif;margin:20px 0}#gs-drop .drop-kicker{font-size:11px;letter-spacing:3px;font-weight:700}#gs-drop .drop-status{font-size:13px;margin:18px 0;line-height:1.6}#gs-drop .drop-clock{font:800 clamp(26px,5vw,48px)/1.2 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#gs-drop .drop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}#gs-drop .drop-card{min-width:0}#gs-drop .drop-image{width:100%;aspect-ratio:3/4;object-fit:contain!important;background:#e5e5e5;display:block}#gs-drop h2{font:800 28px/1.1 "Barlow Condensed",sans-serif;margin:16px 0 8px}#gs-drop .drop-price{font-weight:700;margin:10px 0}#gs-drop .drop-sizes{display:flex;gap:8px;margin:14px 0}#gs-drop button{border:1px solid #111;border-radius:0;background:#fff;color:#111;padding:12px;font-weight:700;font-size:12px;min-height:44px}#gs-drop button[aria-pressed=true]{background:#111;color:#fff}#gs-drop button:disabled{opacity:.45;cursor:not-allowed}#gs-drop .drop-buy{width:100%;background:#111;color:#fff;letter-spacing:1px}#gs-drop .drop-link{display:inline-block;border-bottom:1px solid;padding:8px 0;font-size:12px;font-weight:700;margin:8px}#gs-drop .drop-note{font-size:11px;color:#555;line-height:1.6;margin:8px 0}#gs-drop .drop-message{font-size:12px;min-height:20px;margin-top:8px}#gs-drop .drop-retry{margin:12px auto} @media(max-width:1050px){#gs-drop .drop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#gs-drop{padding:40px 0}#gs-drop .drop-grid{grid-template-columns:1fr;gap:35px}}
+</style>
 </head>
 
 <body class="gs-unified gs-page-products">
@@ -680,6 +682,7 @@
   </header>
 
   <main>
+<section id="gs-drop" aria-labelledby="drop-title"><div class="container"><div class="drop-head"><p class="drop-kicker">GLOBALSTEPPER / NEW RELEASE</p><h1 id="drop-title">I'M LIMITED EDITION BABY.</h1><p class="drop-status" id="drop-status" role="status">Checking release availability…</p><div class="drop-clock" id="drop-clock"></div><p class="drop-note" id="drop-date"></p><a class="drop-link" href="vip-login.html">VIP MEMBER LOGIN</a><a class="drop-link" href="index.html">DISCOVER VIP ACCESS</a><a class="drop-link" href="#archive">EXPLORE THE ARCHIVE</a><div><button type="button" class="drop-retry" id="drop-retry" hidden>RETRY CONNECTION</button></div></div><div class="drop-grid" id="drop-grid"></div></div></section>
 
     <!-- ARCHIVE HERO -->
 
@@ -1547,5 +1550,23 @@
 
  <script src="js/script.js?v=14"></script>
   
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const root=document.getElementById('gs-drop'),grid=document.getElementById('drop-grid'),status=document.getElementById('drop-status'),clock=document.getElementById('drop-clock'),date=document.getElementById('drop-date'),retry=document.getElementById('drop-retry');
+const url='https://yczuoxjzpcxviwjwptyg.supabase.co',key='sb_publishable_Z4S6YI-lFoSHNoLctKMYZA_iEAXWfN_';
+const colours=[['Black','black'],['Grey','grey'],['Navy Blue','navy'],['Olive Green','olive']];
+let client,state=null,session=null,busy=false,loading=false,lastPhase='',cards=[];
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100);
+for(const [colour,file] of colours){const card=document.createElement('article');card.className='drop-card';card.innerHTML=`<img class="drop-image" src="images/limited-${file}.png" alt="Limited Edition Baby tracksuit — ${colour}" decoding="async"><h2>${colour.toUpperCase()}</h2><p class="drop-price">Checking price…</p><p class="drop-note">Hoodie + straight-leg joggers</p><div class="drop-sizes" role="group" aria-label="Select ${colour} size">${['S','M','L'].map(x=>`<button type="button" data-size="${x}" aria-pressed="false" disabled>${x}</button>`).join('')}</div><button type="button" class="drop-buy" disabled>COMING SOON</button><p class="drop-message" role="status"></p>`;grid.append(card);const c={colour,card,selected:null};cards.push(c);card.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{c.selected=b.dataset.size;render()}));card.querySelector('.drop-buy').addEventListener('click',()=>checkout(c));}
+async function request(name,body){const h={'Content-Type':'application/json',apikey:key};if(session?.access_token)h.Authorization='Bearer '+session.access_token;const r=await fetch(url+'/functions/v1/'+name,{method:'POST',headers:h,body:JSON.stringify(body),cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Request unavailable');return d;}
+function variant(c,size){return state?.products?.find(v=>String(v.colour).trim().toLowerCase()===c.colour.toLowerCase()&&String(v.size).toUpperCase()===size);}
+function render(){for(const c of cards){const v=variant(c,c.selected);if(!v?.available)c.selected=null;const p=c.card.querySelector('.drop-price');p.textContent=state?money(state.price_pence)+(state.is_vip?' / VIP':''):'Price unavailable';c.card.querySelectorAll('[data-size]').forEach(b=>{const item=variant(c,b.dataset.size);b.disabled=busy||loading||!item?.available;b.setAttribute('aria-pressed',String(c.selected===b.dataset.size));b.textContent=b.dataset.size+(item?.sold_out?' — SOLD OUT':'');});const b=c.card.querySelector('.drop-buy');b.disabled=busy||loading||!state?.can_shop||!c.selected;b.textContent=busy?'PLEASE WAIT':!state?'SHOP UNAVAILABLE':!state.can_shop?(state.phase==='vip_early_access'?'VIP EARLY ACCESS':'COMING SOON'):!['S','M','L'].some(x=>variant(c,x)?.available)?'SOLD OUT':c.selected?'SECURE CHECKOUT':'SELECT SIZE';}}
+async function refresh(){if(loading||busy)return;loading=true;render();retry.hidden=true;try{if(!client)client=window.supabase.createClient(url,key);const result=await client.auth.getSession();if(result.error)throw result.error;session=result.data.session;state=await request('shop-availability',{});if(!Array.isArray(state.products)||!Number.isInteger(state.price_pence)||!Number.isInteger(state.shipping_pence))throw new Error('Invalid shop response');lastPhase=state.phase;status.textContent=state.phase==='coming_soon'?'COMING SOON — '+(state.is_vip?'VIP ACCESS VERIFIED':'JOIN THE INNER CIRCLE'):state.phase==='vip_early_access'?(state.is_vip?'VIP EARLY ACCESS IS OPEN':'VIP EARLY ACCESS — MEMBERS ONLY'):'THE COLLECTION IS LIVE';status.textContent+=' · UK delivery '+money(state.shipping_pence);}catch(e){state=null;status.textContent='Unable to verify shop availability. Please retry.';retry.hidden=false;}finally{loading=false;render();tick();}}
+async function checkout(c){if(busy||loading||!state?.can_shop)return;const v=variant(c,c.selected);if(!v?.available)return;busy=true;render();const msg=c.card.querySelector('.drop-message');msg.textContent='Preparing secure checkout…';try{const d=await request('create-checkout',{inventory_id:v.id,quantity:1});const target=new URL(d.checkout_url);if(target.protocol!=='https:'||target.hostname!=='checkout.stripe.com')throw new Error('Invalid checkout link');location.assign(target.href);}catch(e){msg.textContent=e.message||'Checkout unavailable';busy=false;await refresh();}}
+function tick(){const now=Date.now(),vip=Date.parse(state?.vip_release||'2026-12-31T18:00:00Z'),pub=Date.parse(state?.public_release||'2027-01-01T18:00:00Z');const phase=now<vip?'coming_soon':now<pub?'vip_early_access':'public_release';const target=state?.is_vip&&now<vip?vip:pub;const seconds=Math.max(0,Math.ceil((target-now)/1000));clock.textContent=seconds?[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(x=>String(x).padStart(2,'0')).join(' : '):'';date.textContent=seconds?(target===vip?'VIP RELEASE · 31 DEC 2026 · 18:00 UK':'PUBLIC RELEASE · 1 JAN 2027 · 18:00 UK'):'';if(state&&phase!==lastPhase&&!loading&&!busy)refresh();}
+retry.addEventListener('click',refresh);refresh();setInterval(tick,1000);setInterval(refresh,60000);window.addEventListener('pageshow',e=>{if(e.persisted){busy=false;refresh();}});
+})();
+</script>
 </body>
 </html>
