@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Order Confirmation | GLOBALSTEPPER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid #222;
+}
+
+.brand {
+  font-size: clamp(19px, 4vw, 28px);
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.tagline {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #888;
+  margin-top: 12px;
+}
+
+main {
+  max-width: 620px;
+  margin: auto;
+  padding: 65px 24px;
+  text-align: center;
+  animation: reveal .8s ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-icon {
+  width: 85px;
+  height: 85px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  font-size: 35px;
+}
+
+.status-label {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 58px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin: 18px 0;
+}
+
+.description {
+  color: #999;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.summary {
+  text-align: left;
+  border: 1px solid #303030;
+  background: #101010;
+  padding: 25px;
+  margin: 35px 0;
+}
+
+.summary-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  font-size: 13px;
+}
+
+.summary-row span:first-child {
+  color: #999;
+}
+
+.total {
+  border-top: 1px solid #333;
+  margin-top: 15px;
+  padding-top: 22px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.paid {
+  color: #7bdba0;
+}
+
+.button {
+  display: block;
+  padding: 20px;
+  margin-top: 14px;
+  background: white;
+  color: black;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #ccc;
+}
+
+.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #333;
+}
+
+.secondary:hover {
+  background: #222;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid #222;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 2.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">GLOBALSTEPPER</div>
+  <div class="tagline">GLOBAL NOT LOCAL.</div>
+</header>
+
+<main>
+
+  <div class="status-icon" id="statusIcon">...</div>
+
+  <div aria-live="polite">
+    <div class="status-label" id="statusLabel">
+      SECURE VERIFICATION
+    </div>
+
+    <h1 id="heading">VERIFYING ORDER.</h1>
+
+    <p class="description" id="message">
+      Please wait while we securely verify your payment.
+    </p>
+  </div>
+
+  <section class="summary" id="summary" hidden>
+
+    <div class="summary-title">ORDER SUMMARY</div>
+
+    <div class="summary-row">
+      <span>Order reference</span>
+      <strong id="reference">—</strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Payment status</span>
+      <strong class="paid">PAID</strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <strong id="subtotal">—</strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Delivery</span>
+      <strong id="shipping">—</strong>
+    </div>
+
+    <div class="summary-row total">
+      <span>TOTAL PAID</span>
+      <strong id="total">—</strong>
+    </div>
+
+  </section>
+
+  <a href="products.html" class="button">
+    CONTINUE EXPLORING &rarr;
+  </a>
+
+  <a href="contact.html" class="button secondary">
+    CUSTOMER SUPPORT
+  </a>
+
+</main>
+
+<footer>
+  THE WORLD IS YOURS. STEP INTO IT.
+  <div>ESTABLISHED IN 2022</div>
+  <div>&copy; GLOBALSTEPPER</div>
+</footer>
+
+<script>
+const endpoint =
+  "https://yczuoxjzpcxviwjwptyg.supabase.co/functions/v1/verify-order";
+
+const sessionId =
+  new URLSearchParams(window.location.search)
+    .get("session_id");
+
+function money(pence) {
+  return new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP"
+  }).format(pence / 100);
+}
+
+function showStatus(icon, label, heading, message) {
+  document.getElementById("statusIcon").textContent = icon;
+  document.getElementById("statusLabel").textContent = label;
+  document.getElementById("heading").textContent = heading;
+  document.getElementById("message").textContent = message;
+}
+
+async function verifyOrder() {
+
+  if (!sessionId ||
+      !/^cs_(test|live)_[a-zA-Z0-9]+$/.test(sessionId)) {
+
+    showStatus(
+      "!",
+      "ORDER NOT FOUND",
+      "NO ORDER FOUND.",
+      "Please complete checkout to view your order confirmation."
+    );
+
+    return;
+  }
+
+  for (let attempt = 0; attempt < 10; attempt++) {
+
+    try {
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        cache: "no-store",
+        body: JSON.stringify({
+          session_id: sessionId
+        })
+      });
+
+      if (response.ok) {
+
+        const order = await response.json();
+
+        if (order.verified === true &&
+            order.status === "paid") {
+
+          showStatus(
+            "✓",
+            "PAYMENT VERIFIED",
+            "YOU'RE LOCKED IN.",
+            "Your order has been secured. Welcome to the movement."
+          );
+
+          document.getElementById("reference").textContent =
+            order.reference;
+
+          document.getElementById("subtotal").textContent =
+            money(order.subtotal_pence);
+
+          document.getElementById("shipping").textContent =
+            money(order.shipping_pence);
+
+          document.getElementById("total").textContent =
+            money(order.subtotal_pence + order.shipping_pence);
+
+          document.getElementById("summary").hidden = false;
+
+          return;
+        }
+      }
+
+    } catch (error) {
+      // Retry while payment verification is unavailable.
+    }
+
+    if (attempt < 9) {
+      await new Promise(resolve =>
+        setTimeout(resolve, 3000)
+      );
+    }
+  }
+
+  showStatus(
+    "…",
+    "VERIFICATION PENDING",
+    "ORDER PROCESSING.",
+    "We could not confirm your payment yet. Please refresh shortly or contact customer support. Do not pay again."
+  );
+}
+
+verifyOrder();
+</script>
+
+</body>
+</html>
