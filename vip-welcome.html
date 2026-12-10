@@ -691,7 +691,7 @@ footer {
 
     <div class="benefits">
 
-        <div>EARLY ACCESS UPDATES</div>
+        <div>7-DAY EARLY ACCESS</div>
 
         <div>EXCLUSIVE DROP NEWS</div>
 
@@ -838,7 +838,7 @@ document.getElementById('flip').onclick = function() {
 
 /* GLOBALSTEPPER RELEASE SCHEDULE */
 
-const vipRelease = Date.parse('2026-12-31T18:00:00Z');
+const vipRelease = Date.parse('2026-12-25T18:00:00Z');
 const publicRelease = Date.parse('2027-01-01T18:00:00Z');
 
 function tick() {
@@ -856,9 +856,9 @@ function tick() {
     if (now < vipRelease) {
         target = vipRelease;
         announcement.textContent =
-            "I'M LIMITED EDITION BABY. — VIP EARLY ACCESS";
+            "I'M LIMITED EDITION BABY. — 7-DAY VIP EARLY ACCESS";
         releaseDate.textContent =
-            '31 DECEMBER 2026 / 6PM UK TIME';
+            '25 DECEMBER 2026 / 6PM UK TIME';
 
     } else if (now < publicRelease) {
         target = publicRelease;
